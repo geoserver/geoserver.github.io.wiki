@@ -7,11 +7,11 @@ Overview
 This proposal is deferred, as it is being done more incrementally,
 starting in gsips 66 and 67
 
-[Motivation|\#motivation]\
-[Proposal|\#proposal]\
-[Backwards Compatability|\#backwardscompatibility]\
-[Feedback|\#feedback]\
-[Voting|\#voting]\
+[Motivation|\#motivation]
+[Proposal|\#proposal]
+[Backwards Compatability|\#backwardscompatibility]
+[Feedback|\#feedback]
+[Voting|\#voting]
 [Links|\#links]
 
 #### Proposed By
@@ -45,7 +45,7 @@ This prevents the following use cases:
     turn WFS off to prevent access to the underlying attribution.
 
 \* Publishing the same resource multiple times under separate layers. An
-example here is publishing \
+example here is publishing 
 the same physical database table under different layers, perhaps
 intended for different services. And doing so in such as way that data
 such as connection pools, and locks are shared among the two layers.
@@ -102,7 +102,7 @@ there but does nothing. There are two major bits of work in this phase:
     needed
 2.  Adding appropriate methods to Catalog
 
-Currently MapInfo looks like:\
+Currently MapInfo looks like:
 
     interface MapInfo {
 
@@ -139,9 +139,9 @@ The following methods needs to be added:
      */
     List<StyleInfo> getStyles();
 
-{note}\
+{note}
 Wether these methods are actually needed is still under a bit of
-discussion.\
+discussion.
 {note}
 
 After the {{MapInfo}} interface looks like how we want it, methods must
@@ -149,10 +149,10 @@ be added to the Catalog to qualify layer lookups with a map. In other
 words, all getLayer…() methods need to be overloaded with methods that
 take MapInfo as a parameter.
 
-{note}\
+{note}
 If it is deemed that a Map should be container for styles as well, then
 similar steps will need to be taken for all getStyle…() methods as
-well.\
+well.
 {note}
 
 Furthermore, the idea of a default map (similar to default workspace)
@@ -183,7 +183,7 @@ tact. They will be qualified by the default map.
 
 ### Add GeoServerProfile
 
-Current the GeoServer interface looks like:\
+Current the GeoServer interface looks like:
 
     interface GeoServer {
       /**
@@ -332,34 +332,34 @@ Some examples:
 
 #### WCS
 
-Before:\
+Before:
 
     CoverageInfo info = catalog.getCoverageByName(name);
     String title = info.getTitle();
 
-After:\
+After:
 
     LayerInfo info = catalog.getLayerByName(name);
     String title = info.getTitle();
 
 #### WMS
 
-Before:\
+Before:
 
     CoordinateReferenceSystem crs = layer.getResource().getCRS();
 
-After:\
+After:
 
     CoordinateReferenceSystem crs = layer.getCRS();
 
 #### WFS
 
-Before:\
+Before:
 
     FeatureTypeInfo info = catalog.getFeatureTypeByName(name);
     NamespaceInfo ns = info.getNamespace();
 
-After:\
+After:
 
     LayerInfo info = catalog.getLayerByName(name);
     NamespaceInfo ns = layer.getNamespace();
@@ -379,7 +379,7 @@ profile. The second type of profile is similar in nature but driven by a
 single map.
 
 Both views will be wrappers around the real catalog, much like how the
-secure catalog works.\
+secure catalog works.
 
     class MapCatalogView extends AbstractDecorator<Catalog> implements Catalog {
 
@@ -422,14 +422,14 @@ In the case of a profile, the profile can be specified in a couple of
 ways:
 
 \# As a request parameter, similar to the map example given above.
-Example:\
+Example:
 
     http://.../geoserver/wms?profile=bar&request=getcapabilities
 
 1.  As a session variable, via the user interface
 
 It has also been suggested that the profile be specified as part of the
-context path, for instance:\
+context path, for instance:
 
     http://.../geoserver/bar/wms?request=getcapabilities
 
@@ -461,7 +461,7 @@ the org.geoserver.config.GeoServer singleton instance:
     }
 
 Setting the local catalog for a request can be achieved a number of
-ways. The most direct would be \
+ways. The most direct would be 
 via a servlet {{Filter}}. The following is a simplified example:
 
     class CatalogViewFilter implements Filter {
@@ -529,16 +529,16 @@ State here any backwards compatibility issues.
 Voting
 ------
 
-Andrea Aime: \
-Alessio Fabiani\
-Jody Garnett:\
-Jody Garnett:\
-Saul Farber:\
+Andrea Aime: 
+Alessio Fabiani
+Jody Garnett:
+Jody Garnett:
+Saul Farber:
 Rob Atkinson:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

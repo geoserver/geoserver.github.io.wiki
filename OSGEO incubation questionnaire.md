@@ -15,26 +15,26 @@ Planning Project, as reported by the source code headers:
      * application directory.
      */
 
-{info}\
+{info}
  A mail address is missing. Not sure what to insert here. Maybe Chris
-Holmes one?\
+Holmes one?
 {info}
 
 #### 2. Please provide the names and emails of co-project owners (if any).
 
 The project is controlled by a Project Streering commitee composed by:
 
-\* Alessio Fabiani\
- \* Andrea Aime\
- \* Chris Holmes (Chair)\
- \* Jody Garnett\
- \* Justin Deoliveira\
- \* Rob Atkinson\
+\* Alessio Fabiani
+ \* Andrea Aime
+ \* Chris Holmes (Chair)
+ \* Jody Garnett
+ \* Justin Deoliveira
+ \* Rob Atkinson
  \* Simone Giannecchini
 
-{info}\
+{info}
  Mail addresses will be added only in the final mail to OSGEO to avoid
-spambots\
+spambots
 {info}
 
 #### 3. Please provide the names, emails and entity affiliation of all official committers
@@ -102,7 +102,7 @@ committer list shows the ones that have been active:
 GeoServer is a Java-based web GIS server with a strong focus on
 implementing Open Geospatial Consortium (OGC) specification while
 keeping an eye for other popular Web GIS communication protocols such as
-REST.\
+REST.
 GeoServer is the references implementation of WFS 1.0 and 1.1, WCS 1.1,
 and a compliant server for WMS 1.1 and WCS 1.0.
 
@@ -124,22 +124,22 @@ Web GIS server.
 GeoServer lives and breaths in an open source environment, so it
 relates, to various degrees, to many open source projects.
 
-Here is a list of the geospatial ones:\
+Here is a list of the geospatial ones:
 \* GeoTools: heavily used to all data access, rendering, referencing
 subsystem. GeoServer developers have a policy to contribute back to
 GeoTools whatever code has the potential to be shared with other
-projects\
+projects
 \* GeoWebCache: can be used as a plugin to provide tile caching
-services\
+services
 \* OpenLayers: GeoServer ships with OpenLayers to provide functionality
-demos and map previews\
+demos and map previews
 \* GeoExt: some extensions use GeoExt components to provide advanced
 javascript based user interfaces for interacting with maps or editing
-styles\
+styles
 \* PostGIS: GeoServer provides best functionality when coupled with a
-PostGIS data store\
+PostGIS data store
 \* OGR: as an extension it’s possible to use ogr2ogr as the generator of
-WFS outputs that GeoServer cannot natively produce\
+WFS outputs that GeoServer cannot natively produce
 \* Imageio-ext and GDAL: open source project leveraging GDAL to provide
 access to formats that are not natively understood by the Java
 libraries, such as ECW, JPEG200, MrSid, HDF, just to name a few
@@ -153,13 +153,13 @@ just to name some.
 
 The GeoServer community involves developers that are paid by commercial
 companies and “dot-org” ones, such as OpenGeo, GeoSolutions, LisaSoft
-and Refractions research, and by public institutions, such as AUSCOPE.\
+and Refractions research, and by public institutions, such as AUSCOPE.
 Most importantly thought, the community is made of people, not of
 companies or institutions.
 
 GeoServer can work without the aid of any commercial software, but it
 can talk to some, for example it has data stores for Oracle and ArcSDE,
-as well as readers for closed formats such as MrSID or ECW.\
+as well as readers for closed formats such as MrSID or ECW.
 The approach is to privilege open source whilst still being able to work
 in a partially proprietary envoriment.
 
@@ -172,7 +172,7 @@ licence so that it’s possible to develop closed source plugins.
 #### 10. Is there already a beta or official release?
 
 GeoServer has a long stable release history with tens of stable releases
-over various years.\
+over various years.
 The current stable version is 1.7.6 with GeoServer 2.0 approaching
 stability.
 
@@ -181,10 +181,10 @@ stability.
 The software originated years ago at a no profit called “Visions for New
 York”. The no profit needed to use streets and traffic information and
 needed a way to deal with it on a level that went beyond just displaying
-maps. \
+maps. 
 At the same time OGC came out with the WFS specification, which was
 considered a good match in that it provided not just pictures, but the
-“source” of the geographic information. \
+“source” of the geographic information. 
 The work was started to implement the WFS 1.0 specification, and as a
 result GeoServer was born.
 
@@ -203,7 +203,7 @@ standard before being released to the public.
 
 All the file headers report “The Open Planning Project” as the copyright
 owner. All new committers are required to sign a copyright assignment
-agreement towards “The Open Planning Project”.\
+agreement towards “The Open Planning Project”.
 However, not all older committers have signed such an agreement so some
 extra work is required in this area.
 
@@ -214,29 +214,29 @@ but some due diligence is in order to double check.
 
 A scan in the svn logs over the project trunk and the active 1.7.x
 branch over the last few months (approximately since February 2009)
-reveals 19 active committers:\
-\* Andrea Aime\
-\* Alan Gerber\
-\* Alessio Fabiani\
-\* Arne Kepp\
-\* Alyssa Wright\
-\* Ben Caradoc-Davies\
-\* Mike Pumphrey\
-\* Daniele Romagnoli\
-\* Didier Richard\
-\* David Winslow\
-\* Gabriel Roldan\
-\* Jody Garnett\
-\* Justin DeOliveira\
-\* Mauro Bartolomeoli\
-\* Christian Mueller\
-\* Rini Angreani\
-\* Rob Atkison\
-\* Simone Giannecchini\
+reveals 19 active committers:
+\* Andrea Aime
+\* Alan Gerber
+\* Alessio Fabiani
+\* Arne Kepp
+\* Alyssa Wright
+\* Ben Caradoc-Davies
+\* Mike Pumphrey
+\* Daniele Romagnoli
+\* Didier Richard
+\* David Winslow
+\* Gabriel Roldan
+\* Jody Garnett
+\* Justin DeOliveira
+\* Mauro Bartolomeoli
+\* Christian Mueller
+\* Rini Angreani
+\* Rob Atkison
+\* Simone Giannecchini
 \* Chris Patterson
 
 The list has been obtained using the following commands on July 24
-2009:\
+2009:
 
     svn log https://svn.codehaus.org/geoserver/trunk --xml --limit 1000 | grep "<author>" | sort | less
     svn log https://svn.codehaus.org/geoserver/branches/1.7.x --xml --limit 500 | grep "<author>" | sort | less
@@ -248,10 +248,10 @@ The list has been obtained using the following commands on July 24
 #### 16. Approximately how many users are currently using this project?
 
 The SourceForge download counters routinely report downloads in the
-order of the 10 thousands each month.\
-Mailing list wise, as of July 24 2009:\
+order of the 10 thousands each month.
+Mailing list wise, as of July 24 2009:
 \* the users mailing list has 677 non digested users and 215 digested
-ones.\
+ones.
 \* the developers mailing list has 300 non digested users and 83
 digested ones.
 
@@ -272,14 +272,14 @@ infrastructure is under consideration.
 #### 19. Does the project include an automated build and test?
 
 The projects has two build bot that routinely polls the version control
-and builds GeoServer:\
+and builds GeoServer:
 \* [http://hudson.opengeo.org/hudson](http://hudson.opengeo.org/hudson)/
-(Linux builds)\
+(Linux builds)
 \* [http://hudson.opengeo.org/win32](http://hudson.opengeo.org/win32)/
 (daily Windows builds)
 
 The bot also generates a nightly build of every active branch for users
-to check out progress:\
+to check out progress:
 \* [http://hudson.opengeo.org/hudson](http://hudson.opengeo.org/hudson)/
 
 The source code contains 272 test classes, each executing multiple unit

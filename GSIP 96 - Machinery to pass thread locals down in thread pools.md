@@ -28,7 +28,7 @@ The main motivator for this proposal is
 [GEOS–5370](http://jira.codehaus.org/browse/GEOS-5370) , WPS inability
 to run against secured data, which is happening because all WPS requests
 are running inside thread pools, as opposed to be running on the main
-request thread.\
+request thread.
 This however brings to light a broader set of issues, as we have a
 number of thread locals being used in GeoServer code that would not be
 available inside thread pools, like request workspace/layer context,
@@ -148,20 +148,20 @@ No backwards compatibility issue, the new interface is purely additive.
 Voting
 ------
 
-Alessio Fabiani: +0\
-Andrea Aime: +1\
-Ben Caradoc Davies: +1\
-Christian Mueller:\
-Gabriel Roldan:\
-Jody Garnett: \
-Jukka Rahkonen: \
-Justin Deoliveira: +1\
-Phil Scadden: +0\
+Alessio Fabiani: +0
+Andrea Aime: +1
+Ben Caradoc Davies: +1
+Christian Mueller:
+Gabriel Roldan:
+Jody Garnett: 
+Jukka Rahkonen: 
+Justin Deoliveira: +1
+Phil Scadden: +0
 Simone Giannecchini:
 
 Links
 -----
 
-[JIRA Task](http://jira.codehaus.org/browse/GEOS-5370) \
+[JIRA Task](http://jira.codehaus.org/browse/GEOS-5370) 
 [Email
 Discussion](http://osgeo-org.1560.x6.nabble.com/Passing-thread-locals-in-thread-pools-td5034898.html)

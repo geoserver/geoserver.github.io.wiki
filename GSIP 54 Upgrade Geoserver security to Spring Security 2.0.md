@@ -62,18 +62,18 @@ Voting
 (official voting never quite happened on this, but all were for it and
 it moved forward without a formal vote)
 
-\\- \\[\~afabiani\\]\
-\\- \\[\~aaime\\]\
-\\- \\[\~cholmes\\] (Chair)\
-\\- \\[\~jive\\]\
-\\- Rob Atkinson\
-\\- \\[\~simboss\\]\
-\\- Ben Caradoc-Davies\
+\\- \\[\~afabiani\\]
+\\- \\[\~aaime\\]
+\\- \\[\~cholmes\\] (Chair)
+\\- \\[\~jive\\]
+\\- Rob Atkinson
+\\- \\[\~simboss\\]
+\\- Ben Caradoc-Davies
 \\- Mark Leslie
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

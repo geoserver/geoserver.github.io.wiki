@@ -47,12 +47,12 @@ State here any backwards compatibility issues.
 Voting
 ------
 
-Alessio Fabiani\
-Andrea Aime: +1\
-Chris Holmes +1\
-Jody Garnett: +1\
-Justin Deoliveira: +1\
-Rob Atkinson: +1\
+Alessio Fabiani
+Andrea Aime: +1
+Chris Holmes +1
+Jody Garnett: +1
+Justin Deoliveira: +1
+Rob Atkinson: +1
 Simone Giannecchini +1
 
 Links
@@ -60,7 +60,7 @@ Links
 
 [Application Schema
 Tutorial](http://docs.geoserver.org/trunk/user/tutorials/app-schema/app-schema-tutorial.html)
-\
-[GEOS–3250](http://jira.codehaus.org/browse/GEOS-3250) \
-[Email Discussion|]\
+
+[GEOS–3250](http://jira.codehaus.org/browse/GEOS-3250) 
+[Email Discussion|]
 [Wiki Page|]

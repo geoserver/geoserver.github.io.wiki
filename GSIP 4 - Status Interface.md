@@ -8,7 +8,7 @@ Overview
 
 #### Proposed By
 
-Richard Gould\
+Richard Gould
 Jody Garnett
 
 #### Proposal Type
@@ -41,7 +41,7 @@ modules in a particular GeoServer instance are available and working
 properly. A specialized module can communicate with other modules in
 GeoServer to check their configuration status.
 
-Example use case:\
+Example use case:
 Client application starts and immediately connects to the server. It
 checks to see if all of the required modules have started and are
 available. If not, the client can either abort or it can attempt to

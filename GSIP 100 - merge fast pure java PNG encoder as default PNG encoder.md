@@ -30,9 +30,9 @@ Proposal
 --------
 
 The current PNG encoding in GeoServer can be delegated to two different
-encoders:\
+encoders:
 \* The one built into the JDK, which provides the best compression (not
-tunable) at a very high performance price\
+tunable) at a very high performance price
 \* The native ImageIO one, which provides faster performance and allows
 for tunable compression levels (but providing significantly larger
 outputs). This encoder is available only when the user installs the
@@ -58,7 +58,7 @@ The proposal is to merge this new encoder as the default one, on trunk,
 and change the PNG encoding chooser user interface, switching from a
 checkbox enabling the native encoder, to a three valued combo box
 providing the JDK, native and PNGJ, and change at the same time the data
-model to use an enumeration.\
+model to use an enumeration.
 On upgrade the native PNG encoder field will be cleared, and the PNGJ
 option will be set as the initial one, still leaving the admin the
 option to use the other two, if they so desire.
@@ -80,20 +80,20 @@ will take over.
 Voting
 ------
 
-Alessio Fabiani: +1\
-Andrea Aime: +1\
-Ben Caradoc Davies: +1\
-Christian Mueller:\
-Gabriel Roldan:\
-Jody Garnett: \
-Jukka Rahkonen: +1\
-Justin Deoliveira: +1\
-Phil Scadden: +1\
+Alessio Fabiani: +1
+Andrea Aime: +1
+Ben Caradoc Davies: +1
+Christian Mueller:
+Gabriel Roldan:
+Jody Garnett: 
+Jukka Rahkonen: +1
+Justin Deoliveira: +1
+Phil Scadden: +1
 Simone Giannecchini: +1
 
 Links
 -----
 
-[JIRA Task](http://jira.codehaus.org/browse/GEOS-6208) \
-[Email Discussion|]\
+[JIRA Task](http://jira.codehaus.org/browse/GEOS-6208) 
+[Email Discussion|]
 [Wiki Page|]

@@ -14,7 +14,7 @@ Decorator](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Cases#GSIP69-UseCases
 : a full scan of {{Catalog}} resources is performed on each
 {{get\*():<List>}} request and a separate list is built for the current
 user’s accessible objects, even if the {{Catalog}} returns an immutable
-list, affecting both memory consumption and processing time.\
+list, affecting both memory consumption and processing time.
 \# [Wicket User
 Interface](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Cases#GSIP69-UseCases-wicket)
 : Home page gets the whole list of workspaces, stores, and layers only
@@ -22,7 +22,7 @@ to get their size. {{Catalog}} resource list pages (e.g. {{LayerPage}},
 {{StorePage}}, etc) do so to a) return the iterator for the current page
 of data, b) obtain the full list of objects, c) obtain the filtered list
 of objects, d) obtain the total number of objects, e) obtain the
-filtered number of objects.\
+filtered number of objects.
 \# [WMS
 GetCapabilities](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Cases#GSIP69-UseCases-wmscapabilities)
 : Generation of a WMS Capabilities document implies fetching the full
@@ -30,7 +30,7 @@ list of layers multiple times, in order to a)filter the layer list based
 on the request’s {{NAMESPACE}} parameter, b)calculate the layer list’s
 aggregated bounds, c) figure out a common CRS to all the layers, and d)
 build an in-memory layer tree in order to nest layers based on the
-{{LayerInfo}}’s wms “path” attribute;\
+{{LayerInfo}}’s wms “path” attribute;
 .
 
 Use Cases
@@ -62,11 +62,11 @@ resources is performed on each request and a separate list is built for
 the accessible objects, even if the {{Catalog}} returns an immutable
 list, affecting both memory consumption and processing time.
 
-A more scalable approach would be:\
+A more scalable approach would be:
 \# Create a query predicate that matches catalog objects based on
-current user’s credentials\
-\# Query the decorated {{Catalog}} with that filter predicate\
-\# Obtain the filtered and immutable list of {{Catalog}} objects\
+current user’s credentials
+\# Query the decorated {{Catalog}} with that filter predicate
+\# Obtain the filtered and immutable list of {{Catalog}} objects
 \# Return a list decorator that applies a secured decorator to each
 returned object on demand.
 
@@ -92,7 +92,7 @@ challenging use case:
 
 They present the full list of catalog objects of a given type in a paged
 list, allowing for sorting and filtering based on direct or computed
-properties.\
+properties.
 They also display the total number of objects, as well as the number of
 objects that match the current filter, if any.
 
@@ -166,7 +166,7 @@ specializations of {{GeoServerDataProvider}} to fill in a
 ():int}}, iterator (int, int):Iterator<T>}}.
 
 The protected {{List<T> getItems ()}} method is implemented by concrete
-data providers such as:\
+data providers such as:
 
     class LayerProvider extends GeoServerDataProvider<LayerInfo>{
         @Override
@@ -177,21 +177,21 @@ data providers such as:\
     }
 
 So in this case, a full scan and defensive copy of catalog resources is
-being built for each of:\
-\# Getting the total number of objects\
-\# Getting the filtered number of objects\
+being built for each of:
+\# Getting the total number of objects
+\# Getting the filtered number of objects
 \# Getting the filtered list of objects to return an Iterator
 
 Making for a catalog objects list page very resource (memory and
 processing) intensive, up to impractical as the number of resources
 increments.
 
-An approach that scales better should allow for:\
+An approach that scales better should allow for:
 - Getting the number of matching objects, given a query predicate,
 directly from the {{Catalog}} with no need to traverse a list of
-results\
+results
 - Obtaining an iterator directly from the {{Catalog}} for the objects
-that match a query predicate.\
+that match a query predicate.
 - Allows to specify and get the results sorted directly from the catalog
 
 ### WMS GetCapabilities
@@ -199,10 +199,10 @@ that match a query predicate.\
 Performing a WMS GetCapabilities request when the number of layers is
 large enough (tested with 10.000 and 100.000) becomes quickly
 un-practicable as the {{Capabilities*1*3*0*Translator}} fetches the full
-list of layers multiple times for some post processing:\
+list of layers multiple times for some post processing:
  \# To filter the layer list based on the request’s {{NAMESPACE}}
-parameter, if present;\
- \# To calculate the layer list’s aggregated bounds;\
+parameter, if present;
+ \# To calculate the layer list’s aggregated bounds;
  \# To build an in-memory layer tree in order to nest layers based on
 the {{LayerInfo}}’s wms “path” attribute;
 
@@ -224,16 +224,16 @@ GetCapabilities translator itself:
 
 \# The namespace filter should be passed back to the catalog backend, so
 that the translator gets only the matching layers with no need to
-in-process filtering\
+in-process filtering
  \# Building an in-memory tree of all the layers for the rather rare
 case of layers configured with the wms path attribute is non practical.
 It would be better if all the layers that are not nested through the wms
 path attribute are encoded in a streamed way, while the in-memory tree
-is built only for those that do have the wms path set.\
- \# Furthermore, it would be possible/desirable to:\
+is built only for those that do have the wms path set.
+ \# Furthermore, it would be possible/desirable to:
  \#\# Do a single pass over the resulting list of layers, encoding the
 layers to a temporary resource while at the same time building the
-aggregated bounds;\
+aggregated bounds;
  \#\# Cache the results of the whole operation some place in order to
 return the cached document as long as some change indicator, such as the
 {{updateSequence}} has not changed. Although some thought should be put
@@ -248,8 +248,8 @@ anonymous user would perhaps bring the higher benefit at the lower cost.
 {html}
 
 <hr/>
-{html}\
-{quote}\
+{html}
+{quote}
 Return to the [main proposal page|GSIP 69 - Catalog scalability
-enhancements]\
+enhancements]
 {quote}

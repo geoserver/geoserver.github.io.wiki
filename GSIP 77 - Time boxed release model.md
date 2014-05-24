@@ -33,7 +33,7 @@ that drastically reduce the time needed to make a release.
 The current model results in unpredictable releases, even on the stable
 series (e.g., 2.1.3 released in December and 2.1.4 released in June) and
 very long times between major ones (usually between one and one and a
-half year).\
+half year).
 It also increases pressure to get significant new features in the stable
 series, or to try to add major changes on trunk close to the first beta
 release.
@@ -94,21 +94,21 @@ anymore).
 ### The stable branch
 
 The **stable branch is meant for bug fixes and new features that do not
-affect the GeoServer API or significaly affect the stability**.\
+affect the GeoServer API or significaly affect the stability**.
 A PSC vote (with eventual proposal) can be called in case a significant
 new feature or change needs to be back ported to the stable branch
-overriding the above definition of stable branch.\
+overriding the above definition of stable branch.
 If, for any reason, a release is delayed the next release will be
 rescheduled 30 days after the last release (another option is to keep
 the next one shorter and respect the fixed dates, please discuss).
 
 ### Trunk
 
-Trunk lifecycle is divided in two periodds:\
+Trunk lifecycle is divided in two periodds:
 \* The green one is meant to be free for stability undermining changes
 (even significant). Those changes needs to be voted as GSIP anyways to
 ensure, as usual, resourcing checks, API consistency and community
-review.\
+review.
 \* The red one is meant to harden the trunk and move towards a stable
 release, so nothing undermining stability is meant to be committed
 during such period.
@@ -130,7 +130,7 @@ predictable, as we don’t want to release a new stable series with
 blocker issues.
 
 A new trunk is cut when the first RC release is done. This means there
-will be one month of hardening in which no trunk activity is planned.\
+will be one month of hardening in which no trunk activity is planned.
 The switch to Git will make this not much of a problem for those that
 need to do significant new develpoment, and is meant to push as many
 developers as possible into participating into the hardening portion.
@@ -142,7 +142,7 @@ drawn to proposal evaluation.
 
 In particular, proposals should point out even better than before how
 the resourcing is going to be ensured, and how much time the proposal
-will take before completion.\
+will take before completion.
 Proposals for larger changes must ensure that they land on trunk in the
 green zone and that they are completed (bug fixes aside) before the
 hardening starts.
@@ -156,7 +156,7 @@ major release.
 
 Switching the releases to a time based model should also allow
 **planning in advance for the resources needed to make a release**, with
-a time based rotation.\
+a time based rotation.
 In practice, if we want, we could plan in advance the next six months
 assignign in advance a resource to each release, allowing people to plan
 well in advance and ensure they have time to dedicate to the release
@@ -169,31 +169,31 @@ guidelines, it is still good to have some reference and default of what
 can be done or not done in the various branches.
 
 Hardening mode, and by extension, stable and trunk, can take any of the
-following:\
-\* bug fixes\
-\* documentation improvements\
+following:
+\* bug fixes
+\* documentation improvements
 \* new plugins contributed as community or extension modules (with a
 cautionary note that during hardening the attention should be
 concentrated as much as possible on getting the new release stable)
 
-Stable branch can take in addition the following:\
-\* new minor core functionality (e.g. new output format,\
+Stable branch can take in addition the following:
+\* new minor core functionality (e.g. new output format,
 \* new API that we can commit to for a long period of time, provided
 it’s not a change to existing API unless the PSC votes otherwise).
 GeoTools wise things are easy, we have an API module, new
 classes/interfaces can be added there, but existing ones cannot be
-changed.\
+changed.
 GeoServer is not a library, so defining API can be hard, but any class
 that can be used by pluggable extension points should be changed with
-care, especially so in a stable series.\
+care, especially so in a stable series.
 Geotools
 
 Stable branch changes that can get in with a solid PSC/PMC vote (e.g.,
-no doubts or concerns about them):\
-\* promotion of extensions to core (requires GSIP anyways)\
+no doubts or concerns about them):
+\* promotion of extensions to core (requires GSIP anyways)
 \* core changes that are unlikely to affect the stability of the
 upcoming release (cautious with those, if the PSC is ok better land them
-right after a release to get as a large window for testing as possible)\
+right after a release to get as a large window for testing as possible)
 \* backport of larger changes that have proven to be working well on
 trunk for an extended period of time
 
@@ -225,17 +225,17 @@ Voting
 List of committee members, and their affiliation to GeoTools/GeoServer
 steering/management commitees:
 
-Andrea Aime (gt/gs): +1\
-Alessio Fabiani (gs): +1\
-Ben Caradoc Davies (gt/gs): +1\
-Chris Holmes (gt/gs):\
-Christian Mueller (gt/gs): +1\
-Gabriel Roldan (gs):\
-Ian Turton (gt):\
-Justin Deoliveira (gt/gs): +1\
-Jody Garnett (gt/gs): +1\
-Mark Leslie (gs):\
-Rob Atkinson (gs):\
+Andrea Aime (gt/gs): +1
+Alessio Fabiani (gs): +1
+Ben Caradoc Davies (gt/gs): +1
+Chris Holmes (gt/gs):
+Christian Mueller (gt/gs): +1
+Gabriel Roldan (gs):
+Ian Turton (gt):
+Justin Deoliveira (gt/gs): +1
+Jody Garnett (gt/gs): +1
+Mark Leslie (gs):
+Rob Atkinson (gs):
 Simone Giannecchini (gt/gs):
 
 GeoTools:

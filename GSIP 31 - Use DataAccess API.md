@@ -1,7 +1,7 @@
 GSIP 31 - Use DataAccess API
 ============================
 
-Update codebase to use DataAccess API\
+Update codebase to use DataAccess API
 {toc}
 
 Overview
@@ -14,8 +14,8 @@ Profile 0 (the simplest available official GML profile).
 
 #### Proposed By
 
-Gabriel Roldan\
-Jody Garnett\
+Gabriel Roldan
+Jody Garnett
 Ben Caradoc Davies
 
 #### Assigned to Release
@@ -86,9 +86,9 @@ Approach
 --------
 
 It is proposed that GeoServer be migrated to use the DAFFT API.
-Migration consists principally of widening interfaces:\
-\* {{DataStore}} becomes {{DataAccess}}\
-\* {{SimpleFeature}} becomes {{Feature}}\
+Migration consists principally of widening interfaces:
+\* {{DataStore}} becomes {{DataAccess}}
+\* {{SimpleFeature}} becomes {{Feature}}
 \* {{SimpleFeatureType}} becomes {{FeatureType}}
 
 Note that in each case, the refactored type is the supertype of the
@@ -98,11 +98,11 @@ Modules affected
 ----------------
 
 Because the proposed API changes affect global resource management, they
-have global impact, and require changes to the following modules.\
-\* {{main}}\
-\* {{data}}\
-\* {{web}}\
-\* {{wfs}}\
+have global impact, and require changes to the following modules.
+\* {{main}}
+\* {{data}}
+\* {{web}}
+\* {{wfs}}
 \* {{wms}}
 
 There are also minor changes required to GeoTools, but these are outside
@@ -113,7 +113,7 @@ Changes to org.geoserver.catalog.ResourceInfo interface
 
 DAFFT makes use of qualified names throughout, so the {{ResourceInfo}}
 interface will be extended to include qualified {{Name}} forms of the
-published and native names:\
+published and native names:
 
     interface ResourceInfo {
         Name getQualifiedName();
@@ -127,14 +127,14 @@ Because features are no longer simple, this interface must be widened.
 Note that all implementations in the GeoServer codebase will also be
 updated.
 
-BEFORE:\
+BEFORE:
 
     interface FeatureTypeInfo extends ResourceInfo {
         SimpleFeatureType getFeatureType() throws IOException;
         FeatureSource getFeatureSource( ProgressListener listener, Hints hints ) throws IOException;
         ...
 
-AFTER:\
+AFTER:
 
     interface FeatureTypeInfo extends ResourceInfo {
         FeatureType getFeatureType() throws IOException;
@@ -148,13 +148,13 @@ Because we will support {{DataAccess}}, not just the {{DataStore}}
 subset, this interface must be widened. All implementations in the
 GeoServer codebase will likewise be modified.
 
-BEFORE:\
+BEFORE:
 
     interface DataStoreInfo extends StoreInfo {
         DataStore getDataStore(ProgressListener listener) throws IOException;
         ...
 
-AFTER:\
+AFTER:
 
     interface DataStoreInfo extends StoreInfo {
         DataAccess<? extends FeatureType, ? extends Feature> getDataStore(ProgressListener listener) throws IOException;
@@ -165,7 +165,7 @@ Changes to org.geoserver.catalog.ResourcePool interface
 
 We also widen the {{ResourcePool}} interface:
 
-BEFORE:\
+BEFORE:
 
     class ResourcePool {
         public DataStore getDataStore( DataStoreInfo info ) throws IOException {
@@ -175,7 +175,7 @@ BEFORE:\
         public FeatureSource getFeatureSource( FeatureTypeInfo info, Hints hints ) throws IOException {
         ...
 
-AFTER:\
+AFTER:
 
     class ResourcePool {
         public DataAccess<? extends FeatureType, ? extends Feature> getDataStore( DataStoreInfo info ) throws IOException {
@@ -199,11 +199,11 @@ Consequential changes throughout the codebase.
 \* Because of the widespread use {{FeatureTypeInfo}}, {{DataStoreInfo}},
 and {{ResourcePool}}, many classes will change. Most of these cases will
 be small type widenings. Where this cannot be accommodated, judicious
-use of {{instanceof}} will be made to preserve existing functionality.\
+use of {{instanceof}} will be made to preserve existing functionality.
 \* The main change between {{Feature}} and {{SimpleFeature}} is the
 style of iteration of descriptors. Code may be updated from the
 {{SimpleFeature}} API (often found with pre-foreach \\[i.e. Java 4\\]
-iteration):\
+iteration):
 
     SimpleFeatureType sft = ...
     List<AttributeDescriptor> descriptors = sft.getAttributeDescriptors();
@@ -211,7 +211,7 @@ iteration):\
           AttributeDescriptor ad = descriptors.get(i);
           ... do something with ad ...
 
-to use the {{Feature}} API:\
+to use the {{Feature}} API:
 
     FeatureType ft = ...
     Collection<PropertyDescriptor> descriptors = ft.getDescriptors();
@@ -269,7 +269,7 @@ This proposal is a capture of an email Gabriel sent out in response to
 Ben’s question about the use of DataAccess. Apparently Gabriel has a
 plan, we will need it captured as a change proposal so here it is.
 
-Here is Gabriel’s email on the subject:\
+Here is Gabriel’s email on the subject:
 \* [Gabriels email]
 
 Feedback
@@ -291,12 +291,12 @@ anything that works now.
 Voting
 ======
 
-Alessio Fabiani:\
-Andrea Aime: +1\
-Chris Holmes:\
-Jody Garnett: +1\
-Justin Deoliveira: +1\
-Rob Atkinson: +1\
+Alessio Fabiani:
+Andrea Aime: +1
+Chris Holmes:
+Jody Garnett: +1
+Justin Deoliveira: +1
+Rob Atkinson: +1
 Simone Giannecchini:
 
 Links
@@ -304,11 +304,11 @@ Links
 
 [JIRA
 GEOS~~2568“:[http://jira.codehaus.org/browse/GEOS-2568](http://jira.codehaus.org/browse/GEOS-2568)
-\
+
 ”Email discussion: GSIP 31~~ Use DataAccess API - Revised and
 Implemented](http://www.nabble.com/GSIP-31---Use-DataAccess-API---Revised-and-Implemented-to21720069.html)
-\
+
 [Email discussion: review of patches for
 GSIP–31](http://www.nabble.com/review-of-patches-for-GSIP-31-to21731201.html)
-\
+
 [Wiki Page|]

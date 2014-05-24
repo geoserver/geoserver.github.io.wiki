@@ -77,59 +77,59 @@ Out of scope:
 Feedback
 --------
 
-Initial proposal:\
+Initial proposal:
 \* geoserver-devel discussion: [GSIP 106 - Managed File
-API](http://sourceforge.net/p/geoserver/mailman/message/32021715/) \
+API](http://sourceforge.net/p/geoserver/mailman/message/32021715/) 
 \* IanS: Consider implementing Atomic-File-Write (use file lock, write
-to separate file and rename into place)\
+to separate file and rename into place)
 \* aaime: Look at file watcher / file lock code to track changes in the
-data directory\
+data directory
 \* aaime: Good implementation in GWC LockManager (which allows other non
-NIO lock based implementations to be plugged in).\
+NIO lock based implementations to be plugged in).
 \* Ben: Q: Can we generate a list of associated files (example mapping
 files which reference other mapping files). A: Use resource.dir () to
-grab all the files in a directory\
+grab all the files in a directory
 \* aaime: Q: going to create some support/replacement for property file
-watcher? A: Yes events are scheduled for phase 2.\
+watcher? A: Yes events are scheduled for phase 2.
 \* aaime: The watchers ensure we do not check the filesystem too often,
 similar approach will be needed to ensure we do not check the database
 100 times in a second.
 
 Feedback on [pull request
 531|[https://github.com/geoserver/geoserver/pull/531](https://github.com/geoserver/geoserver/pull/531)]
-ResourceStore:\
+ResourceStore:
 \* Can resource be null? ResourceStore should return a Resource, throw
-IllegalArgumentException when faced with an invalid path.\
+IllegalArgumentException when faced with an invalid path.
 \* Are the null checks needed on Resources methods? Based on the above
-no!\
-\* Resources.EMPTY is confusing. Replaced with ResourceStore.EMPTY\
+no!
+\* Resources.EMPTY is confusing. Replaced with ResourceStore.EMPTY
 \* Variable names: hard to at a glance if a **res** variable is Resource
-or ResourceInfo.\
-|| local varaible || Type || Note ||\
-| resource | Resource | |\
-| directory | Resource | |\
-| location | String | File location (used in GeoServerResourceLoader) |\
+or ResourceInfo.
+|| local varaible || Type || Note ||
+| resource | Resource | |
+| directory | Resource | |
+| location | String | File location (used in GeoServerResourceLoader) |
 | path | String | Resource path |
 
 Feedback on [pull request
 538|[https://github.com/geoserver/geoserver/pull/538](https://github.com/geoserver/geoserver/pull/538)]
-Lock:\
-\* lack of GWC header? Andrea clarified code created in 2012\
+Lock:
+\* lack of GWC header? Andrea clarified code created in 2012
 \* user interface for changing lock strategy? done
 
 Feedback on [pull request
 562|[https://github.com/geoserver/geoserver/pull/562](https://github.com/geoserver/geoserver/pull/562)]
-ResourceListener:\
+ResourceListener:
 \* aaime: simplify Content and Content.Read
 
 Feedback on [pull request
 568|[https://github.com/geoserver/geoserver/pull/568](https://github.com/geoserver/geoserver/pull/568)]
-Migrate GeoserverDataDirectory:\
+Migrate GeoserverDataDirectory:
 \* kevin: Make GeoServerExtensions as easy to use as
-GeoserverDataDirectory\
+GeoserverDataDirectory
 \* [GeoServerExtensionsHelper
 discussion](http://osgeo-org.1560.x6.nabble.com/GeoServerExtensions-and-testing-tt5136336.html)
-\
+
 \* (fixed) [GEOS–6461](http://jira.codehaus.org/browse/GEOS-6461)
 GeoServerPersister stray namespace and workspace files
 
@@ -142,15 +142,15 @@ State here any backwards compatibility issues.
 -   file access: community modules that do not update to the new API may
     break if used on a node that has not unpacked the appropriate file.
 
-Regressions noted during [Resource API Transition Plan]:\
+Regressions noted during [Resource API Transition Plan]:
 \* Simplification: GeoServerResourceLoader search locations removed (as
-it was only used once)\
+it was only used once)
 \* Regression: GeoServerJ2eeRoleService access WEB-INF/web.xml no longer
 uses GeoServerResourceLoader.find (“web.xml”) due to removal of search
-locations\
+locations
 \* Simplification: Relative path used to unpack test resources no longer
 used directly as target filename (example: styles/../temperature.sld now
-unpack to styles/temperature.sld)\
+unpack to styles/temperature.sld)
 \* GeoServerDataDirectory findDataFile and findDataDir behaved in an
 inconsistent fashion depending on the presence of the “data” folder.
 These methods now operate in a consistent fashion.
@@ -158,22 +158,22 @@ These methods now operate in a consistent fashion.
 Voting
 ------
 
-Alessio Fabiani: +1\
-Andrea Aime: +1\
-Ben Caradoc Davies: +1\
-Christian Mueller:\
-Gabriel Roldan: +1\
-Jody Garnett: +1\
-Jukka Rahkonen: \
-Justin Deoliveira: +1\
-Phil Scadden: +1\
+Alessio Fabiani: +1
+Andrea Aime: +1
+Ben Caradoc Davies: +1
+Christian Mueller:
+Gabriel Roldan: +1
+Jody Garnett: +1
+Jukka Rahkonen: 
+Justin Deoliveira: +1
+Phil Scadden: +1
 Simone Giannecchini: +0
 
 Links
 -----
 
-\* [JIRA Task GEOS–6311](http://jira.codehaus.org/browse/GEOS-6311) \
+\* [JIRA Task GEOS–6311](http://jira.codehaus.org/browse/GEOS-6311) 
 \* [Email
 Discussion](http://osgeo-org.1560.x6.nabble.com/GSIP-106-Managed-File-API-tt5105673.html)
-\
+
 {children}

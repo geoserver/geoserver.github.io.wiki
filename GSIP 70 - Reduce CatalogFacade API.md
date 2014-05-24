@@ -33,7 +33,7 @@ Proposal
 
 The following proposal aims to reduce the {{CatalogFacade}} API, as long
 as reducing the number of methods in an interface is considered a good
-thing.\
+thing.
 Plan is to apply the following {{CatalogFacade}} API changes and through
 a one release deprecation cycle applying the proposed method removal.
 
@@ -46,19 +46,19 @@ with.
 
 Currently, the {{CatalogFacade}} interface matches almost 1 - 1 the
 {{Catalog}} interface in terms of “CRUD” (Create, Read, Update, Delete)
-methods:\
+methods:
 \* 8 {{add (XInfo)}} methods could be synthesized into a single {{add
-(CatalogInfo)}}\
+(CatalogInfo)}}
 \* 8 {{remove (XInfo)}} methods could be synthesized into a single
-{{remove (CatalogInfo)}}\
+{{remove (CatalogInfo)}}
 \* 8 {{save (XInfo)}} methods could be synthesized into a single {{save
-(CatalogInfo)}}\
+(CatalogInfo)}}
 \* 18 query methods that return a single result could be reduced to the
 new {{<T extends CatalogInfo> get (Class<T> type, Predicate<T> filter)}}
-method. This includes:\
-**\* All the } methods;\
-**\* All the {{getXByName (String name)}} methods;\
-**\* Others like }, };\
+method. This includes:
+**\* All the } methods;
+**\* All the {{getXByName (String name)}} methods;
+**\* Others like }, };
 ** 13 query methods that return a {{List}} of catalog info objects could
 be reduced to the new {{<T extends CatalogInfo> Iterator<T> list
 (Class<T> of, Predicate<T> filter, Integer offset, Integer count)}}
@@ -72,7 +72,7 @@ methods.
 
 So, being a lower level API than {{Catalog}}, it would be good to
 *reduce* its API (i.e. going through a deprecation cycle) to the most
-basic and compact:\
+basic and compact:
 
     interface CatalogFacade{
 
@@ -293,20 +293,20 @@ State here any backwards compatibility issues.
 Voting
 ------
 
-Alessio Fabiani: \
-Andrea Aime: \
-Ben Caradoc Davies: \
-Christian Mueller:\
-Gabriel Roldan:\
-Jody Garnett: +1 on the idea (note impact to backwards compatibility)\
-Jukka Rahkonen: \
-Justin Deoliveira: \
-Phil Scadden: \
+Alessio Fabiani: 
+Andrea Aime: 
+Ben Caradoc Davies: 
+Christian Mueller:
+Gabriel Roldan:
+Jody Garnett: +1 on the idea (note impact to backwards compatibility)
+Jukka Rahkonen: 
+Justin Deoliveira: 
+Phil Scadden: 
 Simone Giannecchini:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

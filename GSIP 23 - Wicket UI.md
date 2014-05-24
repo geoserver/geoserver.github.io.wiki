@@ -6,11 +6,11 @@ Overview
 
 A new web administration tool based on the Apache Wicket framework.
 
-[Motivation|\#motivation]\
-[Proposal|\#proposal]\
-[Backwards Compatability|\#backwardscompatibility]\
-[Feedback|\#feedback]\
-[Voting|\#voting]\
+[Motivation|\#motivation]
+[Proposal|\#proposal]
+[Backwards Compatability|\#backwardscompatibility]
+[Feedback|\#feedback]
+[Voting|\#voting]
 [Links|\#links]
 
 #### Proposed By
@@ -263,7 +263,7 @@ or metadata about a main page in the application:
     }
 
 Now instead of manually creating each link we delegate to the
-{{MapPageInfo}} extension point:\
+{{MapPageInfo}} extension point:
 
     //constructor
     public GeoServerHomePage() {
@@ -305,13 +305,13 @@ Consider the following class diagram:
 )ext.png!
 
 To define a page extension point we create a subclass of
-{{WebPageInfo}}:\
+{{WebPageInfo}}:
 
     class MainPageInfo extends WebPageInfo<GeoServerBasePage> {
 
     }
 
-And loading extensions becomes:\
+And loading extensions becomes:
 
     GeoServerExtensions.extensions( MainPageInfo.class );
 
@@ -329,16 +329,16 @@ to GeoServer programatically.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +1\
-Justin Deoliveira: +1\
-Jody Garnett: +1\
-Saul Farber: +1\
+Andrea Aime: +1
+Alessio Fabiani: +1
+Justin Deoliveira: +1
+Jody Garnett: +1
+Saul Farber: +1
 Rob Atkinson: +1
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

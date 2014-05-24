@@ -34,13 +34,13 @@ perspective this interpretation of “current” time is quite unexpected.
 
 This point is also included as Recommendation b. in the “OGC Best
 Practice for using Web Map Services (WMS) with Time-Dependent or
-Elevation-Dependent Data”\
-{quote}\
+Elevation-Dependent Data”
+{quote}
 Rec. b The default time dimension value SHOULD be the value that is
-closest to the time at \
-which the request was received.\
+closest to the time at 
+which the request was received.
 ([http://external.opengeospatial.org/twiki\_public/pub/MetOceanDWG/MetOceanWMSBPOnGoingDrafts/12-111r1\_Best\_Practices\_for\_WMS\_with\_Time\_or\_Elevation\_dependent\_data.pdf](http://external.opengeospatial.org/twiki_public/pub/MetOceanDWG/MetOceanWMSBPOnGoingDrafts/12-111r1_Best_Practices_for_WMS_with_Time_or_Elevation_dependent_data.pdf),
-page 18)\
+page 18)
 {quote}
 
 For most cases, the default time should be the one nearest to the
@@ -131,7 +131,7 @@ provides the default value and the capabilities document representation
 for the given resource and dimension combination.
 
 The default value setting UI component are included in the
-DimensionEditor:\
+DimensionEditor:
 ![image](geoserver_dim_default_value_editor.png)
 
 The editor field for the reference value checks the validity of the
@@ -179,15 +179,15 @@ issue of selecting the time furtherest in the future for “current” time.
 Voting
 ------
 
-Alessio Fabiani: \
-Andrea Aime: +1\
-Ben Caradoc Davies: +1\
-Christian Mueller:\
-Gabriel Roldan: +1\
-Jody Garnett: +1\
-Jukka Rahkonen: +1+1\
-Justin Deoliveira:\
-Phil Scadden: +1+1\
+Alessio Fabiani: 
+Andrea Aime: +1
+Ben Caradoc Davies: +1
+Christian Mueller:
+Gabriel Roldan: +1
+Jody Garnett: +1
+Jukka Rahkonen: +1+1
+Justin Deoliveira:
+Phil Scadden: +1+1
 Simone Giannecchini: +1
 
 Links

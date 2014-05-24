@@ -65,21 +65,21 @@ State here any backwards compatibility issues.
 Voting
 ------
 
-Alessio Fabiani: +1\
-Andrea Aime: +1\
-Ben Caradoc Davies: \
-Christian Mueller:\
-Gabriel Roldan:\
-Jody Garnett: \
-Jukka Rahkonen: \
-Justin Deoliveira: +1\
-Phil Scadden: \
+Alessio Fabiani: +1
+Andrea Aime: +1
+Ben Caradoc Davies: 
+Christian Mueller:
+Gabriel Roldan:
+Jody Garnett: 
+Jukka Rahkonen: 
+Justin Deoliveira: +1
+Phil Scadden: 
 Simone Giannecchini: +0
 
 Links
 -----
 
 [JIRA Task|[GEOS–6294] Graduate the importer module to extension
-status]\
-[Email Discussion|]\
+status]
+[Email Discussion|]
 [Wiki Page|]

@@ -24,8 +24,8 @@ Motivation
 When dealing with complicated styles (1000 line+) the GetLegendGraphic
 response becomes un-usable due to the large number of Rules involved.
 While there is some support for a SCALE parameter to automatically
-filter Rules, this is still not sufficient for complicated styles. \
-|| Example ||\
+filter Rules, this is still not sufficient for complicated styles. 
+|| Example ||
 | ![image](GeolUnitGetLegendGraphic.png|thumbnail) |
 
 This proposal is to cut down the GetLegendGraphic result reflect only
@@ -41,7 +41,7 @@ This proposal intends to treat GetLegendGraphics in a similar fashion to
 GetFeatureInfo (providing additional parameters from the associated
 GetMapRequest to allow the result to more accurately be determined).
 
-|| BEFORE || AFTER |\
+|| BEFORE || AFTER |
 | ![image](TigerNY.png) | ![image](TigerNYFiltered.png) |
 
 The above style can be simplified using the SCALE parameter, however
@@ -60,15 +60,15 @@ LegendOptions.
 
 The following work is expected:
 
-\# Parse additional GetMap parameters\
-\#\* Establish bounds (using BBOX and SRS)\
-\#\* Calculate SCALE (or use user supplied value)\
-\# For each Layer:\
-\#\# Short List Rules\
-\#\#\* Process Rules according to SCALE\
-\#\#\* Construct a Query for Each remaining Rule\
-\#\#\* Check if resulting FeatureCollection isEmpty ()\
-\#\# Cut down the style to only list the short-listed rules\
+\# Parse additional GetMap parameters
+\#\* Establish bounds (using BBOX and SRS)
+\#\* Calculate SCALE (or use user supplied value)
+\# For each Layer:
+\#\# Short List Rules
+\#\#\* Process Rules according to SCALE
+\#\#\* Construct a Query for Each remaining Rule
+\#\#\* Check if resulting FeatureCollection isEmpty ()
+\#\# Cut down the style to only list the short-listed rules
 \# Pass the Resulting Layers+Styles to the normal GetLegendGraphics code
 
 And update the documentation with an example:
@@ -120,20 +120,20 @@ classes.
 Voting
 ------
 
-Alessio Fabiani: \
-Andrea Aime: \
-Ben Caradoc Davies: \
-Christian Mueller:\
-Gabriel Roldan:\
-Jody Garnett: \
-Jukka Rahkonen: \
-Justin Deoliveira:\
-Phil Scadden: \
+Alessio Fabiani: 
+Andrea Aime: 
+Ben Caradoc Davies: 
+Christian Mueller:
+Gabriel Roldan:
+Jody Garnett: 
+Jukka Rahkonen: 
+Justin Deoliveira:
+Phil Scadden: 
 Simone Giannecchini:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

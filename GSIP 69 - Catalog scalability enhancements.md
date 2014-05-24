@@ -56,14 +56,14 @@ Given a relatively large number of {{Catalog}} configuration objects:
 
 - Identify [some exemplary use cases|\#use\_cases] that result in
 scalability/performance bottle necks throughout the GeoServer code
-base;\
+base;
 - Identify the needed [requirements|\#requirements] and main QA goals to
-satisfactorily solve the problems described in the use cases;\
+satisfactorily solve the problems described in the use cases;
 - Design [Catalog API enhancements|\#api] that fulfill the
-requirements;\
+requirements;
 - To **validate the API design** by providing more than one [concrete
 backend implementation|\#api\_validation], and to upgrade the
-{{Catalog}} client code from the exemplary use cases.\
+{{Catalog}} client code from the exemplary use cases.
 - To provide [general guidelines|\#adoption\_guidelines] on how and when
 to progressively adopt the new API methods.
 
@@ -113,9 +113,9 @@ proposal:
 Proposed Catalog API extensions
 -------------------------------
 
-{quote}\
+{quote}
 The following is a summary of the API proposal. Check the [GSIP 69 - API
-Proposal] page for further detail.\
+Proposal] page for further detail.
 {quote}
 
 {excerpt-include:GSIP 69 - API Proposal|nopanel=true}
@@ -140,15 +140,15 @@ implementation](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#GSIP69-
 , a JDBC based catalog and configuration storage has been developed.
 
 The current prototype for the JDBC backend is located at [this github
-branch|https://github.com/groldan/geoserver/tree/GSIP69/src/community/jdbcconfig].\
+branch|https://github.com/groldan/geoserver/tree/GSIP69/src/community/jdbcconfig].
 The *jdbcconfig* community module is based on the *spring-jdbc*
 framework, and utilizes a RDBMS (either H2 or PostgreSQL at the time of
 writing) as a key/value store with extra indices for Catalog objects
-‘searchable’ properties.\
+‘searchable’ properties.
 The key on this single-table store is the object identifier and the
 value it’s XStream representation, leveraging exactly the same
 serialization mechanism GeoServer uses for the on-disk catalog
-persistence.\
+persistence.
 This is so to minimize the maintenance costs while the Catalog and
 configuration object model evolves, hence having to maintain only the
 XStream persistence code for both the on-disk and database back ends.
@@ -157,13 +157,13 @@ API Adoption Guidelines
 -----------------------
 
 \# If you need to get a count of Catalog objects, use the {{count}}
-method instead of {{getXXX ().size ()}}:\
+method instead of {{getXXX ().size ()}}:
 
      int allLayers = catalog.count(LayerInfo.class, Predicates.acceptAll());
      int workspaceLayers = catalog.count(LayerInfo.class, Predicates.equal("resource.workspace.id", workspaceId);
 
 \# If only a subset of objects is needed, consider using a {{Filter}}
-instead of in-process filtering:\
+instead of in-process filtering:
 
      //BAD:
      for(LayerInfo layer : catalog.getLayers()){
@@ -184,7 +184,7 @@ instead of in-process filtering:\
       CloseableIteratorAdapter.close(layers);
     }
 
-\# Push sorting to the backend:\
+\# Push sorting to the backend:
 
      //BAD:
      List<StyleInfo> styles = new ArrayList<StyleInfo>(catalog.getStyles());
@@ -202,7 +202,7 @@ instead of in-process filtering:\
      Iterator<StyleInfo> styles = catalog.list(StyleInfo.class, acceptAll(), null, null, sortOrder);
 
 \# Use catalog backend’s paging, even if what you really want is a List
-and not an Iterator:\
+and not an Iterator:
 
      int startIndex = 50;
      int pageSize = 25;
@@ -235,27 +235,27 @@ untouched.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani:\
-Ben Caradoc Davies: +1\
-Gabriel Roldan: +1\
-Justin Deoliveira: +1\
-Jody Garnett: +1\
+Andrea Aime: +1
+Alessio Fabiani:
+Ben Caradoc Davies: +1
+Gabriel Roldan: +1
+Justin Deoliveira: +1
+Jody Garnett: +1
 Simone Giannecchini: +1
 
 Links
 -----
 
-\* [JIRA Task](http://jira.codehaus.org/browse/GEOS-5260) \
-\* Email Discussion\
- **\* \
+\* [JIRA Task](http://jira.codehaus.org/browse/GEOS-5260) 
+\* Email Discussion
+ **\* 
 **\*
-[[http://osgeo-org.1560.n6.nabble.com/Re-GSIP-69-Catalog-scalability-enhancements-OGC-Filters-VS-predicate-tc4936553.html](http://osgeo-org.1560.n6.nabble.com/Re-GSIP-69-Catalog-scalability-enhancements-OGC-Filters-VS-predicate-tc4936553.html)]\
- **\* \
+[[http://osgeo-org.1560.n6.nabble.com/Re-GSIP-69-Catalog-scalability-enhancements-OGC-Filters-VS-predicate-tc4936553.html](http://osgeo-org.1560.n6.nabble.com/Re-GSIP-69-Catalog-scalability-enhancements-OGC-Filters-VS-predicate-tc4936553.html)]
+ **\* 
 **\*
-[[http://osgeo-org.1560.n6.nabble.com/Re-GSIP-69-Catalog-scalability-enhancements-fast-startup-tc4941645.html](http://osgeo-org.1560.n6.nabble.com/Re-GSIP-69-Catalog-scalability-enhancements-fast-startup-tc4941645.html)]\
- **\* \
+[[http://osgeo-org.1560.n6.nabble.com/Re-GSIP-69-Catalog-scalability-enhancements-fast-startup-tc4941645.html](http://osgeo-org.1560.n6.nabble.com/Re-GSIP-69-Catalog-scalability-enhancements-fast-startup-tc4941645.html)]
+ **\* 
 **\*
-[[http://osgeo-org.1560.n6.nabble.com/Re-GSIP-69-Catalog-scalability-enhancements-proof-of-concept-tc4936635.html](http://osgeo-org.1560.n6.nabble.com/Re-GSIP-69-Catalog-scalability-enhancements-proof-of-concept-tc4936635.html)]\
+[[http://osgeo-org.1560.n6.nabble.com/Re-GSIP-69-Catalog-scalability-enhancements-proof-of-concept-tc4936635.html](http://osgeo-org.1560.n6.nabble.com/Re-GSIP-69-Catalog-scalability-enhancements-proof-of-concept-tc4936635.html)]
 \* [Current development
 branch|[https://github.com/groldan/geoserver/tree/GSIP69/](https://github.com/groldan/geoserver/tree/GSIP69/)]

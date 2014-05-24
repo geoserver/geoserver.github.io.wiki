@@ -43,7 +43,7 @@ The proposed new interfaces can be found here:
 
 \*
 [CatalogDAO](http://github.com/jdeolive/geoserver/blob/catalog_dao/main/src/main/java/org/geoserver/catalog/CatalogDAO.java)
-\
+
  \*
 [GeoServerDAO](http://github.com/jdeolive/geoserver/blob/catalog_dao/main/src/main/java/org/geoserver/config/GeoServerDAO.java)
 
@@ -53,13 +53,13 @@ dao implementations.
 
 \*
 [DefaultCatalogDAO](http://github.com/jdeolive/geoserver/blob/catalog_dao/main/src/main/java/org/geoserver/catalog/impl/DefaultCatalogDAO.java)
-\
+
  \*
 [DefaultGeoServerDAO](http://github.com/jdeolive/geoserver/blob/catalog_dao/main/src/main/java/org/geoserver/config/DefaultGeoServerDAO.java)
-\
+
  \*
 [CatalogImpl](http://github.com/jdeolive/geoserver/blob/catalog_dao/main/src/main/java/org/geoserver/catalog/impl/CatalogImpl.java)
-\
+
  \*
 [GeoServerImpl](http://github.com/jdeolive/geoserver/blob/catalog_dao/main/src/main/java/org/geoserver/config/impl/GeoServerImpl.java)
 
@@ -78,17 +78,17 @@ will be 100% backwards compatible.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +1\
-Simone Giannecchini: +0\
-Ben Caradoc Davies:\
-Jody Garnett: +1\
-Mark Leslie: +1\
+Andrea Aime: +1
+Alessio Fabiani: +1
+Simone Giannecchini: +0
+Ben Caradoc Davies:
+Jody Garnett: +1
+Mark Leslie: +1
 Rob Atkinson: +0
 
 Links
 -----
 
-[JIRA Task](http://jira.codehaus.org/browse/GEOS-3806) \
-[Email Discussion|]\
+[JIRA Task](http://jira.codehaus.org/browse/GEOS-3806) 
+[Email Discussion|]
 [Wiki Page](http://geoserver.org/pages/viewpage.action?pageId=22708796)

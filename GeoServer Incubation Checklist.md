@@ -39,13 +39,13 @@ Copyright and License
 ---------------------
 
 \1. (/) All project source code is available under an Open Source
-license.\
-2. (/) Project documentation is available under an open license.\
+license.
+2. (/) Project documentation is available under an open license.
 3. (/) The project code, documentation and data has been adequately
 vetted to assure it is all properly licensed, and a copyright notice
-included: [GeoServer Provenance Review]\
+included: [GeoServer Provenance Review]
 4. (/) The project maintains a list of all copyright holders identified
-in the Provenance Review Document.\
+in the Provenance Review Document.
 5. (/) All code contributors have agreed to abide by the project’s
 license policy, and this agreement has been documented and archived.
 
@@ -53,10 +53,10 @@ Process
 -------
 
 \1. (/) The project has code under configuration management:
-[http://github.com/geoserver](http://github.com/geoserver)\
+[http://github.com/geoserver](http://github.com/geoserver)
 2. (/) The project uses an issue tracker and keeps the status of the
 issue tracker up to date:
-[http://jira.codehaus.org/browse/GEOS](http://jira.codehaus.org/browse/GEOS)\
+[http://jira.codehaus.org/browse/GEOS](http://jira.codehaus.org/browse/GEOS)
 3. (/) The project has documented its management processes:
 [http://docs.geoserver.org/stable/en/developer](http://docs.geoserver.org/stable/en/developer)/
 
@@ -171,7 +171,7 @@ bundled with appropriate distributions.
 
 Platform independent packages as well as Windows and OSX installers are
 build for every release, moreover platform independent packages are
-built every night and made available to the user community for testing.\
+built every night and made available to the user community for testing.
 \*
 [http://live.osgeo.org/en/overview/geoserver\_overview.html](http://live.osgeo.org/en/overview/geoserver_overview.html)
 

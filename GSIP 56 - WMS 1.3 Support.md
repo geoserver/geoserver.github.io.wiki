@@ -34,7 +34,7 @@ Proposal
 --------
 
 In general the WMS 1.3 protocol does not change much protocol wise so
-implementing the new version \
+implementing the new version 
 is actually done with minimal effort compared to implementing new
 versions of other services such as WCS 1.1 and WFS 1.1.
 
@@ -208,19 +208,19 @@ systems.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +1\
-Simone Giannecchini: +0\
-Ben Caradoc Davies: +1\
-Jody Garnett: +1\
-Mark Leslie:\
-Rob Atkinson:\
-Justin Deoliveira: +1\
+Andrea Aime: +1
+Alessio Fabiani: +1
+Simone Giannecchini: +0
+Ben Caradoc Davies: +1
+Jody Garnett: +1
+Mark Leslie:
+Rob Atkinson:
+Justin Deoliveira: +1
 Gabriel Roldan: +1
 
 Links
 -----
 
-[JIRA Task](http://jira.codehaus.org/browse/GEOS-2685) \
-[Email Discussion|]\
+[JIRA Task](http://jira.codehaus.org/browse/GEOS-2685) 
+[Email Discussion|]
 [Wiki Page|]

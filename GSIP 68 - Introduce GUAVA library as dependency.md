@@ -44,34 +44,34 @@ In a nutshell, excerpt from the [Guava
 Explained](http://code.google.com/p/guava-libraries/wiki/GuavaExplained)
 wiki:
 
-- Basic utilities: Make using the Java language more pleasant\
+- Basic utilities: Make using the Java language more pleasant
 - Collections: Guava’s extensions to the JDK collections ecosystem.
-These are some of the most mature and popular parts of Guava.\
+These are some of the most mature and popular parts of Guava.
 - Caches: Local caching, done right, and supporting a wide variety of
-expiration behaviors.\
+expiration behaviors.
 - Functional idioms: Used sparingly, Guava’s functional idioms can
-significantly simplify code.\
+significantly simplify code.
 - Concurrency: Powerful, simple abstractions to make it easier to write
-correct concurrent code.\
+correct concurrent code.
 - Strings: A few extremely useful string utilities: splitting, joining,
-padding, and more.\
+padding, and more.
 - Primitives: operations on primitive types, like int and char, not
-provided by the JDK, including unsigned variants for some types.\
+provided by the JDK, including unsigned variants for some types.
 - Ranges: Guava’s powerful API for dealing with ranges on Comparable
-types, both continuous and discrete.\
+types, both continuous and discrete.
 - I/O: Simplified I/O operations, especially on whole I/O streams and
-files, for Java 5 and 6.\
+files, for Java 5 and 6.
 - Hashing: Tools for more sophisticated hashes than what’s provided by
-Object.hashCode (), including Bloom filters.\
+Object.hashCode (), including Bloom filters.
 - EventBus: Publish-subscribe-style communication between components
 without requiring the components to explicitly register with one
-another.\
+another.
 - Math: Optimized, thoroughly tested math utilities not provided by the
 JDK.
 
 ### How easy is to add it?
 
-It’s on maven central, so just:\
+It’s on maven central, so just:
 
        <dependency>
           <groupId>com.google.guava</groupId>
@@ -83,8 +83,8 @@ It’s on maven central, so just:\
 
 It’s a single but sizable Jar, around 1.5 MB. In order not to increase
 the size of our downloads too much, it looks like at least we could get
-rid for the following libraries (thanks Andrea):\
-1,6M aspectjweaver~~1.6.8.jar\
+rid for the following libraries (thanks Andrea):
+1,6M aspectjweaver~~1.6.8.jar
 1,2M xercesImpl~~2.7.1.jar
 
 ### What are some concrete benefits for GeoServer?
@@ -93,17 +93,17 @@ The following are just some small concrete examples of using Guava
 utilities in GeoServer, and focus only on the bits that I got to use so
 far.
 
-#### Caches.\
- We use a lot of caches. Specially in core classes like {{CatalogImpl}} and {{ResourcePool}}.\
- Some are plain {{HashMap}}, some others are custom crafted specializations of {{SoftValueHashMap}} . Some need to do additional clean up when a resource is evicted from the cache.\
- So in {{ResourcePool}} we have all these cases. Replacing those HashMaps and custom classes by Guava {{Cache}} makes for doing more with less code:\
- - Set cache capacity bound;\
- - Entry expiration based on last access time or last read time;\
- - Ability to use weak keys and/or soft value references\
- - Concurrency hints ( the table is internally partitioned to try to permit the indicated number of\
-concurrent updates without thread contention.)\
- - For the cases where resource clean up needs to be done upon entry eviction, encapsulates the cache population logic and entry eviction hooks into a single object, so\
-related logic remains close.:\
+#### Caches.
+ We use a lot of caches. Specially in core classes like {{CatalogImpl}} and {{ResourcePool}}.
+ Some are plain {{HashMap}}, some others are custom crafted specializations of {{SoftValueHashMap}} . Some need to do additional clean up when a resource is evicted from the cache.
+ So in {{ResourcePool}} we have all these cases. Replacing those HashMaps and custom classes by Guava {{Cache}} makes for doing more with less code:
+ - Set cache capacity bound;
+ - Entry expiration based on last access time or last read time;
+ - Ability to use weak keys and/or soft value references
+ - Concurrency hints ( the table is internally partitioned to try to permit the indicated number of
+concurrent updates without thread contention.)
+ - For the cases where resource clean up needs to be done upon entry eviction, encapsulates the cache population logic and entry eviction hooks into a single object, so
+related logic remains close.:
 
 
      ....
@@ -143,13 +143,13 @@ related logic remains close.:\
 
 - Eliminates the need for the [“double checked logic
 anti-pattern”](http://en.wikipedia.org/wiki/Double-checked_locking) , so
-that every get method on cacheable contents becomes basically:\
+that every get method on cacheable contents becomes basically:
 
        public void getFoo(someKey){
           return fooCache.get(someKey);
        }
 
-instead of\
+instead of
 
      public void getFoo(someKey){
         Foo foo = fooCache.get(someKey);
@@ -421,56 +421,56 @@ that seemed more appealing to me:
 
 - [Some points on the Guava philosophy,
 explained.](http://code.google.com/p/guava-libraries/wiki/PhilosophyExplained)
-\
+
 - “The”Guava Explained"
 wiki“:[http://code.google.com/p/guava-libraries/wiki/GuavaExplained](http://code.google.com/p/guava-libraries/wiki/GuavaExplained)
-\
+
 -”Presentation slides focusing on base, primitives, and
 io“:[http://guava-libraries.googlecode.com/files/Guava\_for\_Netflix\_.pdf](http://guava-libraries.googlecode.com/files/Guava_for_Netflix_.pdf)
-\
+
 -”Presentation slides focusing on
 cache“:[http://guava-libraries.googlecode.com/files/ConcurrentCachingAtGoogle.pdf](http://guava-libraries.googlecode.com/files/ConcurrentCachingAtGoogle.pdf)
-\
+
 -”Presentation slides focusing on
 util.concurrent“:[http://guava-libraries.googlecode.com/files/guava-concurrent-slides.pdf](http://guava-libraries.googlecode.com/files/guava-concurrent-slides.pdf)
-\
+
 -”What are the big improvements between guava and apache equivalent
 libraries?“:[http://stackoverflow.com/questions/4542550/what-are-the-big-improvements-between-guava-and-apache-equivalent-libraries](http://stackoverflow.com/questions/4542550/what-are-the-big-improvements-between-guava-and-apache-equivalent-libraries)
-\
+
 -”Writing more elegant comparison logic with Guava’s
 Ordering“:[http://www.polygenelubricants.com/2010/10/elegant-comparison-logic-with-guava.html](http://www.polygenelubricants.com/2010/10/elegant-comparison-logic-with-guava.html)
-\
+
 -”Creating a fluent interface for Google
 Collections“:[http://codemonkeyism.com/creating-a-fluent-interface-for-google-collections](http://codemonkeyism.com/creating-a-fluent-interface-for-google-collections)/
-\
+
 -”Google’s guava java: the easy
 parts“:[http://www.copperykeenclaws.com/googles-guava-java-the-easy-parts](http://www.copperykeenclaws.com/googles-guava-java-the-easy-parts)/
-\
+
 -”Beautiful code with Google Collections, Guava and static
 imports":[http://codemunchies.com/2009/10/beautiful-code-with-google-collections-guava-and-static-imports-part-1](http://codemunchies.com/2009/10/beautiful-code-with-google-collections-guava-and-static-imports-part-1)/
 
 Feedback
 --------
 
-Jody Garnett: \
+Jody Garnett: 
 {quote}…Well I really like that set of capabilities; while it would
 represent an increased learning curve to work on GeoServer - it would be
 a win if we could remove a few more dependencies. We may need to duck
 back into GeoTools to make that happen; but that would perhaps not be a
-bad thing.{quote}\
-{quote}\
+bad thing.{quote}
+{quote}
 …We are welcome to peruse this library for GeoServer prior to that
 point. I also have some uDig code that used the earlier google
 collections library that I can fix up (and get some experience).
 
 So you are getting two bits of feedback:
 
-- Yes - but not for GeoTools until after 8.0\
+- Yes - but not for GeoTools until after 8.0
 - A good trade if we cut down or out the other dependencies (coming from
-GeoTools)\
+GeoTools)
 {quote}
 
-Justin Deoliveira:\
+Justin Deoliveira:
 {quote}The guava library looks beautiful, no question there, and there
 is a lot of hype around it at the moment on all the java blogs. But as I
 mentioned before, and as jody mentioned i don’t love the idea just
@@ -485,9 +485,9 @@ I would actually be more in favor of a lower level effort at the
 geotools level to replace commons with guava. Obviously though that is a
 larger effort and by no means meant to block the proposal{quote}
 
-Andrea Aime:\
+Andrea Aime:
 {quote}I feel the same, but at the same time I’m worried the code will
-turn into COBOL pretty soon if we don’t do some effort to modernize it.\
+turn into COBOL pretty soon if we don’t do some effort to modernize it.
 The situation with scripting languages and the various “java successors”
 seems like a grand royal mess that is not going to give us a clear
 successor to Java anytime soon, so we better try to get onto more
@@ -495,7 +495,7 @@ compact/modern code and try to prolongue the life of the code base as
 much as possible.
 
 Of course once we adopt Guava we must make an effort to use it instead
-of commons wherever\
+of commons wherever
 possible/makes sense to get some uniformity back.{quote}
 
 Backwards Compatibility
@@ -508,14 +508,14 @@ foreseen.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +1\
-Ben Caradoc Davies: +0\
-Gabriel Roldan: +1\
-Justin Deoliveira: +0\
-Jody Garnett: +1\
-Mark Leslie:\
-Rob Atkinson:\
+Andrea Aime: +1
+Alessio Fabiani: +1
+Ben Caradoc Davies: +0
+Gabriel Roldan: +1
+Justin Deoliveira: +0
+Jody Garnett: +1
+Mark Leslie:
+Rob Atkinson:
 Simone Giannecchini:
 
 Links
@@ -523,5 +523,5 @@ Links
 
 [Email
 Discussion](http://osgeo-org.1803224.n2.nabble.com/GeoWebCache-Config-UI-tt7116400.html#a7119449)
-\
+
 [Jira](http://jira.codehaus.org/browse/GEOS-4938)

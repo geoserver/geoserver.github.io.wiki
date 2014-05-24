@@ -33,16 +33,16 @@ n/a
 Voting
 ------
 
-Andrea Aime: \
-Alessio Fabiani\
-Justin Deoliveira:\
-Jody Garnett:\
-Saul Farber:\
+Andrea Aime: 
+Alessio Fabiani
+Justin Deoliveira:
+Jody Garnett:
+Saul Farber:
 Rob Atkinson:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

@@ -17,13 +17,13 @@ used in practice:
 
 ### InputStream Example
 
-LoggingStartupContextListener is an example that uses an input stream:\
+LoggingStartupContextListener is an example that uses an input stream:
 
     File f= loader.find( "logging.xml" );
     XStreamPersister xp = new XStreamPersisterFactory().createXMLPersister();
     BufferedInputStream in = new BufferedInputStream( new FileInputStream( f ) );
 
-LoggingStartupContextListener after:\
+LoggingStartupContextListener after:
 
     Resource r= loader.get( "logging.xml" );
     XStreamPersister xp = new XStreamPersisterFactory().createXMLPersister();
@@ -31,14 +31,14 @@ LoggingStartupContextListener after:\
 
 ### Output Stream Example
 
-StyleResource is an example that uses an output stream:\
+StyleResource is an example that uses an output stream:
 
     f = loader.createFile(path) ;
     BufferedOutputStream out = new BufferedOutputStream( new FileOutputStream ( f ) );
     SLDFormat format = new SLDFormat(true);
     format.toRepresentation(style).write(out);
 
-StyleResource after:\
+StyleResource after:
 
     BufferedOutputStream out = new BufferedOutputStream( loader.get(path).out() );
     SLDFormat format = new SLDFormat(true);
@@ -47,7 +47,7 @@ StyleResource after:\
 ### Directory Contents
 
 GlobalSettingsPage is an example that reviews the contents of a
-directory:\
+directory:
 
     File logsDirectory = loader.find("logs");
     if(logsDirectory.exists() && logsDirectory.isDirectory()) {
@@ -60,7 +60,7 @@ directory:\
        Collections.sort(logProfiles, String.CASE_INSENSITIVE_ORDER);
     }
 
-Direct migration of logic to use Resource list:\
+Direct migration of logic to use Resource list:
 
     Resource logsDirectory = loader.get("logs");
     if(logsDirectory.isExists() && logsDirectory.isDirectory()) {
@@ -75,13 +75,13 @@ Direct migration of logic to use Resource list:\
 
 ### File Example
 
-ApplicationSchemaXSD is an example that requires the use of a File:\
+ApplicationSchemaXSD is an example that requires the use of a File:
 
     File schemaFile = null;
     schemaFile = catalog.getResourceLoader().find("workspaces" + "/" + prefix + "/" + store + "/" + name + "/schema.xsd");
     ftSchema = Schemas.parse(schemaFile.getAbsolutePath(), locators, null);
 
-Migrated:\
+Migrated:
 
     File schemaFile = null;
     schemaFile = catalog.getResourceLoader().get( Paths.path("workspaces",prefix,store,name,"schema.xsd") ).file();
@@ -98,48 +98,48 @@ GeoServerResourceLoader logic with a minimum of fuss and bother.
 
 ### GeoServerResourceLoader createDirectory
 
-createDirectory (File parentFile, String location)\
+createDirectory (File parentFile, String location)
 
     String path = Paths.convert(loader.getBaseDirectory(), parentFile, location );
     Resource resource = loader.get( path );
     File directory = Resources.createNewDirectory(resource);
 
-createDirectory (File parentFile, String… location)\
+createDirectory (File parentFile, String… location)
 
     String path = Paths.convert(loader.getBaseDirectory(), parentFile, location );
     Resource resource = loader.get( path );
     File directory = Resources.createNewDirectory(resource);
 
-createDirectory (String location)\
+createDirectory (String location)
 
     Resource resource = loader.get( Paths.convert(location) );
     File directory = Resources.createNewDirectory(resource);
 
-createDirectory (String… location)\
+createDirectory (String… location)
 
     Resource resource = loader.get( Paths.path(location) );
     File directory = Resources.createNewDirectory(resource);
 
 ### GeoServerResourceLoader createFile
 
-createFile (File parentFile, String location):\
+createFile (File parentFile, String location):
 
     String path = Paths.convert(loader.getBaseDirectory(), parentFile, location );
     Resource resource = loader.get( path );
     File file = Resources.createNewFile(resource);
 
-createFile (File parentFile, String… location):\
+createFile (File parentFile, String… location):
 
     String path = Paths.convert(loader.getBaseDirectory(), parentFile, location );
     Resource resource = loader.get( path );
     File file = Resources.createNewFile(resource);
 
-createFile (String location):\
+createFile (String location):
 
     Resource resource = get( Paths.convert(location) );
     File file = Resources.createNewFile( resource );
 
-createFile (String… location):\
+createFile (String… location):
 
     Resource resource = get( Paths.path(location) );
     File file = Resources.createNewFile( resource );
@@ -149,23 +149,23 @@ createFile (String… location):\
 Resources.findFile returns a file if available. A DIRECTORY resource
 returns dir (), RESOURCE returns file (), and UNDEFINED returns null.
 
-find ( String location):\
+find ( String location):
 
     Resource resource = loader.get( Paths.convert(location) );
     File file = Resources.findFile( resource );
 
-find ( String… location ):\
+find ( String… location ):
 
     Resource resource = loader.get( Paths.path(location) );
     File file = Resources.findFile( resource );
 
-find (File parentFile, String location):\
+find (File parentFile, String location):
 
     String path = Paths.convert(loader.getBaseDirectory(), parentFile, location );
     Resource resource = get( path );
     File file = Resources.findFile( resource );
 
-find ( File parentFile, String… location ):\
+find ( File parentFile, String… location ):
 
     String path = Paths.convert(loader.getBaseDirectory(), parentFile, location)
     Resource resource = loader.get( path );
@@ -176,24 +176,24 @@ find ( File parentFile, String… location ):\
 Resource.dir () will create a directory if needed (i.e. the expected
 behaviour for findOrCreateDirectory).
 
-findOrCreateDirectory (File, String):\
+findOrCreateDirectory (File, String):
 
     String path = Paths.convert(loader.getBaseDirectory(),parentFile,location);
     Resource resource = loader.get( path );
     File directory = resource.dir();
 
-findOrCreateDirectory (File, String…):\
+findOrCreateDirectory (File, String…):
 
     String path = Paths.convert(getBaseDirectory(), parentFile, location);
     Resource resource = get(path);
     File directory = resource.dir();
 
-findOrCreateDirectory (String):\
+findOrCreateDirectory (String):
 
     Resource resource = loader.get( Paths.convert(location) );        
     File directory = resource.dir();
 
-findOrCreateDirectory (String…):\
+findOrCreateDirectory (String…):
 
     Resource resource = loader.get( Paths.path(location) );        
     File directory = resource.dir();

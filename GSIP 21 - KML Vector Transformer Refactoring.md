@@ -5,12 +5,12 @@ Overview
 --------
 
 Clean up KMLVectorTransformer before it becomes more unmanageable than
-it already is.\
-[Motivation|\#motivation]\
-[Proposal|\#proposal]\
-[Backwards Compatability|\#backwardscompatibility]\
-[Feedback|\#feedback]\
-[Voting|\#voting]\
+it already is.
+[Motivation|\#motivation]
+[Proposal|\#proposal]
+[Backwards Compatability|\#backwardscompatibility]
+[Feedback|\#feedback]
+[Voting|\#voting]
 [Links|\#links]
 
 #### Proposed By
@@ -68,7 +68,7 @@ Classification, or dividing up a KML map into several KML Document
 elements, would allow easier browsing for endusers by dividing the KML
 treeview up by some salient attribute of the data (ie, the treeview
 would have sections for major roads, minor roads, bike lanes, and duck
-crossings).&nbsp; A KMLClassifier interface could be defined as:\
+crossings).&nbsp; A KMLClassifier interface could be defined as:
 
     /**
      * The KMLClassifier interface should be implemented by classes that wish to provide extra
@@ -103,7 +103,7 @@ value of some attribute, etc.
 
 Rather than the current placemark encoding technique of having a single
 method that simply hardcodes the set of information that goes into a
-placemark, we could create an interface like so:\
+placemark, we could create an interface like so:
 
     public interface KMLPlacemarkListener {
         /**
@@ -125,8 +125,8 @@ customizable set of elements for the Placemarks.
 For applications such as the GeoSearch indexing service, it is useful to
 add extra elements to the Document node as well.&nbsp; A similar
 approach to that proposed for Placemark elements could be taken, with
-the interface looking like:\
-\\\\\
+the interface looking like:
+\\\\
 
     public interface KMLDocumentListener {
         /**
@@ -171,16 +171,16 @@ the previous behavior.
 Voting
 ------
 
-Andrea Aime:\
-Alessio Fabiani\
-Justin Deoliveira:\
-Jody Garnett:\
-Saul Farber:\
+Andrea Aime:
+Alessio Fabiani
+Justin Deoliveira:
+Jody Garnett:
+Saul Farber:
 Rob Atkinson:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

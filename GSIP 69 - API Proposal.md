@@ -14,10 +14,10 @@ well as the ability to do **paging** and **sorting**.
 Iterator](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#iterable_or_iterator)
 : Use {{java.util.Iterator}} instead of {{java.lang.Iterable}} as query
 return type. It is better suited to represent a single stream of
-contents and helps keep the API changes to a minimum.\
+contents and helps keep the API changes to a minimum.
 \#
 [CloseableIterator](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#GSIP69-APIProposal-closeableiterator)
-\
+
 
     interface CloseableIterator<T> extends Iterator<T>, Closeable {
         @Override
@@ -28,17 +28,17 @@ contents and helps keep the API changes to a minimum.\
 Search](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#GSIP69-APIProposal-FullTextSearch)
 : Use a special property named {{AnyText}} to indicate a query predicate
 is to be performed against all text properties of a given object type.
-The concept and approach is taken from the OGC CSW specification.\
+The concept and approach is taken from the OGC CSW specification.
 \# [OGC
 Filter](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#GSIP69-APIProposal-predicate)
 : leverage the well known GeoTools OGC Filter constructs as GeoServer
-catalog subsystem’s query model.\
+catalog subsystem’s query model.
 \# [Predicates utility factory
 methods](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#GSIP69-APIProposal-predicates)
 : Static factory methods utility to build well known types of {{Filter}}
 instances, that {{Catalog}} backends can easily identify and translate
 to their native query language, and provide a convenient way of creating
-the most common filters through static imports.\
+the most common filters through static imports.
 
     package org.geoserver.catalog;
     public class Predicates {
@@ -67,7 +67,7 @@ Extensions](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#GSIP69-APIP
 : augment the {{Catalog}} interface with the following four methods, two
 of which are pure convenience ones, to enable counting the number, and
 obtaining a stream of {{Catalog}} objects for a given query predicate,
-and to enable paged queries.\
+and to enable paged queries.
 
     public interface Catalog {
 
@@ -99,7 +99,7 @@ Extensions](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#GSIP69-APIP
 : augment the {{CatalogFacade}} interface with three methods in order to
 cope up with the three main interface use cases in a generic way: a) get
 a single object, b) get a filtered and possibly paged list of objects,
-and c) compute the number of objects that satisfy a query criteria.\
+and c) compute the number of objects that satisfy a query criteria.
 
     public interface CatalogFacade {
         ....
@@ -126,10 +126,10 @@ resources, we need to facilitate streaming. Both the
 suited to streaming idioms at the code level. Although it is practical
 to use the Java enhanced for loop with {{Iterable}} objects, the extra
 burden in using {{Iterator.hasNext ()}} and {{Iterator.next ()}} is very
-small.\
+small.
 We’ll chose to return an {{Iterator}} for the {{Catalog}} query results,
 since it better represents a single *stream* of contents, and it’ll make
-things easier to work with and implement due to:\
+things easier to work with and implement due to:
 - The {{Iterable}} interface represents an unbounded collection of
 objects to which an {{Iterator}} over its contents can be requested
 multiple times. As we’ll be returning the results of a specific query,
@@ -139,7 +139,7 @@ contain state to perform the originating query every time an
 {{Iterator}} is requested. {{Iterable}} also assumes it is cheap to
 request a new {{Iterator}}, while keeping our query return type as
 {{Iterator}} makes the API more clear in that you’re performing a
-potentially expensive query *and* that it could fail. \
+potentially expensive query *and* that it could fail. 
 - As we’ll use a specific subclass of {{Iterator}} - as we’ll see in the
 next section - returning {{Iterable}} would also mean we need to return
 an extra specialization of the {{Iterable}} with it’s {{iterator ()}}
@@ -185,7 +185,7 @@ some sort of “full text search” over catalog resources. The most direct
 example is the UI search boxes. By one side, one would like the search
 to hit more object metadata than the attributes presented on the list of
 layers, for example. So that the search is also performed on attributes
-such as title, abstract, SRS, etc.\
+such as title, abstract, SRS, etc.
 Another benefit of full text search support may come at the
 implementation side of the fence. The current approach at searching on
 the UI is so that the same criteria is applied to a short handful of
@@ -193,7 +193,7 @@ attributes as an OR filter (e.g. {{name like ‘%some text%’ OR
 resource.store.workspace.name like ‘%some text%’ OR resource.store.name
 like ‘%some text%’}}), but it’s likely that an implementation can make a
 more efficient search with a shorter filter such as {{AnyText like
-‘%some text%’}}.\
+‘%some text%’}}.
 Actually, that’s the approach (Filter API wise) adopted by the CSW
 specification: to use a special property name, named {{AnyText}}, that’s
 not part of the object model, but serves as a placeholder for an OGC
@@ -921,7 +921,7 @@ The {{CatalogFacade}} interface is augmented by the following three
 methods in order to cope up with the three main interface use cases in a
 generic way: a) get a single object, b) get a filtered and possibly
 paged list of objects, and c) compute the number of objects that satisfy
-a query criteria.\
+a query criteria.
 
 
     public interface CatalogFacade {

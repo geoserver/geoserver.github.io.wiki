@@ -21,7 +21,7 @@ Chris Holmes
 
 #### Proposal Type
 
-Legal\
+Legal
 Documentation
 
 #### Assigned to release
@@ -34,24 +34,24 @@ Completed
 
 #### Links
 
-{children}\
+{children}
 [\^assignment\_agreement.pdf]
 
 JIRA task:
 
-Email discussion:\
+Email discussion:
 [http://www.nabble.com/Call-for-vote-%28or-discussion%29-on-GSIP-15-tf3874506.html](http://www.nabble.com/Call-for-vote-%28or-discussion%29-on-GSIP-15-tf3874506.html)
 
 Other wiki discussions:
 
 #### Voting History
 
-Chris Holmes +1\
-Justin Deoliveira +1\
-Jody Garnett +1\
-Alessio Fabiani +1\
-Rob Atkinson +1\
-Andrea Aime +1\
+Chris Holmes +1
+Justin Deoliveira +1
+Jody Garnett +1
+Alessio Fabiani +1
+Rob Atkinson +1
+Andrea Aime +1
 Gabriel Roldan +1
 
 Dependencies

@@ -40,7 +40,7 @@ This proposal involves:
 
 Implementation has already begun and is available here:
 
-[http://github.com/jdeolive/geotools/tree/gml32](http://github.com/jdeolive/geotools/tree/gml32)\
+[http://github.com/jdeolive/geotools/tree/gml32](http://github.com/jdeolive/geotools/tree/gml32)
 
 [http://github.com/jdeolive/geoserver/tree/gml32](http://github.com/jdeolive/geoserver/tree/gml32)
 
@@ -58,18 +58,18 @@ None, all the functionality is new and does not affect existing code.
 Voting
 ------
 
-Andrea Aime: +1\
-Simone Giannecchini: \
-Alessio Fabiani:\
-Jody Garnett: +1\
-Chris Holmes:\
-Rob Atkinson: +1\
-Ben Caradoc Davies: +1\
+Andrea Aime: +1
+Simone Giannecchini: 
+Alessio Fabiani:
+Jody Garnett: +1
+Chris Holmes:
+Rob Atkinson: +1
+Ben Caradoc Davies: +1
 Mark Leslie:
 
 Links
 -----
 
-[JIRA Task](http://jira.codehaus.org/browse/GEOS-4123) \
-[Email Discussion|]\
+[JIRA Task](http://jira.codehaus.org/browse/GEOS-4123) 
+[Email Discussion|]
 [Wiki Page|]

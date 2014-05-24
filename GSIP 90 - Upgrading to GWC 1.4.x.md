@@ -25,10 +25,10 @@ Motivation
 ----------
 
 The current GeoWebCache version used by GeoServer suffers from a few
-limitations when it comes to enterprise usage:\
+limitations when it comes to enterprise usage:
 \* the metastore subsystem has to be disabled, since it holds a lock on
 the H2 database it uses preventing other GeoServer instances from
-starting up\
+starting up
 \* the disk quota subsystem has to be also disabled, for the same reason
 
 In GeoWebCache 1.4.x the metastore database has been replaced by using
@@ -109,19 +109,19 @@ will automatically populate itself upon creation.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +1\
-Ben Caradoc Davies:\
-Gabriel Roldan: +1\
-Justin Deoliveira: +1\
-Chris Holmes: +1\
-Jody Garnett:\
-Simone Giannecchini: +1\
+Andrea Aime: +1
+Alessio Fabiani: +1
+Ben Caradoc Davies:
+Gabriel Roldan: +1
+Justin Deoliveira: +1
+Chris Holmes: +1
+Jody Garnett:
+Simone Giannecchini: +1
 Jukka Rahkonen: +1
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

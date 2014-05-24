@@ -28,22 +28,22 @@ Change to various existing modules
 #### Links
 
 [Framework research page|GEOSDEV:Geoserver authentication and
-authorization subsystem]\
+authorization subsystem]
 [Prototype description page|GEOSDEV:Geoserver security implementation,
 initial version]
 
 #### Email discussion/Other wiki discussions
 
-[http://www.nabble.com/GSIP-16%2C-Geoserver-security.-Feedback-required-tf3679752.html\#a10283409](http://www.nabble.com/GSIP-16%2C-Geoserver-security.-Feedback-required-tf3679752.html#a10283409)\
-[GEOSDEV:Geoserver authentication and authorization subsystem]\
-[GEOSDEV:Geoserver security implementation, initial version]\
+[http://www.nabble.com/GSIP-16%2C-Geoserver-security.-Feedback-required-tf3679752.html\#a10283409](http://www.nabble.com/GSIP-16%2C-Geoserver-security.-Feedback-required-tf3679752.html#a10283409)
+[GEOSDEV:Geoserver authentication and authorization subsystem]
+[GEOSDEV:Geoserver security implementation, initial version]
 [http://www.nabble.com/GSIP-16%2C-security-framework.-Call-for-vote-tf3753211.html](http://www.nabble.com/GSIP-16%2C-security-framework.-Call-for-vote-tf3753211.html)
 
 #### Voting History
 
-Chris Holmes +1\
-Andrea Aime +1\
-Justin Deoliveira +1\
+Chris Holmes +1
+Andrea Aime +1
+Justin Deoliveira +1
 Alessio Fabiani +1
 
 Motivations
@@ -51,7 +51,7 @@ Motivations
 
 Geoserver needs a well integrated security framework that allows for
 multiple users authentication, various access levels, both service and
-data security.\
+data security.
 This is especially important for WFS-T, since it allows for changing
 data, but useful in general when data access must be limited to certain
 user categories, or when some data access trail must be stored for
@@ -88,7 +88,7 @@ Risks
 -----
 
 Acegi is a powerful but relatively complex framework. This is mitigated
-by good documentation and vital support forum.\
+by good documentation and vital support forum.
 General Geoserver architecture will be barely touched thanks to Acegi
 “aspect” oriented approach to security management.
 

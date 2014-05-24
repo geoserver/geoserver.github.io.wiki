@@ -25,9 +25,9 @@ Motivation
 
 WMS cascading allows for proxying a remote WMS server and merging the
 results with locally rendered data. This can be useful for a number of
-reasons:\
-- printing\
-- watermarking and decoration in general\
+reasons:
+- printing
+- watermarking and decoration in general
 - proxying a secured remote WMS into an intranet available server
 
 Proposal
@@ -64,18 +64,18 @@ is described in a {{wmslayer.xml}} file.
 
 Example XML file contents for WMS stores:
 
-{code:xml}<wmsStore>\
- <id>WMSStoreInfoImpl~~4d27aabd:1285e50e612:~~7fd4</id>\
- <name>Atlas of Canada</name>\
- <type>WMS</type>\
- <enabled>true</enabled>\
- <workspace>\
+{code:xml}<wmsStore>
+ <id>WMSStoreInfoImpl~~4d27aabd:1285e50e612:~~7fd4</id>
+ <name>Atlas of Canada</name>
+ <type>WMS</type>
+ <enabled>true</enabled>
+ <workspace>
  <id>WorkspaceInfoImpl—570ae188:124761b8d78:–7ff3</id>
 
-</workspace>\
+</workspace>
 
-<capabilitiesURL>[http://atlas.gc.ca/cgi-bin/atlaswms\_en?VERSION=1.1.0&amp;request=GetCapabilities](http://atlas.gc.ca/cgi-bin/atlaswms_en?VERSION=1.1.0&amp;request=GetCapabilities)</capabilitiesURL>\
-</wmsStore>\
+<capabilitiesURL>[http://atlas.gc.ca/cgi-bin/atlaswms\_en?VERSION=1.1.0&amp;request=GetCapabilities](http://atlas.gc.ca/cgi-bin/atlaswms_en?VERSION=1.1.0&amp;request=GetCapabilities)</capabilitiesURL>
+</wmsStore>
 
     and for a WMS layer:
 
@@ -137,17 +137,17 @@ cannot be styled via SLD (at the time of writing at least).
 Icons to identify a WMS store, layer and type have been taken from
 GeoSilk.
 
-![image](wms_new_store-nq8.png)\
+![image](wms_new_store-nq8.png)
 **Adding a new store**
 
-![image](wms_store_list-nq8.png)\
+![image](wms_store_list-nq8.png)
 **Listing stores including WMS layers**
 
-![image](wms_layer_properties-nq8.png)\
+![image](wms_layer_properties-nq8.png)
 **Configuring a new cascaded layer with metadata coming from the server
 capabilities document**
 
-![image](wms_layer_preview-nq8.png)\
+![image](wms_layer_preview-nq8.png)
 **Cascaded WMS layer showing up in the preview panel**
 
 ### WMS module
@@ -156,12 +156,12 @@ Cascading has been implemented by using the GeoTools WMS client, and in
 particular the {{WMSMapLayer}} class, a {{MapLayer}} that makes most of
 the work making the renderer think it’s dealing with a coverage.
 
-Supported features:\
-- Standard cascading\
+Supported features:
+- Standard cascading
 - Reprojected cascading, including the ability to pass the SRS down to
 the remote server should the SRS be included among the remote server
 supported list, otherwise the request is passed down in a supported SRS,
-adjusting the image ratio accordingly, and reprojecting client side\
+adjusting the image ratio accordingly, and reprojecting client side
 - GetFeatureInfo cascading for servers that do support the
 {{application/vnd.ogc.gml}} feature info format. Works in both standard
 and reprojected case.
@@ -200,21 +200,21 @@ wms layers in a given store.
 ### Missing features
 
 The proposal does not include any of the following desirable features,
-which will be implemented as time allows:\
-- add support for alternate named styles\
+which will be implemented as time allows:
+- add support for alternate named styles
 - support for specifying extra request parameters in the layer
 configuration (time, elevation, cql*filters and whatnot). Could be also
-used to provide a primitive interface for specifying named styles .\
-- allow the admin to specify a timeout \
-- full support in Restconfig \
+used to provide a primitive interface for specifying named styles .
+- allow the admin to specify a timeout 
+- full support in Restconfig 
 - improve the GeoTools client code so that we can use HTTP 1.1
-persistent connections and limit the number\
-of parallel connections we make to a single server .\
+persistent connections and limit the number
+of parallel connections we make to a single server .
 - allow the user to choose the format used for cascading. Now we try
-png\
+png
 - add a pure proxy mode, if the request contains only cascaded layers
-avoid decoding the image to just re-encode it afterwards\
-- add support for WMS with access restrictions\
+avoid decoding the image to just re-encode it afterwards
+- add support for WMS with access restrictions
 - support cascaded layers in GetMap requests that use &SLD and &SLD*BODY
 
 Feedback
@@ -231,18 +231,18 @@ There are no backwards compatibility issues.
 Voting
 ------
 
-- Alessio Fabiani\
-- Andrea Aime +1\
-- Chris Holmes (Chair)\
-- Jody Garnett +1\
-- Rob Atkinson\
-- Simone Giannecchini +1\
-- Ben Caradoc-Davies +1\
+- Alessio Fabiani
+- Andrea Aime +1
+- Chris Holmes (Chair)
+- Jody Garnett +1
+- Rob Atkinson
+- Simone Giannecchini +1
+- Ben Caradoc-Davies +1
 - Mark Leslie +1
 
 Links
 -----
 
-[JIRA Task](http://jira.codehaus.org/browse/GEOS-623) \
-[Email Discussion|]\
+[JIRA Task](http://jira.codehaus.org/browse/GEOS-623) 
+[Email Discussion|]
 [Wiki Page|]

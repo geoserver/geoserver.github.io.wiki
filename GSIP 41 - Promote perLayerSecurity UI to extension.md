@@ -22,9 +22,9 @@ Motivation
 ----------
 
 Security configuration at this time requires to manually edit the user,
-layers and service properties file.\
+layers and service properties file.
 This approach is enough boring for User, and sometimes difficult for an
-inexperienced user.\
+inexperienced user.
 The idea is to configure the files through the user interface.
 
 Promoting this module to extension would allow configure the GeoServer
@@ -51,7 +51,7 @@ Below you will find screenshots for all possible actions.
 **Add new layer rule**: ![image](newLayerRule.jpg|align=center)
 
 **New Service Access Rule**:
-![image](newServiceAccessRule.jpg|align=center)\
+![image](newServiceAccessRule.jpg|align=center)
 **Catalog Mode Management**: ![image](catalogMode.jpg|align=center)
 
 ##### Development State:
@@ -72,16 +72,16 @@ This is consistent with GeoServer 2.0 trunk.
 Voting
 ------
 
-Andrea Aime:\
-Alessio Fabiani\
-Justin Deoliveira:\
-Jody Garnett:\
-Saul Farber:\
+Andrea Aime:
+Alessio Fabiani
+Justin Deoliveira:
+Jody Garnett:
+Saul Farber:
 Rob Atkinson:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

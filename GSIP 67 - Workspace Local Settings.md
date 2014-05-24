@@ -28,7 +28,7 @@ virtual server independently.
 
 This proposal is an extension of the two previously completed proposals:
 
-\* [GSIP 44 - Virtual services with workspaces]\
+\* [GSIP 44 - Virtual services with workspaces]
  \* [GSIP 66 - Workspace Local Services]
 
 The first proposal laid most of the groundwork in order to make use of
@@ -50,23 +50,23 @@ The {{GeoServerInfo}} interface encompasses what are referred to as
 configuration, JAI settings, server proxy url, etc… Its properties can
 be organized into two groups.
 
-\# those that are truly global, including:\
- **\* logging\
-**\* jai\
- **\* coverage access\
-**\* admin username/password\
- **\* update sequence\
-**\* feature type cache size\
- **\* xml post request log buffer size\
-**\* global services flag\
-\# those that could be made specific to a virtual service, including:\
- **\* contact information\
-**\* title\
- **\* number of decimals\
-**\* verbose and verbose exceptions\
- **\* proxy base url\
-**\* charset\
- **\* schema base url\
+\# those that are truly global, including:
+ **\* logging
+**\* jai
+ **\* coverage access
+**\* admin username/password
+ **\* update sequence
+**\* feature type cache size
+ **\* xml post request log buffer size
+**\* global services flag
+\# those that could be made specific to a virtual service, including:
+ **\* contact information
+**\* title
+ **\* number of decimals
+**\* verbose and verbose exceptions
+ **\* proxy base url
+**\* charset
+ **\* schema base url
 **\* online resource
 
 #### SettingsInfo
@@ -185,19 +185,19 @@ compatible as the {{global.xml}} format is changed.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +1\
-Ben Caradoc Davies:\
-Gabriel Roldan: +1\
-Justin Deoliveira: +1\
-Jody Garnett: +1\
-Mark Leslie: +1\
-Rob Atkinson:\
+Andrea Aime: +1
+Alessio Fabiani: +1
+Ben Caradoc Davies:
+Gabriel Roldan: +1
+Justin Deoliveira: +1
+Jody Garnett: +1
+Mark Leslie: +1
+Rob Atkinson:
 Simone Giannecchini:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

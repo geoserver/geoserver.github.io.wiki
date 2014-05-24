@@ -48,15 +48,15 @@ There are no backwards compatibility issues.
 Voting
 ------
 
-Alessio Fabiani: +1\
-Andrea Aime: +1\
-Ben Caradoc Davies: +1\
-Christian Mueller:\
-Gabriel Roldan:\
-Jody Garnett: +1\
-Jukka Rahkonen: +1\
-Justin Deoliveira: +1\
-Phil Scadden: +1\
+Alessio Fabiani: +1
+Andrea Aime: +1
+Ben Caradoc Davies: +1
+Christian Mueller:
+Gabriel Roldan:
+Jody Garnett: +1
+Jukka Rahkonen: +1
+Justin Deoliveira: +1
+Phil Scadden: +1
 Simone Giannecchini: +0
 
 Links

@@ -6,11 +6,11 @@ Overview
 
 Promote WPS to extension.
 
-[Motivation|\#motivation]\
-[Proposal|\#proposal]\
-[Backwards Compatability|\#backwardscompatibility]\
-[Feedback|\#feedback]\
-[Voting|\#voting]\
+[Motivation|\#motivation]
+[Proposal|\#proposal]
+[Backwards Compatability|\#backwardscompatibility]
+[Feedback|\#feedback]
+[Voting|\#voting]
 [Links|\#links]
 
 #### Proposed By
@@ -35,9 +35,9 @@ will let us venture into spatial data analysis.
 Proposal
 --------
 
-This proposal involves:\
+This proposal involves:
 \* splitting the existing WPS community module in three sub modules,
-wps-core, wps-ui and wps-sextante\
+wps-core, wps-ui and wps-sextante
 \* upgrading the current wps-core and wps-ui to extension
 
 The module meets all the requirements to make it an extension:
@@ -61,19 +61,19 @@ This proposal is additive. No backwards compatibility issues involved.
 Voting
 ------
 
-Alessio Fabiani +1\
-Simone Giannecchini +1\
-Andrea Aime +1\
-Chris Holmes (Chair) +1\
-Jody Garnett +1\
-Rob Atkinson +0\
-Ben Caradoc-Davies +1\
+Alessio Fabiani +1
+Simone Giannecchini +1
+Andrea Aime +1
+Chris Holmes (Chair) +1
+Jody Garnett +1
+Rob Atkinson +0
+Ben Caradoc-Davies +1
 Mark Leslie +1
 
 Links
 -----
 
-[JIRA Task: split](http://jira.codehaus.org/browse/GEOS-4218) \
-[JIRA Task: upgrade](http://jira.codehaus.org/browse/GEOS-4219) \
-[Email Discussion|]\
+[JIRA Task: split](http://jira.codehaus.org/browse/GEOS-4218) 
+[JIRA Task: upgrade](http://jira.codehaus.org/browse/GEOS-4219) 
+[Email Discussion|]
 [Wiki Page|]

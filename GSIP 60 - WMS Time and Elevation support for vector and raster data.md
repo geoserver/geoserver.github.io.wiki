@@ -36,7 +36,7 @@ time of interest or elevation to a single value, the proposal will
 expand the parsers capabilities to deal with lists of values.
 
 Default values must be provided also in case they are not specified in
-the request.\
+the request.
 For the time dimension the most recent time position available will be
 used as default value, for the elevation dimension one can be envisaged
 a configurable default value from the GUI.
@@ -47,10 +47,10 @@ available for the selected layer.
 
 ### Adding ND support to vector data
 
-Adding support for ND in vector data means:\
-\* adding a flag to enable/disable time or elevation\
+Adding support for ND in vector data means:
+\* adding a flag to enable/disable time or elevation
 \* selecting an attribute that will be matched to time and elevation for
-the sake of filtering\
+the sake of filtering
 \* selecting a presentation/handling mode for the attribute values,
 which could be either a full enumeration of the values, continuos
 intervals (solid range) or discrete intervals (range and progression
@@ -67,11 +67,11 @@ envetual other filters coming from CQL*FILTER/FILTER/FEATURE*ID.
 
 ### Adding ND support to raster data
 
-Enabling time support in raster means:\
+Enabling time support in raster means:
 \* checking the raster provider already supports the TIME/ELEVATION read
 parameters (which are well known parameters and metadata entries in
-raster land)\
-\* adding a flag to enable/disable time or elevation\
+raster land)
+\* adding a flag to enable/disable time or elevation
 \* selecting a presentation/handling mode for the attribute values,
 which could be either a full enumeration of the values, continuos
 intervals (solid range) or discrete intervals (range and progression
@@ -88,19 +88,19 @@ coverage.
 Map producers at the moment do not clearly advertise their capabilities.
 In particular adding the time/elevation domain into the mix we’re
 interested in advertising explicitly the format capabilities, starting
-with what is already there and allowing for more:\
-- transparency\
-- palette \
-- tiling support\
+with what is already there and allowing for more:
+- transparency
+- palette 
+- tiling support
 - multivalue support
 
 The last flag marks the output format as being able to handle multiple
 maps in the output, when that is available the code will generate not a
 single map, but one per time/elevation value provided and let the output
-format merge them somehow.\
+format merge them somehow.
 Possible applications can be animations, extractions of map in time
 series as a ZIP format, embedding in TIFF multi image support and the
-like.\
+like.
 The proposal will not include an implementation of such output format
 though, will just make sure all the necessary hooks are there support
 it.
@@ -125,21 +125,21 @@ State here any backwards compatibility issues.
 Voting
 ------
 
-Ben Caradoc-Davies: +1\
-Alessio Fabiani: +1\
-Andrea Aime: +1\
-Chris Holmes (Chair)\
-Christian Mueller:\
-Gabriel Roldan: +1\
-Justin Deoliveira: +1\
-Jody Garnett: +1\
-Mark Leslie:\
-Rob Atkinson:\
+Ben Caradoc-Davies: +1
+Alessio Fabiani: +1
+Andrea Aime: +1
+Chris Holmes (Chair)
+Christian Mueller:
+Gabriel Roldan: +1
+Justin Deoliveira: +1
+Jody Garnett: +1
+Mark Leslie:
+Rob Atkinson:
 Simone Giannecchini: +1
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

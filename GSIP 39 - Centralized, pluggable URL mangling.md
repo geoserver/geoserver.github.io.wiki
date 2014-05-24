@@ -24,11 +24,11 @@ Motivation
 ----------
 
 GeoServer code needs to generate a number of outputs whose contents back
-link to GeoServer.\
+link to GeoServer.
 HTTP proxies in general are not able to properly transform the GeoServer
 XML output, as a result some internal URL mangling strategy has been
 implemented to generate documents that can be readily used outside of
-the proxy.\
+the proxy.
 This process, called “proxyfication”, is carried on by
 {{RequestUtil.proxifiedBaseURL ()}} which works to just change the base
 URL. The code usually calls also {{ResponseUtils.appendPath}} to add
@@ -74,7 +74,7 @@ where {{URLMangler}} and {{URLType}} would be:
 
 The {{RequestUtil.buildURL}} method will call in turn each of the
 {{URLMangler}} registered in the Spring context and assemble the final
-URL.\
+URL.
 The current “proxification” mechanism will be a a {{URLMangler}}
 changing only the {{baseURL}}.
 
@@ -97,16 +97,16 @@ No backwards compatibility issue.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani\
-Justin Deoliveira: +1\
-Jody Garnett: +1\
-Rob Atkinson:\
+Andrea Aime: +1
+Alessio Fabiani
+Justin Deoliveira: +1
+Jody Garnett: +1
+Rob Atkinson:
 Simone Giannecchini:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

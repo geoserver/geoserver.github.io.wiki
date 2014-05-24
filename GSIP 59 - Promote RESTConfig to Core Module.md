@@ -46,19 +46,19 @@ None.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani:\
-Gabriel Roldan: +1\
-Justin Deoliveira: +1\
-Jody Garnett:\
-Mark Leslie:\
-Rob Atkinson:\
-Simone Giannecchini: +1\
+Andrea Aime: +1
+Alessio Fabiani:
+Gabriel Roldan: +1
+Justin Deoliveira: +1
+Jody Garnett:
+Mark Leslie:
+Rob Atkinson:
+Simone Giannecchini: +1
 Chris Holmes: +1
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

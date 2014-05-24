@@ -5,12 +5,12 @@ Overview
 --------
 
 Augment GeoServer’s exposure in Google’s GeoSearch by providing a nice
-summary page for layers.\
-[Motivation|\#motivation]\
-[Proposal|\#proposal]\
-[Backwards Compatability|\#backwardscompatibility]\
-[Feedback|\#feedback]\
-[Voting|\#voting]\
+summary page for layers.
+[Motivation|\#motivation]
+[Proposal|\#proposal]
+[Backwards Compatability|\#backwardscompatibility]
+[Feedback|\#feedback]
+[Voting|\#voting]
 [Links|\#links]
 
 #### Proposed By
@@ -39,21 +39,21 @@ Proposal
 --------
 
 There are a few steps needed to get this functionality ready for
-release:\
+release:
 \* Restructure the existing functionality to produce sitemaps according
-to the following URL scheme:\
+to the following URL scheme:
 **\* rest/geosearch/\\/\\.kml a geosearch optimized version of the
-feature, i.e. just a single point\
+feature, i.e. just a single point
 **\* rest/geosearch/\\{layer\\}/sitemap.xml a sitemap index linking to
-more sitemaps (50 000 placemarks per sitemap file)\
+more sitemaps (50 000 placemarks per sitemap file)
 **\* rest/geosearch/\\/sitemap1.xml etc., these link to the actual
-features mentioned above\
+features mentioned above
 **\* rest/geosearch/\\{layer\\}/\\{feature id\\}.html a HTML page
-describing the feature, mostly to link forward\
+describing the feature, mostly to link forward
 **\* rest/geosearch/\\/\\\_goto.kml a KML document described below,
-links into the hierarchy\
+links into the hierarchy
 ** Document the new behavior in the user guide, building on the existing
-[GEOS:GeoSearch Module]page\
+[GEOS:GeoSearch Module]page
 \* Ensure test coverage is not reduced by the refactoring.
 
 After that, all that is needed is to move the geosearch and rest modules
@@ -71,8 +71,8 @@ Jdeolive: In terms of the code base what does this entail? Moving rest
 and geosearch modules to core?
 
 &nbsp;The geosearch module depends on the rest module, so both need to
-be available, yes.\
-\\\\
+be available, yes.
+\\\
 
 Jdeolive: What is the current test coverage of those modules?
 
@@ -88,16 +88,16 @@ State here any backwards compatibility issues.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: \
-Justin Deoliveira: +1\
-Jody Garnett:\
-Saul Farber:\
+Andrea Aime: +1
+Alessio Fabiani: 
+Justin Deoliveira: +1
+Jody Garnett:
+Saul Farber:
 Rob Atkinson:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

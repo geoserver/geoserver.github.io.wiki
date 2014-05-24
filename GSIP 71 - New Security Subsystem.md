@@ -7,16 +7,16 @@ Overview
 A completely reengineered security system with emphasis on flexibility
 and configurability.
 
-{info}\
+{info}
 This proposal supersedes the following past proposals:
 
-\* [GSIP 53 Geoserver security improvement]\
- \* [GSIP 63 - Encrypt Plaintext Passwords].\
+\* [GSIP 53 Geoserver security improvement]
+ \* [GSIP 63 - Encrypt Plaintext Passwords].
 {info}
 
 #### Proposed By
 
-Christian Mueller\
+Christian Mueller
 Justin Deoliveira
 
 #### Assigned to Release
@@ -214,12 +214,12 @@ exposure of the password.
 1.  Never store it in a String, instead we use a char array
 2.  Always scramble the char array when we are done
 
-To illustrate with code, instead of doing this:\
+To illustrate with code, instead of doing this:
 
     String masterpw = getSecurityManager().getMasterPassword();
     //do sometthing
 
-We always do this:\
+We always do this:
 
     char[] masterpw = getSecurityManager().getMasterPassword();
     try {
@@ -235,7 +235,7 @@ analyze the contents of the java heap to retrieve the master password.
 So for this reason we use a char[] array and scramble the contents of it
 after we are done in order to minimize the risk.
 
-So it is important that code never do this:\
+So it is important that code never do this:
 
       char[] masterpw = getSecurityManager().getMasterPassword();
       new String(masterpw);
@@ -400,9 +400,9 @@ Password policies explained in more detail [above|\#passwdpolicy].
 Feedback
 --------
 
-||Issue/Concern||Resolution||\
-|Developer docs| |\
-|User doc tweaks| |\
+||Issue/Concern||Resolution||
+|Developer docs| |
+|User doc tweaks| |
 |JCE policy jars not available everywhere, state that| |
 
 Backwards Compatibility
@@ -417,19 +417,19 @@ from 1.7 to 2.0.
 Voting
 ------
 
-Andrea Aime:\
-Alessio Fabiani:\
-Ben Caradoc Davies:\
-Gabriel Roldan:\
-Justin Deoliveira:\
-Jody Garnett:\
-Mark Leslie:\
-Rob Atkinson:\
+Andrea Aime:
+Alessio Fabiani:
+Ben Caradoc Davies:
+Gabriel Roldan:
+Justin Deoliveira:
+Jody Garnett:
+Mark Leslie:
+Rob Atkinson:
 Simone Giannecchini:
 
 Links
 -----
 
-[JIRA Task](http://jira.codehaus.org/browse/GEOS-4554) \
-[Email Discussion|]\
+[JIRA Task](http://jira.codehaus.org/browse/GEOS-4554) 
+[Email Discussion|]
 [Wiki Page|]

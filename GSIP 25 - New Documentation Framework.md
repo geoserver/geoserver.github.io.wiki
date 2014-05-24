@@ -15,8 +15,8 @@ Confluence for other project documentation.
 Proposed By
 -----------
 
-Mike Pumphrey \
-Justin Deoliveira \
+Mike Pumphrey 
+Justin Deoliveira 
 Ivan Willig
 
 Assigned to Release
@@ -62,8 +62,8 @@ Proposal
 ### Sphinx
 
 [Sphinx](http://sphinx.pocoo.org) is a nice documentation tool which
-addresses many of the limitations presented above. From the site:\
-{quote}\
+addresses many of the limitations presented above. From the site:
+{quote}
 Sphinx is a tool that makes it easy to create intelligent and beautiful
 documentation, written by Georg Brandl and licensed under the BSD
 license.
@@ -71,7 +71,7 @@ license.
 It was originally created to translate the new Python documentation, and
 it has excellent support for the documentation of Python projects, but
 other documents can be written with it too. Of course, this site is also
-created from reStructuredText sources using Sphinx!\
+created from reStructuredText sources using Sphinx!
 {quote}
 
 An example has been put together at
@@ -93,8 +93,8 @@ Sphinx is not a wiki system and hence not a replacement for confluence.
 Confluence will still be used for content appropriate for the wiki. This
 includes:
 
-\* Community contributed documentation\
- \* GeoServer improvement proposals\
+\* Community contributed documentation
+ \* GeoServer improvement proposals
  \* R&D pages
 
 And more. Basically the plan is to have all “manual” like documentation
@@ -112,9 +112,9 @@ Backwards Compatibility
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +1\
-Justin Deoliveira: +1\
-Simone Giannecchini: +1\
-Jody Garnett:\
+Andrea Aime: +1
+Alessio Fabiani: +1
+Justin Deoliveira: +1
+Simone Giannecchini: +1
+Jody Garnett:
 Rob Atkinson:

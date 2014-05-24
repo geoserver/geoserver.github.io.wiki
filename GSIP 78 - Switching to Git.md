@@ -83,20 +83,20 @@ State here any backwards compatibility issues.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +1\
-Ben Caradoc Davies: +1\
-Gabriel Roldan: +1\
-Justin Deoliveira: +1\
-Jody Garnett: +1\
-Mark Leslie:\
-Rob Atkinson:\
+Andrea Aime: +1
+Alessio Fabiani: +1
+Ben Caradoc Davies: +1
+Gabriel Roldan: +1
+Justin Deoliveira: +1
+Jody Garnett: +1
+Mark Leslie:
+Rob Atkinson:
 Simone Giannecchini: +1
 
 Links
 -----
 
 [JIRA
-Task|[https://jira.codehaus.org/browse/GEOS-5200](https://jira.codehaus.org/browse/GEOS-5200)]\
-[Email Discussion|]\
+Task|[https://jira.codehaus.org/browse/GEOS-5200](https://jira.codehaus.org/browse/GEOS-5200)]
+[Email Discussion|]
 [Wiki Page|]

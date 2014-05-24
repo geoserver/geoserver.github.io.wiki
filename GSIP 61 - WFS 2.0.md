@@ -182,7 +182,7 @@ WFS 2.0 also adds a new construct known as a stored query. A stored
 query is essentially a regular WFS query that is stored on the server
 and can be invoked by its identifier. The query can also contain
 parameters/placeholders that are filled in dynamically when the request
-is invoked. There \
+is invoked. There 
 are 4 new operations that come to manage stored queries:
 
 1.  ListStoredQueries
@@ -190,7 +190,7 @@ are 4 new operations that come to manage stored queries:
 3.  CreateStoredQuery
 4.  DropStoredQuery
 
-As an example, consider the following {{CreateStoredQuery}} request:\
+As an example, consider the following {{CreateStoredQuery}} request:
 
     <wfs:CreateStoredQuery>
      <wfs:StoredQueryDefinition id='myStoredBBOXQuery'>
@@ -209,7 +209,7 @@ As an example, consider the following {{CreateStoredQuery}} request:\
 
 The above creates a stored query named “myStoredBBOXQuery” which is a
 simple BBOX query in which the bounding box is parameterized. Invoking
-this stored query would look like the following:\
+this stored query would look like the following:
 
     <wfs:GetFeature>
      <wfs:StoredQuery id='myStoredBBOXQuery'>
@@ -234,13 +234,13 @@ internally has been written with extensions in mind.
 When a stored query is created it is naturally persisted in the data
 directory. The directory structure chosen is to persist them is under
 the "wfs/stored*queries" directory . With the above stored query this
-would result in:\
-<pre\>\
-<GEOSERVER_DATA_DIR>\
- …\
- wfs/\
- stored*queries/\
- myStoredBBOXQuery.xml\
+would result in:
+<pre\>
+<GEOSERVER_DATA_DIR>
+ …
+ wfs/
+ stored*queries/
+ myStoredBBOXQuery.xml
 
 </pre>
 ### SOAP
@@ -250,7 +250,7 @@ regular OGC interface. SOAP support has been implemented as part of this
 proposal with much of the work being done at the OWS dispatcher level.
 
 The dispatcher will now recognize when an OWS request is made wrapped in
-a SOAP envelope. An example request would be:\
+a SOAP envelope. An example request would be:
 
     <soap:Envelope xmlns:soap='http://www.w3.org/2003/05/soap-envelope'>
      <soap:Header/>
@@ -263,7 +263,7 @@ a SOAP envelope. An example request would be:\
 
 When the dispatcher recognizes the SOAP request it does the following
 
-\# Set a flag on the {{Request}} object:\
+\# Set a flag on the {{Request}} object:
 
     class Request {
         ...
@@ -288,7 +288,7 @@ When the dispatcher recognizes the SOAP request it does the following
 2.  Rewrap the encoded response in another SOAP envelope
 
 The above works in cases where the underlying service is returning XML.
-For instance a response to a GetFeature SOAP request would look like:\
+For instance a response to a GetFeature SOAP request would look like:
 
     <soap:Envelope xmlns:soap='http://www.w3.org/2003/05/soap-envelope'>
      <soap:Header/>
@@ -316,7 +316,7 @@ the Response object.
     }
 
 Which essentially reports to the dispatcher how the body was encoded and
-included in the SOAP wrapping. For example:\
+included in the SOAP wrapping. For example:
 
 
     <soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
@@ -336,7 +336,7 @@ in nature to the purpose of a function. So the way extended operators
 have been implemented is to essentially make them syntactic sugar for
 filter functions.
 
-Consider the following WFS request with a filter containing a function:\
+Consider the following WFS request with a filter containing a function:
 
     <wfs:GetFeature>
      <wfs:Query typeNames='sf:PrimitiveGeoFeature'>
@@ -352,7 +352,7 @@ Consider the following WFS request with a filter containing a function:\
      </wfs:Query>
     </wfs:GetFeature>
 
-As an extended operator this request would look like:\
+As an extended operator this request would look like:
 
     <wfs:GetFeature>
      <wfs:Query typeNames='sf:PrimitiveGeoFeature'>
@@ -386,19 +386,19 @@ collection.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani:\
-Ben Caradoc Davies: +1\
-Gabriel Roldan: +1\
-Justin Deoliveira: +1\
-Jody Garnett: +1\
-Mark Leslie:\
-Rob Atkinson:\
+Andrea Aime: +1
+Alessio Fabiani:
+Ben Caradoc Davies: +1
+Gabriel Roldan: +1
+Justin Deoliveira: +1
+Jody Garnett: +1
+Mark Leslie:
+Rob Atkinson:
 Simone Giannecchini:
 
 Links
 -----
 
-[JIRA Task](http://jira.codehaus.org/browse/GEOS-4511) \
-[Email Discussion|]\
+[JIRA Task](http://jira.codehaus.org/browse/GEOS-4511) 
+[Email Discussion|]
 [Wiki Page|]

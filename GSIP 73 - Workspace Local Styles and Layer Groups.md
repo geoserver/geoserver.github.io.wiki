@@ -105,7 +105,7 @@ New subclass of {{AccessLimits}} for layer groups.
 #### ResourceAccessManager
 
 Two methods added to the {{ResourceAccessManager}} for the two new
-access limits classes.\
+access limits classes.
 
         /**
          * Returns the access limits for the specified style, or null if there are no limits.
@@ -150,25 +150,25 @@ allowed to be {
 
     Workspace specific styles and layer groups are stored relative to the workspace root rather than the data directory root.
 
-workspaces/\
- topp/\
- styles/\
+workspaces/
+ topp/
+ styles/
  layergroups
 
-styles/\
-layergroups/\
+styles/
+layergroups/
 
 <pre>
 Feedback
 --------
 
-||Issue/Concern||Resolution||\
+||Issue/Concern||Resolution||
 |Breaking ResourceAccessManager api, since there are some depending
 projects implementing the interface| Added abstract base class for
-ResourceAccessManagers |\
+ResourceAccessManagers |
 |ResourceAccessManager not being the proper place for workspace local
-filtering| |\
-|Restconfig, still needs to be updated| Added |\
+filtering| |
+|Restconfig, still needs to be updated| Added |
 |Better ui, one global workspace drop down to rule them all| Push off as
 future improvement |
 
@@ -183,20 +183,20 @@ simply ignore them.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +1\
-Ben Caradoc Davies: +1\
-Gabriel Roldan: +1\
-Justin Deoliveira: +1\
-Jody Garnett: +1\
-Mark Leslie:\
-Rob Atkinson:\
+Andrea Aime: +1
+Alessio Fabiani: +1
+Ben Caradoc Davies: +1
+Gabriel Roldan: +1
+Justin Deoliveira: +1
+Jody Garnett: +1
+Mark Leslie:
+Rob Atkinson:
 Simone Giannecchini:
 
 Links
 -----
 
 [JIRA
-Task|[https://jira.codehaus.org/browse/GEOS-4962](https://jira.codehaus.org/browse/GEOS-4962)]\
-[Email Discussion|]\
+Task|[https://jira.codehaus.org/browse/GEOS-4962](https://jira.codehaus.org/browse/GEOS-4962)]
+[Email Discussion|]
 [Wiki Page|]

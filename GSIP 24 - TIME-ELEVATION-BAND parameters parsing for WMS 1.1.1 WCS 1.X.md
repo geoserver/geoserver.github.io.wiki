@@ -6,7 +6,7 @@ Overview
 
 The goal of this work is the introduction of initial capabilities to
 coherently parse TIME - ELEVATION - BAND parameters for WMS&nbsp; 1.1.1
-and WCS 1.x modules.\
+and WCS 1.x modules.
 Refactor of the WCS 1.0.0 module using EMF model in order to align it
 with the others GeoServer&nbsp; service implementations and especially
 with WCS 1.1.1 is foreseen. Exploitation of the ISO 19108&nbsp; Temporal
@@ -16,12 +16,12 @@ correctly parse time requests.
 Notice that this proposal is only for the updating of actual GeoServer
 services in order to make them able to parse time/band/elevation
 parameters, a necessary preliminary work to prepare GeoServer handling
-real N-D entities.&nbsp;\
-[Motivation|\#motivation]\
-[Proposal|\#proposal]\
-[Backwards Compatability|\#backwardscompatibility]\
-[Feedback|\#feedback]\
-[Voting|\#voting]\
+real N-D entities.&nbsp;
+[Motivation|\#motivation]
+[Proposal|\#proposal]
+[Backwards Compatability|\#backwardscompatibility]
+[Feedback|\#feedback]
+[Voting|\#voting]
 [Links|\#links]
 
 #### Proposed By
@@ -41,14 +41,14 @@ Under Discussion (voting started)
 Motivation
 ----------
 
-Motivations for this proposal are the following:\
+Motivations for this proposal are the following:
 \* GeoServer services work in a pure 2D fashion, i.e. there is no way to
 parse time, elevation and (for WMS) band parameters. Since In the near
 future we would like to add to the GeoServer capabilities to eploit
 multidimensional (t,z,b,y,x) datasets,we need to teach it how to handle
-t/z/b params coming from requests.\
+t/z/b params coming from requests.
 \* The WCS 1.0.0 module on GeoServer needs to be aligned with the
-structure of others GeoServer services\
+structure of others GeoServer services
 \* WCS 1.0.0 and WCS 1.1.1 should be merged into a single WCS module
 
 Proposal
@@ -68,21 +68,21 @@ validation against the original XSD schema provided by OGC.
 The simplified diagrams below show a quick comparison between the two
 approaches:
 
-![image](WCS-NOW.jpg)\
+![image](WCS-NOW.jpg)
 &nbsp;**Figure 1: WCS 1.0.0 now{\_}**
 
-![image](WCS-AFTER.jpg)\
+![image](WCS-AFTER.jpg)
 &nbsp;**Figure 1: WCS 1.0.0 afterwards{\_}**
 
 ###### &nbsp;Proposal summary
 
-The proposal basically is comprised of four different parts:\
+The proposal basically is comprised of four different parts:
 \# Creation of&nbsp; the WCS 1.0.0 EMF model and merge into the GeoTools
-net.opengis.wcs module.\
+net.opengis.wcs module.
 \# Creation of WCS 1.0.0 and WCS 1.1.1 bindings and configuration as
-GeoTools xsd extension module.\
+GeoTools xsd extension module.
 \# Refactoring of the GeoServer WCS 1.0.0 request parsing subystem in
-order to align it with the WCS 1.1.1.\
+order to align it with the WCS 1.1.1.
 \# Merge of the GeoServer WCS 1.0.0 and WCS 1.1.1 modules.
 
 ###### How we will proceed
@@ -98,8 +98,8 @@ Then we will create a branch of GeoServer 1.7.x and make sure that
 passes all the WCS 1.0.0 CITE Tests.
 
 Finally we will come back to the mailing list and PMC proposing to port
-the changes on the official GeoServer 1.7.x and GeoServer trunk.\
-\\\\
+the changes on the official GeoServer 1.7.x and GeoServer trunk.
+\\\
 
 Feedback
 --------
@@ -118,12 +118,12 @@ GeoServer services.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +1\
+Andrea Aime: +1
+Alessio Fabiani: +1
 Justin Deoliveira: +1
 
-\\Jody Garnett: +1\
-Saul Farber:\
+\\Jody Garnett: +1
+Saul Farber:
 Rob Atkinson: +1
 
 Francesco Izzi: +1
@@ -131,8 +131,8 @@ Francesco Izzi: +1
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
-[Wiki Page|]\
+[JIRA Task|]
+[Email Discussion|]
+[Wiki Page|]
 *[*GeoServer/GeoTools - Creating EMF Model and Bindings for new
 services.*](http://www.geo-solutions.it/index.php?option=com_content&task=view&id=40&Itemid=41)*

@@ -4,7 +4,7 @@ GSIP 45 - Moving GeoServer model in a standalone module
 Overview
 --------
 
-Moving the Geoserver catalog \\\*Info beans into a standalone module.\
+Moving the Geoserver catalog \\\*Info beans into a standalone module.
 Removing methods and references from these beans referring to classes,
 data and logic that would be useless in external applications that could
 use the bean definitions but not share GeoServer internal data.
@@ -54,8 +54,8 @@ page](http://geoserver.org/display/GEOS/Resource+*Info+beans+refactoring":Resour
 
 #### Introduction
 
-We have 2 main areas of concern while dealing with GeoServer objects:\
-\* The **metadata** \\- called \\**Info inside GeoServer \
+We have 2 main areas of concern while dealing with GeoServer objects:
+\* The **metadata** \\- called \\**Info inside GeoServer 
 ** The **data**: the real objects that GeoServer uses in its services
 (e.g.: the style itself: Style class)
 
@@ -70,7 +70,7 @@ Most of the metadata objects keep a relation to the originating catalog.
 
 e.g.:
 
-&nbsp;&nbsp;&nbsp; in ResourceInfo:\
+&nbsp;&nbsp;&nbsp; in ResourceInfo:
 
     void setCatalog( Catalog catalog );
     Catalog getCatalog();
@@ -85,17 +85,17 @@ these global instances.
 
 #### Removing metadata-data relation
 
-Metadata classes also expose methods to retrieve the related data:\
-e.g.:\
-&nbsp;&nbsp;&nbsp; in StyleInfo:\
+Metadata classes also expose methods to retrieve the related data:
+e.g.:
+&nbsp;&nbsp;&nbsp; in StyleInfo:
 
     Style getStyle() throws IOException;
 
-&nbsp;&nbsp;&nbsp; in FeatureTypeInfo:\
+&nbsp;&nbsp;&nbsp; in FeatureTypeInfo:
 
     FeatureType getFeatureType() throws IOException;
 
-The default implementations:\
+The default implementations:
 
     public Style getStyle() throws IOException {
             return catalog.getResourcePool().getStyle( this );   
@@ -109,12 +109,12 @@ Here we should split the concept of a data loader from the metadata
 itself. This split helps our refactoring, and underlines a clean
 separation of concerns.
 
-Instead of having something of this kind:\
+Instead of having something of this kind:
 
     FeatureTypeInfo fti = ...
     FeatureType ft = fti.getFeatureType();
 
-we’ll end up having:\
+we’ll end up having:
 
     ResourceLoader resourceLoader = ...
     FeatureTypeInfo fti = ...
@@ -143,18 +143,18 @@ and the extension modules build properly.
 Voting
 ------
 
-Andrea Aime:\
-Alessio Fabiani\
-Justin Deoliveira:\
-Jody Garnett:\
-Saul Farber:\
+Andrea Aime:
+Alessio Fabiani
+Justin Deoliveira:
+Jody Garnett:
+Saul Farber:
 Rob Atkinson:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]
 
 [R’n’D

@@ -46,17 +46,17 @@ guide|https://cwiki.apache.org/WICKET/migrating-to-wicket–14.html].
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani:\
-Ben Caradoc Davies: +1\
-Simone Giannecchini:\
-Jody Garnett: +1\
-Rob Atkinson: +0\
+Andrea Aime: +1
+Alessio Fabiani:
+Ben Caradoc Davies: +1
+Simone Giannecchini:
+Jody Garnett: +1
+Rob Atkinson: +0
 Mark Leslie:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

@@ -299,19 +299,19 @@ integrate with existing logic without affecting it.
 Voting
 ------
 
-Andrea Aime:\
-Alessio Fabiani:\
-Ben Caradoc Davies:\
-Gabriel Roldan:\
-Justin Deoliveira:\
-Jody Garnett:\
-Mark Leslie:\
-Rob Atkinson:\
+Andrea Aime:
+Alessio Fabiani:
+Ben Caradoc Davies:
+Gabriel Roldan:
+Justin Deoliveira:
+Jody Garnett:
+Mark Leslie:
+Rob Atkinson:
 Simone Giannecchini:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

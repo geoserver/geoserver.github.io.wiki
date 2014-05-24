@@ -129,18 +129,18 @@ full serialized versions.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani:\
-Ben Caradoc Davies: \
-Gabriel Roldan: +1\
-Justin Deoliveira: +1 \
-Jody Garnett: +1\
-Mark Leslie: \
+Andrea Aime: +1
+Alessio Fabiani:
+Ben Caradoc Davies: 
+Gabriel Roldan: +1
+Justin Deoliveira: +1 
+Jody Garnett: +1
+Mark Leslie: 
 Simone Giannecchini:
 
 Links
 -----
 
-[JIRA Task](http://jira.codehaus.org/browse/GEOS-4658) \
-[Email Discussion|]\
+[JIRA Task](http://jira.codehaus.org/browse/GEOS-4658) 
+[Email Discussion|]
 [Wiki Page|]

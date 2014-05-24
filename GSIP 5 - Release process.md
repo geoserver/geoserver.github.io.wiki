@@ -25,17 +25,17 @@ Completed and is done.
 
 #### Links
 
-Read Jakarta’s version page for more information and ideas:\
+Read Jakarta’s version page for more information and ideas:
 -
 [http://jakarta.apache.org/commons/releases/versioning.html](http://jakarta.apache.org/commons/releases/versioning.html)
 
-Jira Roadmap:\
+Jira Roadmap:
 - [geoserver
 roadmap](http://jira.codehaus.org/browse/GEOS?report=com.atlassian.jira.plugin.system.project:roadmap-panel;jsessionid=a4bUZDpT0lVb_-iVv6)
 
-Effected Policies and Procedures from the Developers Guide:\
-- [GEOSDOC:7 Releasing]\
-- [GEOSDOC:Deploying]\
+Effected Policies and Procedures from the Developers Guide:
+- [GEOSDOC:7 Releasing]
+- [GEOSDOC:Deploying]
 - [GEOSDOC:Pre-Release Testing Walkthrough]
 
 Email discussion:
@@ -47,7 +47,7 @@ Motivations
 
 At the current state anyone can release whenever they want, and there is
 no coordination between branches, especially with respect to version
-numbers.\
+numbers.
 Now that GeoServer has a PSC it should be up to the members to determine
 when to release and what to call it, instead of individual developers.
 An agreed upon naming convention is also needed.
@@ -58,16 +58,16 @@ Proposal
 ### 1) Release scheduling
 
 Releases should be scheduled for regular intervals: once per month for
-the main development branches of GeoServer (trunk, 1.3.x, WCS).\
+the main development branches of GeoServer (trunk, 1.3.x, WCS).
 For special releases off of the schedule, the PSC must determine for
-each release:\
+each release:
 \* The release date. This should be around the same time every month,
-plus or minus a couple of days.\
+plus or minus a couple of days.
 \* The person (s) to make the release. The person (s) must agree to do
 the release or else the PSC must release themselves. They must be
-notified well in advance.\
-\* Content of the release.\
-\* Release version number.\
+notified well in advance.
+\* Content of the release.
+\* Release version number.
 \* Release off of released versions of GeoTools. If GeoTools can release
 once a month as well, GeoServer should use that release pending that it
 passes CITE tests. If not, a previous GeoTools version should be used.
@@ -84,16 +84,16 @@ All public releases must pass CITE tests.
 
 ### 3) Release Page
 
-There are three sections to the release page:\
-Stable\
-Latest\
+There are three sections to the release page:
+Stable
+Latest
 Experimental
 
 **Stable**: Major, minor, or point releases that have passed through
-beta stages and been through a full release and +tested by the public+.\
+beta stages and been through a full release and +tested by the public+.
 **Latest**: Major, minor, or point releases that are on a main
 development branch that has been released before. Does not have to be
-publically tested. They can be beta versions.\
+publically tested. They can be beta versions.
 **Experimental**: Major, minor, or point releases that are not on the
 main development branch. Milestone releases fit here.
 
@@ -107,7 +107,7 @@ discussed by the PSC on a case-by-case basis.
 
 ### 5) Naming conventions
 
-\*major.minor.point*subpoint\*\
+\*major.minor.point*subpoint\*
 example: 1.3.4*02
 
 Release names can also contain extra information such as RC (Release
@@ -139,7 +139,7 @@ immediately (for conferences, demos, minor fix, etc). These can be named
 with the **sub-point-release** version number ( ***\#\#\*, example:
 1.3.4*01) and does not have to wait for the PSC to organize it. These
 releases +cannot+ go under the**stable\* download page and must pass
-CITE tests to go under the **latest** download page.\
+CITE tests to go under the **latest** download page.
 Changes that can take place in the sub\_point release are: minor UI
 fixes, non-programming fixes, minor/trivial bug fixes.
 
@@ -155,10 +155,10 @@ section of the download page. Until then they are released under the
 ### 7) Beta releases
 
 If a release is approaching a minor or major release but is still being
-tested, **beta** must be attached to the end of the file name:\
-**1.4.0-RC1\_beta**\
+tested, **beta** must be attached to the end of the file name:
+**1.4.0-RC1\_beta**
 This should be on all **release candidates** and **milestone** releases
-of the major or minor release version.\
+of the major or minor release version.
 Note that this should just be on the **file names** and in the **UI**,
 not the version numbers so we don’t mess with maven.
 

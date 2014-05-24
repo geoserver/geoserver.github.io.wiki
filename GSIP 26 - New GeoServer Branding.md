@@ -4,12 +4,12 @@ GSIP 26 - New GeoServer Branding
 Overview
 --------
 
-Proposal for new branding - primarily logo, font and color scheme\
-[Motivation|\#motivation]\
-[Proposal|\#proposal]\
-[Backwards Compatability|\#backwardscompatibility]\
-[Feedback|\#feedback]\
-[Voting|\#voting]\
+Proposal for new branding - primarily logo, font and color scheme
+[Motivation|\#motivation]
+[Proposal|\#proposal]
+[Backwards Compatability|\#backwardscompatibility]
+[Feedback|\#feedback]
+[Voting|\#voting]
 [Links|\#links]
 
 #### Proposed By
@@ -43,12 +43,12 @@ Proposal
 --------
 
 If accepted this proposal will touch most of the user facing parts of
-GeoServer:\
+GeoServer:
 \* 2.0.x and 1.7.x User Interfaces - new CSS/colors, favicon, and logo
-in key places.\
-\* geoserver.org confluence instance - new CSS/colors, favicon, logo\
+in key places.
+\* geoserver.org confluence instance - new CSS/colors, favicon, logo
 \* blog.geoserver.org wordpress instance - new CSS/colors/theme,
-favicon, logo\
+favicon, logo
 \* update logos on various listings for GeoServer (ohloh, freshmeat,
 etc.)
 
@@ -78,6 +78,6 @@ Voting
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|GeoServer Branding]

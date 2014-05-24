@@ -6,11 +6,11 @@ Overview
 
 REST configuration interface for GeoServer.
 
-[Motivation|\#motivation]\
-[Proposal|\#proposal]\
-[Backwards Compatability|\#backwardscompatibility]\
-[Feedback|\#feedback]\
-[Voting|\#voting]\
+[Motivation|\#motivation]
+[Proposal|\#proposal]
+[Backwards Compatability|\#backwardscompatibility]
+[Feedback|\#feedback]
+[Voting|\#voting]
 [Links|\#links]
 
 #### Proposed By
@@ -64,16 +64,16 @@ This proposal is additive. No backwards compatibility issues involved.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +1\
-Justin Deoliveira: +1\
-Jody Garnett: +1\
-Saul Farber:\
+Andrea Aime: +1
+Alessio Fabiani: +1
+Justin Deoliveira: +1
+Jody Garnett: +1
+Saul Farber:
 Rob Atkinson:
 
 Links
 -----
 
-[JIRA Task](http://jira.codehaus.org/browse/GEOS-2497) \
-[Email Discussion|]\
+[JIRA Task](http://jira.codehaus.org/browse/GEOS-2497) 
+[Email Discussion|]
 [Wiki Page|]

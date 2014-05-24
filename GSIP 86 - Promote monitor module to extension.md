@@ -47,7 +47,7 @@ To sum up basically moving out the monitoring dao into a separate module
 resulting in two modules.
 
 \1. The monitor core module - as it exists today, minus the hibernate
-dao\
+dao
 2. The hibernate module - with everything hibernate
 
 Implicit in this change is making the backend dao fully pluggable, which
@@ -91,27 +91,27 @@ an alias for “live”. Which is more or less the same behaviour as today.
 First thing is to ensure all the requirements for promotion have been
 met.
 
-(/) The module has at least a “handful” of users\
+(/) The module has at least a “handful” of users
 Not necessarily the average users but the extension has seen more use
 among developers or solution providers.
 
-(/) The module has a designated and active maintainer.\
+(/) The module has a designated and active maintainer.
 Yours truly. The module has also seen development from other developers.
 
-(/) The module is considered “stable” by the majority of the PSC\
+(/) The module is considered “stable” by the majority of the PSC
 Unless anyone has any recent objections.
 
-(/) The module maintains 40% test coverage\
+(/) The module maintains 40% test coverage
 The following are the cobertura coverage reports.
 
-![image](test_coverage1.jpg)\
+![image](test_coverage1.jpg)
 ![image](test_coverage2.jpg)
 
 Line coverage average is about 55%.
 
 (/) The module has no IP violations
 
-(/) The module has a page in the user manual\
+(/) The module has a page in the user manual
 Current documentation sits
 [here](http://docs.geoserver.org/stable/en/user/community/monitoring/index.html)
 . Updated docs will reflect changes, as as well status as extension.
@@ -129,19 +129,19 @@ None.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +1\
-Ben Caradoc Davies:\
-Gabriel Roldan: +1\
-Justin Deoliveira: +1\
-Jody Garnett:\
-Simone Giannecchini: +1\
+Andrea Aime: +1
+Alessio Fabiani: +1
+Ben Caradoc Davies:
+Gabriel Roldan: +1
+Justin Deoliveira: +1
+Jody Garnett:
+Simone Giannecchini: +1
 Jukka Rahkonen: +1
 
 Links
 -----
 
 [JIRA
-Task|[https://jira.codehaus.org/browse/GEOS-5538](https://jira.codehaus.org/browse/GEOS-5538)]\
-[Email Discussion|]\
+Task|[https://jira.codehaus.org/browse/GEOS-5538](https://jira.codehaus.org/browse/GEOS-5538)]
+[Email Discussion|]
 [Wiki Page|]

@@ -85,7 +85,7 @@ By implementing the methods on AbstractResourceAccessManager and
 AbstractCatalog the “old way” any class extending them will be
 automatically compatible, and if well known filters are only sometimes
 possible, implementations can use the default as a fallback as in this
-example from DataAccessManagerAdapter.\
+example from DataAccessManagerAdapter.
 
     @SuppressWarnings("deprecation")
     @Override
@@ -106,20 +106,20 @@ points.&nbsp;&nbsp; GeoFence and GeoShield use these extension points.
 Voting
 ------
 
-Alessio Fabiani: +1\
-Andrea Aime: +1\
-Ben Caradoc Davies:\
-Christian Mueller:\
-Gabriel Roldan: +1\
-Jody Garnett: +1\
-Jukka Rahkonen:\
-Justin Deoliveira: +1\
-Phil Scadden:\
+Alessio Fabiani: +1
+Andrea Aime: +1
+Ben Caradoc Davies:
+Christian Mueller:
+Gabriel Roldan: +1
+Jody Garnett: +1
+Jukka Rahkonen:
+Justin Deoliveira: +1
+Phil Scadden:
 Simone Giannecchini:
 
 Links
 -----
 
-[GEOS–6430|[https://jira.codehaus.org/browse/GEOS-6430](https://jira.codehaus.org/browse/GEOS-6430)]\
+[GEOS–6430|[https://jira.codehaus.org/browse/GEOS-6430](https://jira.codehaus.org/browse/GEOS-6430)]
 [Email
 Discussion](http://osgeo-org.1560.x6.nabble.com/Advertised-and-Security-filters-with-large-JDBCConfig-catalog-tt5128907.html)

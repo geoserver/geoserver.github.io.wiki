@@ -1,10 +1,10 @@
 GSIP 10 - WFS 1.1 Support
 =========================
 
-{note}\
+{note}
 This proposal set off a discussion about what should constitute a GSIP,
 and thus was never filled out and voted upon. But the work has been
-completed, so we are marking it as ‘done’\
+completed, so we are marking it as ‘done’
 {note}
 
 Overview

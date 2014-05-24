@@ -34,25 +34,25 @@ Proposal
 --------
 
 A layer group will contain layers and layer groups in the same children
-list.\
+list.
 To have an homogeneous list we’ll extract a common interface from
-LayerInfo and LayerGroupInfo.\
+LayerInfo and LayerGroupInfo.
 They both extend the CatalogInfo interface, but they share other
 properties so we could create a new super interface: PublishedInfo.
 
-These are the properties that LayerInfo and LayerGroupInfo share and\
-that can be included in the new super interface:\
-- name\
-- prefixedName\
-- workspace\
-- title\
-- abstract\
-- metadata\
-- authorityURLs\
+These are the properties that LayerInfo and LayerGroupInfo share and
+that can be included in the new super interface:
+- name
+- prefixedName
+- workspace
+- title
+- abstract
+- metadata
+- authorityURLs
 - identifiers
 
 LayerGroupInfo method getLayers () will return a list of layers and
-layer groups.\
+layer groups.
 Method getStyles () will contain null entries for layer groups.
 
 The work will be based on changes already made for GSIP 84 where
@@ -81,22 +81,22 @@ how replace its usage using nested layer groups.
 Voting
 ------
 
-Alessio Fabiani: +0\
-Andrea Aime: +1\
-Ben Caradoc Davies: +0\
-Christian Mueller +0\
-Gabriel Roldan: +1\
-Jody Garnett: +1\
-Jukka Rahkonen: +0\
-Justin Deoliveira: +1\
-Phil Scadden: +0\
+Alessio Fabiani: +0
+Andrea Aime: +1
+Ben Caradoc Davies: +0
+Christian Mueller +0
+Gabriel Roldan: +1
+Jody Garnett: +1
+Jukka Rahkonen: +0
+Justin Deoliveira: +1
+Phil Scadden: +0
 Simone Giannecchini: +0
 
 Links
 -----
 
-[JIRA Task|]\
+[JIRA Task|]
 [Email
 Discussion](http://sourceforge.net/mailarchive/forum.php?thread_name=CA%2BnxMTstg-hyAVABgkYZXFSB7PyaLtL5dm-FPA11YgZULp5%3Dxw%40mail.gmail.com&forum_name=geoserver-devel)
-\
+
 [Wiki Page|]

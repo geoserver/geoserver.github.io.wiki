@@ -8,8 +8,8 @@ Overview
 
 #### Proposed By
 
-Richard Gould\
-Cory Horner\
+Richard Gould
+Cory Horner
 Jody Garnett
 
 #### Proposal Type
@@ -45,8 +45,8 @@ reference a feature or geometry. More serious applications will make use
 of a workflow system (say JBoss) also resulting in a list of issues.
 This API will allow
 
-Examples of an issue:\
-\* WFS feature validation error\
+Examples of an issue:
+\* WFS feature validation error
 \* workflow task
 
 Proposal
@@ -58,13 +58,13 @@ module, the issues list module will take advantage of hibernate to back
 entries onto a database. Also similar to the preference module the
 resulting module will make available an API.
 
-The IssuesAPI will be available:\
-- via SpringRemoting for client applications\
+The IssuesAPI will be available:
+- via SpringRemoting for client applications
 - as a Bean for use in Spring wiring for other modules to use
 
 Care will be taken during the construction of this API to allow for
-Issues to be retrived at two levels of granularity.\
-- As an Issue List where isssues relationships are not fully explorered\
+Issues to be retrived at two levels of granularity.
+- As an Issue List where isssues relationships are not fully explorered
 - On a per Issue basis, with all relationships resolved
 
 Implementation
@@ -75,8 +75,8 @@ The interface is subject to change; the initial cut is:
 ### Issue List
 
 This interface forms the API used by other GeoServer modules, and will
-be made available to client applications\
-via spring remoting.\
+be made available to client applications
+via spring remoting.
 
     interface IssueList 
       Set<String> getGroups()
@@ -95,11 +95,11 @@ class provides some inspiration for this interface.
 ### Issue
 
 This class is based on the uDig Issue Model (and may be one in the
-same). Additional information may be required as we\
+same). Additional information may be required as we
 make use of a JBoss workflow implementation. At the very least a memento
-construct should be available for both the client and\
+construct should be available for both the client and
 server side processes to store state associated with the issue (in an
-opaque fashion).\
+opaque fashion).
 
     interface Issue {
       String getId()

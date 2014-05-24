@@ -42,17 +42,17 @@ specific layer.
 Graduation checklist:
 
 The module has a handful of users (at least 3): yes, the module is in
-use by DLR, EUMETSAT and CMRE \
+use by DLR, EUMETSAT and CMRE 
 The module has a designated and active maintainer: Andrea Aime, Simone
-Giannecchini\
+Giannecchini
 The module is considered stable by the majority of the PSC: this is what
-the PSC will have to vote on\
+the PSC will have to vote on
 The module maintains a 40% test coverage: yes, the WCS 2.0 EO module has
-85% test coverage\
+85% test coverage
 The module has no IP violations: all the code has been written from
-scratch\
+scratch
 The module has a page in the user manual: not yet, it will be added in
-the pull request to complete this proposal\
+the pull request to complete this proposal
 The maintainer has signed the GeoServer contributor Agreement: yes
 
 Feedback
@@ -69,20 +69,20 @@ No backwards compatibility issues should arise.
 Voting
 ------
 
-Alessio Fabiani: +1\
-Andrea Aime: +1\
-Ben Caradoc Davies: +1\
-Christian Mueller: +1\
-Gabriel Roldan:\
-Jody Garnett: \
-Jukka Rahkonen: \
-Justin Deoliveira: +1\
-Phil Scadden: \
+Alessio Fabiani: +1
+Andrea Aime: +1
+Ben Caradoc Davies: +1
+Christian Mueller: +1
+Gabriel Roldan:
+Jody Garnett: 
+Jukka Rahkonen: 
+Justin Deoliveira: +1
+Phil Scadden: 
 Simone Giannecchini: +0
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

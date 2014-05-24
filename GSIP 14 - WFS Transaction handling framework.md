@@ -37,28 +37,28 @@ Other wiki discussions:
 Voting history
 --------------
 
-Andrea Aime +1\
-Rob Hranac +1\
-Justin Deoliveira +1\
-Jody Garnett +1\
-Chris Holmes +1\
+Andrea Aime +1
+Rob Hranac +1
+Justin Deoliveira +1
+Jody Garnett +1
+Chris Holmes +1
 Gabriel Roldan +1
 
 Motivations
 -----------
 
 WFS versioning needs to process a few new transaction elements: this is
-main driver for this change. \
+main driver for this change. 
 At the same time, this is a good occasion to refactor the
 Transaction.execute () method, that has grown to become an unmanageably
-big block of code.\
+big block of code.
 On the other side, it’s well known that we may want to extend
 transaction processing in other directions, so we need ways to listen
-and verify the transaction processing itself:\
+and verify the transaction processing itself:
 \* a validation subsystem needs to listen to changes and eventually veto
-them by failing the transaction\
+them by failing the transaction
 \* a georss subsystem needs to be informed of any change in order to
-publish them\
+publish them
 \* a tile cache subsystem needs to listen to changes in order to decide
 which tiles are to be expired
 
@@ -81,13 +81,13 @@ transaction plugin interface, and an element handler interface.
 
 The transaction listening interface allows to listen to changes the
 element processing is making, either before and after the change occurs
-(depending on change nature).\
+(depending on change nature).
 In particular, insert events will be notified only before they happen,
 udpate both before and after (with before and after states), and delete
-only after.\
-Geotools has two similar interfaces:\
+only after.
+Geotools has two similar interfaces:
 \* the FeatureListener one, which cannot be used since it only allows to
-gather the bounds of the change\
+gather the bounds of the change
 \* the CollectionListener one, that provides a list of changed features,
 which cannot handle big changes since it relies on storing changed
 features in memory and returning them as an array. A quick scan seems to
@@ -99,88 +99,88 @@ collections).
 
 {code:java}
 
-/**\*\
-** The enumeration of transaction event types\
- \*/\
-public class TransactionEventType extends SimpleEnumerationType {\
+/**\*
+** The enumeration of transaction event types
+ \*/
+public class TransactionEventType extends SimpleEnumerationType {
  private static final long serialVersionUID = –4218786755116808448L;
 
 private static final List VALUES = new ArrayList (5);
 
-/**\*\
-** Notification of inserted features, after insertion occurred\
- \* (collection contains newly inserted features)\
- \*/\
+/**\*
+** Notification of inserted features, after insertion occurred
+ \* (collection contains newly inserted features)
+ \*/
  public TransactionEventType POST\_INSERT = new TransactionEventType
-(“PostInsert”,\
+(“PostInsert”,
  “Features just inserted”);
 
-/**\*\
-** Notification of updated features, before update occurs \
- \* (collection contains original values)\
- \*/\
+/**\*
+** Notification of updated features, before update occurs 
+ \* (collection contains original values)
+ \*/
  public TransactionEventType PRE\_UPDATE = new TransactionEventType
-(“PreUpdate”,\
+(“PreUpdate”,
  “Feature values before update”);
 
-/**\*\
-** Notification of updated features, after update occurs\
- \* (collection contains updated features)\
- \*/\
+/**\*
+** Notification of updated features, after update occurs
+ \* (collection contains updated features)
+ \*/
  public TransactionEventType POST\_UPDATE = new TransactionEventType
-(“PostUpdate”,\
+(“PostUpdate”,
  “Feature values after update”);
 
-/**\*\
-** Notificaiton of deleted features, before deletion occurs\
- \* (collection contains features that will be deleted)\
- \*/\
+/**\*
+** Notificaiton of deleted features, before deletion occurs
+ \* (collection contains features that will be deleted)
+ \*/
  public TransactionEventType POST\_DELETE = new TransactionEventType
-(“PostDelete”,\
+(“PostDelete”,
  “Features just deleted”);
 
-protected TransactionEventType (String name, String description) {\
- super (VALUES, name, description);\
+protected TransactionEventType (String name, String description) {
+ super (VALUES, name, description);
  }
 
-public CodeList[] family () {\
- synchronized (VALUES) {\
+public CodeList[] family () {
+ synchronized (VALUES) {
  return (TransactionEventType[]) VALUES.toArray (new
-TransactionEventType[VALUES.size ()]);\
- }\
- }\
+TransactionEventType[VALUES.size ()]);
+ }
+ }
 }
 
-/**\*\
+/**\*
 ** Event carrying information about a change that happened/that is about
-to\
+to
  \* occur. The feature collection may be an in-memory one, or may be
-based\
- \* on a real datastore with a filter.\
- **/\
-public interface TransactionEvent {\
- /**\*\
- \* The type of change occurring\
- \*/\
+based
+ \* on a real datastore with a filter.
+ **/
+public interface TransactionEvent {
+ /**\*
+ \* The type of change occurring
+ \*/
  public TransactionEventType getType ();
 
-/**\*\
-** A collection of the features that are being manipulated. \
- \*/\
- public FeatureCollection getAffectedFeatures ();\
+/**\*
+** A collection of the features that are being manipulated. 
+ \*/
+ public FeatureCollection getAffectedFeatures ();
 }
 
-/**\*\
-** Implemented by classes needing to listen to datastore change events\
- \* during a WFS Transaction\
- **/\
-public interface TransactionListener {\
- /**\*\
- \* Check/alter feature collections and filters before a \
- \* change hits the datastores\
- \*/\
- void dataStoreChange (TransactionEvent event) throws WFSException;\
-}\
+/**\*
+** Implemented by classes needing to listen to datastore change events
+ \* during a WFS Transaction
+ **/
+public interface TransactionListener {
+ /**\*
+ \* Check/alter feature collections and filters before a 
+ \* change hits the datastores
+ \*/
+ void dataStoreChange (TransactionEvent event) throws WFSException;
+}
 
 
     The TransactionPlugin interface must be implemented by anyone needing to get involved in the trasaction processing and have a way to tell if the transaction need to be aborted, as well as get notified of transaction start and end, allowing for batch handling of changes:
@@ -217,15 +217,15 @@ public interface TransactionListener {\
 
 Finally, transaction element handlers need to implement this interface:
 
-{code:java}\
-/**\*\
+{code:java}
+/**\*
 ** Transaction elements are an open ended set, both thanks to the Native
-element\
+element
  \* type, and to the XSD sustitution group concept (xsd inheritance).
-Element\
+Element
  \* handlers know how to process a certain element in a wfs transaction
-request.\
- \* \
+request.
+ \* 
  \* `author Andrea Aime - TOPP
  * 
  */
@@ -244,41 +244,41 @@ public interface TransactionElementHandler {
     /**
      * Checks the element content is valid, throws an exception otherwise
      * 
-     * `param element\
- \* the transaction element we’re checking\
+     * `param element
+ \* the transaction element we’re checking
  \* `param featureTypeInfos
      *            a map from {`link QName} to
 {`link FeatureTypeInfo}, where
      *            the keys contain all the feature type names reported by
-     *            {`link \#getTypeNames (EObject)}\
- \*/\
+     *            {`link \#getTypeNames (EObject)}
+ \*/
  void checkValidity (EObject element, Map featureTypeInfos) throws
 WFSTransactionException;
 
-/**\*\
-** Executes the element against the provided feature sources\
- \* \
+/**\*
+** Executes the element against the provided feature sources
+ \* 
  \* `param element
      *            the tranaction element to be executed
-     * `param request\
- \* the transaction request\
+     * `param request
+ \* the transaction request
  \* `param featureStores
      *            map from {`link QName} to
 {`link FeatureStore}, where the
      *            keys do contain all the feature type names reported by
-     *            {`link \#getTypeNames (EObject)}\
+     *            {`link \#getTypeNames (EObject)}
  \* `param response
      *            the transaction response, that the element will update
      *            according to the processing done
-     * `param listener\
- \* a transaction listener that will be called before and after\
- \* each change performed against the data stores\
- \*/\
+     * `param listener
+ \* a transaction listener that will be called before and after
+ \* each change performed against the data stores
+ \*/
  void execute (EObject element, TransactionType request, Map
-featureStores,\
+featureStores,
  TransactionListener listener, TransactionResponseType response) throws
-WFSTransactionException;\
-}\
+WFSTransactionException;
+}
 
 <pre>
 Same as above, depicted as a class diagram:
@@ -287,23 +287,23 @@ Same as above, depicted as a class diagram:
 
 #### Dyamic view
 
-When transaction processing starts the Transaction class will:\
+When transaction processing starts the Transaction class will:
 \* Look up every TransactionListener and TransactionPlugin in the Spring
-context, store them in two lists, sort plugin according to priority\
-\* Make plugins process the beforeTransaction () event\
+context, store them in two lists, sort plugin according to priority
+\* Make plugins process the beforeTransaction () event
 \* Look up TransactionElementHandler for each transaction element,
 making sure each XML element is matched by the most appropriate handler
-(using nearest superclass approach)\
+(using nearest superclass approach)
 \* Ask each TransactionElementHandler for used feature type names, and
-look up the FeatureTypeInfo\
-\* Ask each TransactionElementHandler to check its validity\
-\* Lookup the feature stores needed to process the transaction\
-\* Check lock authorizations\
+look up the FeatureTypeInfo
+\* Ask each TransactionElementHandler to check its validity
+\* Lookup the feature stores needed to process the transaction
+\* Check lock authorizations
 \* Have each element do its own processing. A single multiplexing
 transaction linstender is provided to element handlers, and it will take
-care of bouncing the event on each transaction linstener and plugin.\
-\* If all goes fine, notify plugins we’re about to commit\
-\* Commit\
+care of bouncing the event on each transaction linstener and plugin.
+\* If all goes fine, notify plugins we’re about to commit
+\* Commit
 \* Notify plugins the transaction succesfully committed.
 
 In the event of failure, plugins will be notified the transaction did
@@ -312,7 +312,7 @@ not complete successfully.
 Open issues and observations
 ----------------------------
 
-Observations:\
+Observations:
 \* Security may be thought as a transaction plugin, but it’s better to
 avoid this temptation. Security restrictions may be imposed on the read
 side too, either by making some feature types invisible, or by removing

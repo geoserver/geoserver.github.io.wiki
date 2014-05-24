@@ -24,7 +24,7 @@ Motivation
 
 libjpegturbo is a native library
 [accelerating](http://www.libjpeg-turbo.org/About/Performance) the JPEG
-encoding by a factor of 2–5 compared to the standard JPEG lib.\
+encoding by a factor of 2–5 compared to the standard JPEG lib.
 The libjpegturbo module uses it, if available, to encode JPEG outputs
 and get the associated speedup.
 
@@ -47,17 +47,17 @@ Move the libjpegturbo 2.0 module to extension status.
 Graduation checklist:
 
 The module has a handful of users (at least 3): yes, the module is in
-use by the municipalities or Firenze and Bolzano, and DLR\
+use by the municipalities or Firenze and Bolzano, and DLR
 The module has a designated and active maintainer: Simone Giannecchini,
-Daniele Romagnoli\
+Daniele Romagnoli
 The module is considered stable by the majority of the PSC: this is what
-the PSC will have to vote on\
+the PSC will have to vote on
 The module maintains a 40% test coverage: code coverage is at 41% (when
-the native library is installed and available for tests)\
+the native library is installed and available for tests)
 The module has no IP violations: all the code has been written from
-scratch\
+scratch
 The module has a page in the user manual: yes, there is already a page,
-it just needs to be moved to the extension section\
+it just needs to be moved to the extension section
 The maintainer has signed the GeoServer contributor Agreement: yes
 
 Feedback
@@ -74,20 +74,20 @@ No backwards compatibility issues should arise.
 Voting
 ------
 
-Alessio Fabiani: \
-Andrea Aime: \
-Ben Caradoc Davies: +0\
-Christian Mueller: +1\
-Gabriel Roldan:\
-Jody Garnett: \
-Jukka Rahkonen: \
-Justin Deoliveira: +1\
-Phil Scadden: \
+Alessio Fabiani: 
+Andrea Aime: 
+Ben Caradoc Davies: +0
+Christian Mueller: +1
+Gabriel Roldan:
+Jody Garnett: 
+Jukka Rahkonen: 
+Justin Deoliveira: +1
+Phil Scadden: 
 Simone Giannecchini: +1
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

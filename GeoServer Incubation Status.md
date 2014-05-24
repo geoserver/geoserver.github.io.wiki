@@ -75,7 +75,7 @@ No, the world has moved on to git (specifically github in this case
 [http://download.osgeo.org](http://download.osgeo.org) ?**
 
 We make use of SourceForge download services, in part for their
-replication to download servers\
+replication to download servers
 around the world:
 [http://sourceforge.net/projects/geoserver](http://sourceforge.net/projects/geoserver)/
 
@@ -97,7 +97,7 @@ They seem to be functioning well, we like the idea of using stack
 exchange to only an answer a question once.
 
 We are increasingly seeing GeoServer bundled by other projects, which is
-taking some communication\
+taking some communication
 load off our support mechanisms.
 
 **Are source and binary downloads for the package available?**
@@ -194,7 +194,7 @@ Yes - please see [GeoServer Provenance Review]
 addressed?**
 
 Any issues that prevent the release of the GeoServer project have been
-addressed.\
+addressed.
 The issue tracker is being used to record progress any and all issues
 raised during review.
 

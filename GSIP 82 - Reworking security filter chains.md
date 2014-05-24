@@ -99,20 +99,20 @@ A migration (security directory) from 2.2.x is necessary since
 Voting
 ------
 
-Andrea Aime:\
-Alessio Fabiani:\
-Ben Caradoc Davies:\
-[Christian Mueller]: +1\
-Gabriel Roldan:\
-Justin Deoliveira:\
-Jody Garnett:\
-Mark Leslie:\
-Rob Atkinson:\
+Andrea Aime:
+Alessio Fabiani:
+Ben Caradoc Davies:
+[Christian Mueller]: +1
+Gabriel Roldan:
+Justin Deoliveira:
+Jody Garnett:
+Mark Leslie:
+Rob Atkinson:
 Simone Giannecchini:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

@@ -78,15 +78,15 @@ This will allow fixes to be more easily backported.
 Voting
 ------
 
-Alessio Fabiani: \
-Andrea Aime: +1\
-Ben Caradoc Davies: +1\
-Christian Mueller: +1\
-Gabriel Roldan: +1\
-Jody Garnett: +1\
-Jukka Rahkonen: +1\
-Justin Deoliveira: +1\
-Phil Scadden: \
+Alessio Fabiani: 
+Andrea Aime: +1
+Ben Caradoc Davies: +1
+Christian Mueller: +1
+Gabriel Roldan: +1
+Jody Garnett: +1
+Jukka Rahkonen: +1
+Justin Deoliveira: +1
+Phil Scadden: 
 Simone Giannecchini: +0
 
 Links

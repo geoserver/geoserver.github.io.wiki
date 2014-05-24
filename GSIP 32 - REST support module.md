@@ -7,11 +7,11 @@ Overview
 The creation of a new core module which contains support classes for
 creating RESTful services in GeoServer.
 
-[Motivation|\#motivation]\
-[Proposal|\#proposal]\
-[Backwards Compatability|\#backwardscompatibility]\
-[Feedback|\#feedback]\
-[Voting|\#voting]\
+[Motivation|\#motivation]
+[Proposal|\#proposal]
+[Backwards Compatability|\#backwardscompatibility]
+[Feedback|\#feedback]
+[Voting|\#voting]
 [Links|\#links]
 
 #### Proposed By
@@ -45,7 +45,7 @@ except it is intended for RESTful services rather than OGC services.
 The module meets all the requirements for an upgrade. The module meets
 the required test coverage. Documentation about the module available
 [here](http://gridlock.openplans.org/geoserver/1.7.x/doc/developer/programming-guide/rest-services/index.html)
-. \
+. 
 Javadocs can be found
 [here](http://gridlock.openplans.org/rest/apidocs/) .
 
@@ -60,16 +60,16 @@ No backwards compatibility issues, this proposal is strictly additive.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +1\
-Justin Deoliveira: +1\
-Jody Garnett: +1\
-Saul Farber:\
+Andrea Aime: +1
+Alessio Fabiani: +1
+Justin Deoliveira: +1
+Jody Garnett: +1
+Saul Farber:
 Rob Atkinson:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Documentation](http://gridlock.openplans.org/geoserver/1.7.x/doc/developer/programming-guide/rest-services/index.html)

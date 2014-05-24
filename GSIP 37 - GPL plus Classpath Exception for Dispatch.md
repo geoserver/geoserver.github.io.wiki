@@ -31,21 +31,21 @@ service dispatch system; and a RESTful services) we have an opportunity
 to relax a little; while still protecting our core WMS, WFS, WCS modules
 with GPL.
 
-The recommendation of GPL+Classpath Exception is made as:\
-- it is a smooth transition from GPL\
+The recommendation of GPL+Classpath Exception is made as:
+- it is a smooth transition from GPL
 - organizations evaluating GeoServer are assumed to have review the
 GPL+Classpath Exception license as it is now used for Java itself
 
-The GPL Classpath Exception is listed here:\
+The GPL Classpath Exception is listed here:
 -
 [http://www.gnu.org/software/classpath/license.html](http://www.gnu.org/software/classpath/license.html)
 
-An example of it in use is here:\
+An example of it in use is here:
 -
 [http://openjdk.java.net/legal/gplv2+ce.html](http://openjdk.java.net/legal/gplv2+ce.html)
 
-It amounts to the following blurb:\
-{panel}\
+It amounts to the following blurb:
+{panel}
 Linking this library statically or dynamically with other modules is
 making a combined work based on this library. Thus, the terms and
 conditions of the GNU General Public License cover the whole
@@ -61,7 +61,7 @@ independent module is a module which is not derived from or based on
 this library. If you modify this library, you may extend this exception
 to your version of the library, but you are not obligated to do so. If
 you do not wish to do so, delete this exception statement from your
-version.\
+version.
 {panel}
 
 As shown in this example implementation of
@@ -71,16 +71,16 @@ As shown in this example implementation of
 Proposal
 --------
 
-This proposal covers changing the license of the following modules:\
-- platform\
-- main\
-- ows\
-- rest\
+This proposal covers changing the license of the following modules:
+- platform
+- main
+- ows
+- rest
 - web2/web-core
 
 #### Proposed Header Change
 
-Before:\
+Before:
 
     /* Copyright (c) 2001 - 2007 TOPP - www.openplans.org. All rights reserved.
      * This code is licensed under the GPL 2.0 license, availible at the root
@@ -94,7 +94,7 @@ Before:\
     ..
     }
 
-After:\
+After:
 
     /* Copyright (c) 2001 - 2009 TOPP - www.openplans.org. All rights reserved.
      * This code is licensed under the GPL 2.0 license, availible at the root
@@ -121,7 +121,7 @@ After:\
     }
 
 We would also need to include the GPL+Classpath license in our
-distribution.\\
+distribution.\
 
 Feedback
 --------
@@ -137,8 +137,8 @@ Jody Garnett: personally I cannot really tell the differnece between
 LGPL and GPL+Classpath
 
 Jody Garnett: this proposal has received no real feedback; we seem to be
-stuck between:\
-- isolating all the code that is for “API” into a seperate module; or\
+stuck between:
+- isolating all the code that is for “API” into a seperate module; or
 - running around and stamping the classpath exception header into a
 specific list of classes
 
@@ -151,16 +151,16 @@ GPL library by core may constitute a backwards compatibility issue.
 Voting
 ------
 
-Andrea Aime: \
-Alessio Fabiani\
-Justin Deoliveira:\
-Jody Garnett: +0\
-Saul Farber:\
+Andrea Aime: 
+Alessio Fabiani
+Justin Deoliveira:
+Jody Garnett: +0
+Saul Farber:
 Rob Atkinson:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

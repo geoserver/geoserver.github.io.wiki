@@ -25,27 +25,27 @@ is changed as described below.
 
 #### Links
 
-JIRA task:\
+JIRA task:
 -
 [http://jira.codehaus.org/browse/GEOS-824](http://jira.codehaus.org/browse/GEOS-824)
 
 Email discussion:
 
-Other wiki discussions:\
-- [Observations and Measurements]\
+Other wiki discussions:
+- [Observations and Measurements]
 -
 [GTSteering.pdf](http://docs.codehaus.org/download/attachments/16158/GTSteering.pdf)
 
 #### Voting History
 
-Support:\
-- +1 Andrea (geotools change management policy has been accepted)\
-- +1 Jody\
-- +1 RobA\
+Support:
+- +1 Andrea (geotools change management policy has been accepted)
+- +1 Jody
+- +1 RobA
 - +1 Gabriel
 
-Community Support:\
-- +1 justin\
+Community Support:
+- +1 justin
 - +0 cholmes
 
 Motivations
@@ -64,13 +64,13 @@ We can be involved and control the GeoTools development cycle; the
 stratagy hinges on GeoTools being made available in a timely fashion.
 
 The following assurances have been requested from the geoserver team
-with respect to this assumption:\
-- GeoTools PMC should provide a more formal process for API changes\
+with respect to this assumption:
+- GeoTools PMC should provide a more formal process for API changes
 ~~- Action: Andrea and Jesse proposed the change to procedure, issues
 was accepted as
 [http://jira.codehaus.org/browse/GEOT-1078](http://jira.codehaus.org/browse/GEOT-1078)
-and passed.\
-~~ Nightly Builds that actually run online tests\
+and passed.
+~~ Nightly Builds that actually run online tests
 — Work currently underway
 
 Proposal
@@ -106,6 +106,6 @@ open.
 Participants
 ------------
 
-Justin Deoliveira\
-Jody Garnett\
+Justin Deoliveira
+Jody Garnett
 Simone Giannecchini

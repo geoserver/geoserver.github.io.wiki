@@ -31,7 +31,7 @@ or external security subsystems.
 
 The current yes/no access granularity is too coarse for the common
 enterprise needs, more often than not people do need to grant access to
-parts of a layer, or to certain attributes of it.\
+parts of a layer, or to certain attributes of it.
 The proposal introduces a new interface, ResourceAccessManager, that the
 GeoServer security subsystem can query to get more granular information
 about data access rules.
@@ -46,65 +46,65 @@ the ResourceAccessManager one, which would look as follows:
 
 {code:java}
 
-public interface ResourceAccessManager {\
- public enum CatalogMode {\
- HIDE,\
- CHALLENGE,\
- MIXED\
+public interface ResourceAccessManager {
+ public enum CatalogMode {
+ HIDE,
+ CHALLENGE,
+ MIXED
  }
 
-/**\*\
-** Returns the security mode in which the secure catalog must operate\
- \* @return\
- \*/\
+/**\*
+** Returns the security mode in which the secure catalog must operate
+ \* @return
+ \*/
  public CatalogMode getMode ();
 
-/**\*\
-** Returns true if user can access the layer in the specified mode\
- \*/\
- public AccessLimits canAccess (Authentication user, LayerInfo\
+/**\*
+** Returns true if user can access the layer in the specified mode
+ \*/
+ public AccessLimits canAccess (Authentication user, LayerInfo
 layer, AccessMode mode);
 
-/**\*\
-** Returns true if user can access the resource in the specified mode\
- \*/\
- public AccessLimits canAccess (Authentication user, ResourceInfo\
+/**\*
+** Returns true if user can access the resource in the specified mode
+ \*/
+ public AccessLimits canAccess (Authentication user, ResourceInfo
 resource, AccessMode mode);
 
-public static class AccessLimits {\
- // used for vector reading, for raster if there is a read param\
- Filter readFilter;\
+public static class AccessLimits {
+ // used for vector reading, for raster if there is a read param
+ Filter readFilter;
  }
 
-public static class VectorAccessLimits extends AccessLimits {\
- // used for both vector and raster\
+public static class VectorAccessLimits extends AccessLimits {
+ // used for both vector and raster
  List<PropertyName> readAttributes;
 
-// only used for vector data\
- List<PropertyName> writeAttributes;\
- Filter writeFilter;\
+// only used for vector data
+ List<PropertyName> writeAttributes;
+ Filter writeFilter;
  }
 
-public static class RasterLimits extends AccessLimits {\
- MultiPolygon rasterFilter; // roi filter for raster and WMS data?\
- GeneralParameterValue[] params;\
+public static class RasterLimits extends AccessLimits {
+ MultiPolygon rasterFilter; // roi filter for raster and WMS data?
+ GeneralParameterValue[] params;
  }
 
-public static class WMSLimits extends AccessLimits {\
- MultiPolygon rasterFilter; // roi filter for raster and WMS data?\
+public static class WMSLimits extends AccessLimits {
+ MultiPolygon rasterFilter; // roi filter for raster and WMS data?
  }
 
 }
 
 <pre>
-Comparisons with the old DataAccessManager:\
+Comparisons with the old DataAccessManager:
 \* there is no workspace specific call, that is unecessary as the
-workspace is always available as part of the layer/resource definition\
+workspace is always available as part of the layer/resource definition
 \* still has both layer and resource methods as code can directly access
 the resources bypassing the layers (even though the user facing code
 just sees layers) because in theory the same resource could be published
 twice as two different layer (the GUI does not allow that, but working
-directly against the code may)\
+directly against the code may)
 \* the code returns an {{AccessLimits}} class, the root of a hierarchy
 of access limit related classes, one per resource type. The AccessLimits
 object would contain information to secure an object in both read and
@@ -135,17 +135,17 @@ of the configured areas (acting as a cookie cutter).
 ### The SecureCatalogImpl changes
 
 SecureCatalogImpl nowadays builds read only wrappers around most of the
-catalog resources. \
+catalog resources. 
 The upgrade will require to build more complex writers able to add
 filtering and attribute selection on both read and write operations, as
-well as adding new wrappers for raster and wms layers.\
+well as adding new wrappers for raster and wms layers.
 This will actually be the biggest part of the upgrade
 
 ### Briding the existing implementation
 
 The funding available is geared towards the integration with external
 security systems, so there won’t be a corresponding upgrade in the
-default GeoServer security configuration.\
+default GeoServer security configuration.
 The new code will instead look for implementations of the old
 DataAccessManager interface, which will be deprecated, and adapt it to
 the new interface via a wrapper.
@@ -168,27 +168,27 @@ Backwards Compatibility
 
 The new code will look for implementations of the old DataAccessManager
 interface, which won’t be removed, but deprecated, and adapt it to the
-new interface via a wrapper. \
+new interface via a wrapper. 
 So the existing authorization code, as well as any other implementation
 of DataAccessManager, will keep on working unaltered.
 
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +0\
-Simone Giannecchini: +0\
-Ben Caradoc Davies: \
-Jody Garnett: +1\
-Mark Leslie: +1\
-Rob Atkinson: \
-Justin Deoliveira:\
-Gabriel Roldan: \
+Andrea Aime: +1
+Alessio Fabiani: +0
+Simone Giannecchini: +0
+Ben Caradoc Davies: 
+Jody Garnett: +1
+Mark Leslie: +1
+Rob Atkinson: 
+Justin Deoliveira:
+Gabriel Roldan: 
 Chris Holmes: +1
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

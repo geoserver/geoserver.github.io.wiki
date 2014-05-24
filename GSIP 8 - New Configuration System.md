@@ -9,7 +9,7 @@ effective then the one currently in place.
 
 #### Proposed By
 
-Justin Deoliveira\
+Justin Deoliveira
 Jody Garnett
 
 #### Proposal Type
@@ -36,10 +36,10 @@ Other wiki discussions:
 
 #### Voting History
 
-PSC:\
-\* Andrea Aime +1\
-\* Justin Deoliveira +1\
-\* Alessio Fabiani +1\
+PSC:
+\* Andrea Aime +1
+\* Justin Deoliveira +1
+\* Alessio Fabiani +1
 \* Jody Garnett +1
 
 Motivations
@@ -68,7 +68,7 @@ Implementing the new configuration falls into 3 primary phases:
 ### Phase 1: New Configuration Model
 
 This phase is more or less complete. An in depth description of the new
-model can be found here:\
+model can be found here:
 \* [Configuration Proposal]
 
 ### Phase 2: Porting Old Model to New Model
@@ -157,17 +157,17 @@ AFTER:
 This process is repeated for all config objects. The following mappings
 are made:
 
-||old||new||\
-|org.geoserver.vfny.global.Data|org.geoserver.catalog.Catalog|\
-|org.geoserver.vfny.global.DataStoreInfo|org.geoserver.catalog.DataStoreInfo|\
-|org.geoserver.vfny.global.FeatureTypeInfo|org.geoserver.catalog.FeatureTypeInfo|\
-|org.geoserver.vfny.global.CoverageStoreInfo|org.geoserver.catalog.CoverageStoreInfo|\
-|org.geoserver.vfny.global.CoverageInfo|org.geoserver.catalog.CoverageInfo|\
-|org.geoserver.vfny.global.NameSpaceInfo|org.geoserver.catalog.NamespaceInfo|\
-|org.geoserver.vfny.global.GeoServer|org.geoserver.config.GeoServerInfo|\
-|org.geoserver.vfny.global.Service|org.geoserver.config.ServiceInfo|\
-|org.geoserver.vfny.global.WMS|org.geoserver.wms.WMSInfo|\
-|org.geoserver.vfny.global.WCS|org.geoserver.wcs.WCSInfo|\
+||old||new||
+|org.geoserver.vfny.global.Data|org.geoserver.catalog.Catalog|
+|org.geoserver.vfny.global.DataStoreInfo|org.geoserver.catalog.DataStoreInfo|
+|org.geoserver.vfny.global.FeatureTypeInfo|org.geoserver.catalog.FeatureTypeInfo|
+|org.geoserver.vfny.global.CoverageStoreInfo|org.geoserver.catalog.CoverageStoreInfo|
+|org.geoserver.vfny.global.CoverageInfo|org.geoserver.catalog.CoverageInfo|
+|org.geoserver.vfny.global.NameSpaceInfo|org.geoserver.catalog.NamespaceInfo|
+|org.geoserver.vfny.global.GeoServer|org.geoserver.config.GeoServerInfo|
+|org.geoserver.vfny.global.Service|org.geoserver.config.ServiceInfo|
+|org.geoserver.vfny.global.WMS|org.geoserver.wms.WMSInfo|
+|org.geoserver.vfny.global.WCS|org.geoserver.wcs.WCSInfo|
 |org.geoserver.vfny.global.WFS|org.geoserver.wfs.WFSInfo|
 
 ### Phase 3: Porting Code Base to New Model
@@ -177,8 +177,8 @@ This involves services and the ui. At this point the persistence model
 can be swapped out by one that is easier to maintain and which
 automatically persists the configuration beans.
 
-See the following page for details:\
-\* [Configuration Persistence]\
+See the following page for details:
+\* [Configuration Persistence]
 \*
 [[http://docs.codehaus.org/display/GEOS/Configuration+Persistance](http://docs.codehaus.org/display/GEOS/Configuration+Persistance)]
 (old website)
@@ -320,6 +320,6 @@ the user interface (painful i know).
 Participants
 ------------
 
-Justin Deoliveira\
-Andrea Aime\
+Justin Deoliveira
+Andrea Aime
 Jody Garnett

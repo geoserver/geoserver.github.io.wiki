@@ -79,18 +79,18 @@ workspace name will fail to import.
 Voting
 ------
 
-- Alessio Fabiani +0\
-- Simone Giannecchini +0\
-- Andrea Aime +1\
-- Chris Holmes (Chair)\
-- Jody Garnett + 1\
-- Rob Atkinson +1\
-- Ben Caradoc Davies +1\
+- Alessio Fabiani +0
+- Simone Giannecchini +0
+- Andrea Aime +1
+- Chris Holmes (Chair)
+- Jody Garnett + 1
+- Rob Atkinson +1
+- Ben Caradoc Davies +1
 - Mark Leslie +1
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

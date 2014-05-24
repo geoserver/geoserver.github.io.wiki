@@ -28,19 +28,19 @@ which can be used for both brevity and organizational purposes.
 
 Currently GeoServer has a root layer supporting all the possible CRSs,
 to avoid repeating them for each layer, and then an entry for each
-published layer. \
+published layer. 
 Layer groups in this structure are entries just like any other simple
 layer.
 
 The layer configuration has a “wms path” property to locate a layer in a
 particular position in the WMS tree structure, but unfortunately it is
-not quite usable:\
+not quite usable:
 - its support always lagged, and it was broken solid by the last large
-WMS refactor\
+WMS refactor
 - it allows to position a layer in a single place in the layer tree,
-whilst a layer \
+whilst a layer 
  can actually be published multiple times in different positions of the
-tree \
+tree 
  according to the WMS standard
 
 Proposal
@@ -54,15 +54,15 @@ providing full control over the layer tree structure.
 
 Limited to this proposal we are going to add a new field called
 groupMode to LayerGroupInfo controlling how the group is exposed to the
-outside world, with these four tentative values:\
+outside world, with these four tentative values:
 \* **single**: the layer group as today, a single exposed layer with a
-name\
+name
 \* **named tree**: the layer group retains a Name in the layer tree, but
-also exposes its nested layers in the capabilities document\
+also exposes its nested layers in the capabilities document
 \* **container tree**: the layer group is exposed in the tree, but does
 not have a Name element, showing structure but making it impossible to
 get all the layers at once. This is called “containing category” in the
-WMS specification.\
+WMS specification.
 \* **Earth Observation tree**: a special type of group created to manage
 the earth observation requirements (described layer)
 
@@ -89,11 +89,11 @@ administrator to choose the “preview” layer sitting in the root of the
 group.
 
 LayerGroupInfo will have a new “renderingLayers ()” method that returns
-the list of layers to be used to render the group, in particular:\
+the list of layers to be used to render the group, in particular:
 \* in **single** and **named tree** mode it will return the same value
-as calling “getLayers ()”\
+as calling “getLayers ()”
 \* in **container tree** mode it will throw an exception, since the
-group is not meant to be called directly\
+group is not meant to be called directly
 \* in **Earth Observation tree** mode it will return the root layer
 
 Feedback
@@ -111,15 +111,15 @@ preserving backwards compatibility for people upgrading GeoServer.
 Voting
 ------
 
-Alessio Fabiani: +1\
-Andrea Aime: +1\
-Ben Caradoc-Davies:\
-Christian Mueller: +0\
-Gabriel Roldan:\
-Jody Garnett: +1\
-Jukka Rahkonen: +1\
-Justin Deoliveira: +1\
-Phil Scadden: +1\
+Alessio Fabiani: +1
+Andrea Aime: +1
+Ben Caradoc-Davies:
+Christian Mueller: +0
+Gabriel Roldan:
+Jody Garnett: +1
+Jukka Rahkonen: +1
+Justin Deoliveira: +1
+Phil Scadden: +1
 Simone Giannecchini: +1
 
 Chair: Chris Holmes: +1
@@ -127,6 +127,6 @@ Chair: Chris Holmes: +1
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

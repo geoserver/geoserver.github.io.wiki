@@ -265,8 +265,8 @@ org.geoserver.service.rest, please see patch for details)
 
 These endpoints can be accessed at the following URLs:
 
-[http://localhost:8080/geoserver/rest/services/wcs/settings](http://localhost:8080/geoserver/rest/services/wcs/settings)\
-[http://localhost:8080/geoserver/rest/services/wfs/settings](http://localhost:8080/geoserver/rest/services/wfs/settings)\
+[http://localhost:8080/geoserver/rest/services/wcs/settings](http://localhost:8080/geoserver/rest/services/wcs/settings)
+[http://localhost:8080/geoserver/rest/services/wfs/settings](http://localhost:8080/geoserver/rest/services/wfs/settings)
 [http://localhost:8080/geoserver/rest/services/wms/settings](http://localhost:8080/geoserver/rest/services/wms/settings)
 
 They allow GET and PUT operations, and support HTML (default), XML and
@@ -276,8 +276,8 @@ JSON
 
 These endpoints can be accessed at the following URLs:
 
-[http://localhost:8080/geoserver/rest/services/wcs/](http://localhost:8080/geoserver/rest/services/wcs/)<workspace>/settings\
-[http://localhost:8080/geoserver/rest/services/wfs/](http://localhost:8080/geoserver/rest/services/wfs/)<workspace>/settings\
+[http://localhost:8080/geoserver/rest/services/wcs/](http://localhost:8080/geoserver/rest/services/wcs/)<workspace>/settings
+[http://localhost:8080/geoserver/rest/services/wfs/](http://localhost:8080/geoserver/rest/services/wfs/)<workspace>/settings
 [http://localhost:8080/geoserver/rest/services/wms/](http://localhost:8080/geoserver/rest/services/wms/)<workspace>/settings
 
 They allow GET, POST, PUT and DELETE operations, and support HTML
@@ -297,19 +297,19 @@ No backwards compatibility issues.
 Voting
 ------
 
-Andrea Aime:\
-Alessio Fabiani:\
-Ben Caradoc Davies:\
-Gabriel Roldan:\
-Justin Deoliveira:\
-Jody Garnett:\
-Mark Leslie:\
-Rob Atkinson:\
+Andrea Aime:
+Alessio Fabiani:
+Ben Caradoc Davies:
+Gabriel Roldan:
+Justin Deoliveira:
+Jody Garnett:
+Mark Leslie:
+Rob Atkinson:
 Simone Giannecchini:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

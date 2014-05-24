@@ -53,10 +53,10 @@ The above would grant administrative access to the {{topp}} workspace to
 any user granted the {{ROLE*TOPP*ADMIN}} role, and to the full
 administrator.
 
-{note}\
+{note}
 This proposal does not allow for setting admin access on anything below
 a workspace, for example setting admin access to a specific layer.
-However this could be a future improvement. \
+However this could be a future improvement. 
 {note}
 
 ### AdminRequest Thread Local
@@ -216,13 +216,13 @@ based on the rules allowing/disallowing admin accesss in
 Feedback
 --------
 
-||Issue/Concern||Resolution||\
+||Issue/Concern||Resolution||
 |WorkspaceAccessLimits broken constructor, add an additional constructor
 coming up with a good default for the “adminable” flag| Came up with
 default for adminable flag by checking for admin role in current
-authentication|\
+authentication|
 |Later adding ability to set admin rights to layers/styles,etc… without
-breaking ResourceAccessManager| |\
+breaking ResourceAccessManager| |
 |Better gui component authorization, only show menu items if user does
 actually have admin rights to any workspace, and disable any links to
 add new workspaces| Added |
@@ -238,19 +238,19 @@ ignored, so this should be forward compatible as well.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +0\
-Ben Caradoc Davies: +1\
-Gabriel Roldan:\
-Justin Deoliveira: +1\
-Jody Garnett: +1\
-Mark Leslie:\
-Rob Atkinson:\
+Andrea Aime: +1
+Alessio Fabiani: +0
+Ben Caradoc Davies: +1
+Gabriel Roldan:
+Justin Deoliveira: +1
+Jody Garnett: +1
+Mark Leslie:
+Rob Atkinson:
 Simone Giannecchini:+0
 
 Links
 -----
 
-[JIRA Task](http://jira.codehaus.org/browse/GEOS-4963) \
-[Email Discussion|]\
+[JIRA Task](http://jira.codehaus.org/browse/GEOS-4963) 
+[Email Discussion|]
 [Wiki Page|]

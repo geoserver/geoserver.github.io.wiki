@@ -40,8 +40,8 @@ Quite a burden on the client. The idea is to add a flag called
 {{recurse}}, that when set to true will recursively delete resources.
 For example:
 
-{noformat}\
-DELETE /rest/workspaces/topp?recurse=true\
+{noformat}
+DELETE /rest/workspaces/topp?recurse=true
 {noformat}
 
 ### Store File Upload
@@ -65,8 +65,8 @@ the ability to control this with a new parameter called {{update}} which
 can have the values “append”, or “overwrite”. The default is “overwrite”
 to maintain api backwards compatibility. Examples:
 
-{noformat}\
-PUT /rest/workspaces/foo/datastores/bar/file.shp?update=append\
+{noformat}
+PUT /rest/workspaces/foo/datastores/bar/file.shp?update=append
 {noformat}
 
 Feedback
@@ -86,14 +86,14 @@ which is not supported in the existing apis.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani:\
-Gabriel Roldan: +1\
-Justin Deoliveira: +1\
-Jody Garnett: +1\
-Mark Leslie:\
-Rob Atkinson:\
-Simone Giannecchini: +0\
+Andrea Aime: +1
+Alessio Fabiani:
+Gabriel Roldan: +1
+Justin Deoliveira: +1
+Jody Garnett: +1
+Mark Leslie:
+Rob Atkinson:
+Simone Giannecchini: +0
 Chris Holmes: +1
 
 Links
@@ -101,10 +101,10 @@ Links
 
 ### JIRA Tasks
 
-[http://jira.codehaus.org/browse/GEOS-4183](http://jira.codehaus.org/browse/GEOS-4183)\
+[http://jira.codehaus.org/browse/GEOS-4183](http://jira.codehaus.org/browse/GEOS-4183)
 [http://jira.codehaus.org/browse/GEOS-4292](http://jira.codehaus.org/browse/GEOS-4292)
 
 [Email
 Discussion](http://old.nabble.com/some-restconfig-improvements-td30202559.html)
-\
+
 [Wiki Page|]

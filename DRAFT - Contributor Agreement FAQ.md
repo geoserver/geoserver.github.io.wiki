@@ -1,11 +1,11 @@
 DRAFT - Contributor Agreement FAQ
 =================================
 
-{warning:title=Not Official Documentation}\
+{warning:title=Not Official Documentation}
 Warning: This document is not yet accepted as part of the [GSIP
 process|GEOSDOC:2 GeoServer Improvement Proposal], it is a part of [GSIP
 15 - Contributor Agreements and Supporting Documentation], and will not
-be an official document until that proposal is accepted.\
+be an official document until that proposal is accepted.
 {warning}
 
 ### Will GeoServer always be available under an open source license?

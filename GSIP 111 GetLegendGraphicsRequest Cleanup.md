@@ -37,7 +37,7 @@ Proposal
 ### API Change
 
 Prior to this proposal GetLegendGraphicRequest data structure looks like
-this:\
+this:
 
     class GetLegendGraphicsRequest {
       List<FeatureType> layers;
@@ -55,7 +55,7 @@ this:\
       ...
     }
 
-After this proposal:\
+After this proposal:
 
     class GetLegendGraphicsRequest {
       public class LegendRequest {
@@ -96,15 +96,15 @@ easier to follow and document.
 This is just an initial cleanup, there are opportunities for further
 simplification not covered by this proposal.
 
-Notes:\
+Notes:
 \* Use of a placeholder LegendRequest provided to allow for
-GetLegendGraphics code to preview Style\
+GetLegendGraphics code to preview Style
 \* Single “layer” methods, such as setStyle above, were marked as
 unnecessary in the code. I am maintaining them as they are used in test
-cases.\
+cases.
 \* The order in which GetLegendGraphicsRequest is filled in is
 significant (layers must be created before styles and titles are set).
-This is now made clear in javadocs.\
+This is now made clear in javadocs.
 \* Experimented with using a LinkedHashMap<Name,LegendRequest> but code
 inspection showed that this information was always accessed in order.
 
@@ -124,15 +124,15 @@ terms of List<LegendRequest>).
 Voting
 ------
 
-Alessio Fabiani: \
-Andrea Aime: \
-Ben Caradoc Davies: +1\
-Christian Mueller:\
-Gabriel Roldan: +1\
-Jody Garnett: +1\
-Jukka Rahkonen: \
-Justin Deoliveira:\
-Phil Scadden: \
+Alessio Fabiani: 
+Andrea Aime: 
+Ben Caradoc Davies: +1
+Christian Mueller:
+Gabriel Roldan: +1
+Jody Garnett: +1
+Jukka Rahkonen: 
+Justin Deoliveira:
+Phil Scadden: 
 Simone Giannecchini: +0
 
 Links

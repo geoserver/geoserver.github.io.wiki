@@ -13,7 +13,7 @@ Justin Deoliveira
 
 #### Proposal Type
 
-Module Change\
+Module Change
 Module Additions
 
 #### Assigned to release
@@ -36,9 +36,9 @@ Other wiki discussions:
 
 #### Voting History
 
-Andrea +1\
-Rob +1\
-Alessio +1\
+Andrea +1
+Rob +1
+Alessio +1
 Chris +1
 
 Dependencies

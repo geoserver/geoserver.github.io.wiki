@@ -40,7 +40,7 @@ For the quick version see the current
 
 A WMS GetCapabilities document may contain multiple {{AuthorityURL}} and
 {{Identifier}} elements at either the root {{Layer}} element or a
-specific {{Layer}}.\
+specific {{Layer}}.
 
     <Layer>
           <Title>GeoServer Web Map Service</Title>
@@ -74,7 +74,7 @@ In order to support this, the
 [AuthorityURLInfo|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/catalog/AuthorityURLInfo.java](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/catalog/AuthorityURLInfo.java)]
 and
 [LayerIdentifierInfo|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/catalog/LayerIdentifierInfo.java](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/catalog/LayerIdentifierInfo.java)]
-interfaces are proposed as value objects:\
+interfaces are proposed as value objects:
 
     public interface AuthorityURLInfo extends Serializable {
         public String getName();
@@ -91,7 +91,7 @@ interfaces are proposed as value objects:\
     }
 
 As well as the corresponding properties in {{LayerInfo}} and
-{{LayerGroupInfo}}:\
+{{LayerGroupInfo}}:
 
     public interface LayerInfo extends CatalogInfo {
     ....
@@ -121,7 +121,7 @@ As well as the corresponding properties in {{LayerInfo}} and
 
 And in order to support the definition of WMS root layer’s authority
 URLs and Identifiers, the addition of the following properties to the
-{{WMSInfo}} interface:\
+{{WMSInfo}} interface:
 
     public interface WMSInfo extends ServiceInfo {
     ...
@@ -176,7 +176,7 @@ On the stable 2.1.x series we don’t want to change the serialization
 format for {{wms.xml}}, {{layer.xml}} and
 {{layergroups/<layer group>.xml}}.
 
-The serialized form on the 2.2.x series would be:\
+The serialized form on the 2.2.x series would be:
 
       <authorityURLs>
         <AuthorityURL><name>Root auth 1</name><href>http://geoserver.org</href></AuthorityURL>
@@ -188,14 +188,14 @@ The serialized form on the 2.2.x series would be:\
       </identifiers>
 
 Now, common practice to keep backwards compatibility on the
-configuration files is to store new properties in the {{MetadataMap}}.\
+configuration files is to store new properties in the {{MetadataMap}}.
 In this case we have multi-valued complex properties, so in order to
 store a list of authority URLs or Identifiers as a single map entry, a
 good option would be to use the serialized form of a JSON array instead
 of cooking our own serialized form for a list of non primitive/String
 objects.
 
-A sample pair of entries to the metadata map looks like:\
+A sample pair of entries to the metadata map looks like:
 
     <metadata>
      <entry key="authorityURLs">[{"name":"auth 1","href":"http://geoserver.org/arcsample"},{"name":"auth 1","href":"http://geoserver.org/nurc"}]</entry>
@@ -207,18 +207,18 @@ Also, this doesn’t introduce any new dependency because the {{main}}
 module already depends on the {{net.sf.json-lib}} library.
 
 The following two utility classes have been added in order to support
-marshaling and un-marshaling of these two lists in JSON array format:\
+marshaling and un-marshaling of these two lists in JSON array format:
  \*
 [AuthorityURLInfoInfoListConverter|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/config/util/AuthorityURLInfoInfoListConverter.java](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/config/util/AuthorityURLInfoInfoListConverter.java)]
 ([Tests|https://github.com/groldan/geoserver~~2.1.x/blob/GEOS~~4491/main/src/test/java/org/geoserver/config/util/AuthorityURLInfoInfoListConverterTest.java])
-\
+
  \*
 [LayerIdentifierInfoListConverter|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/config/util/LayerIdentifierInfoListConverter.java](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/config/util/LayerIdentifierInfoListConverter.java)]
 ([Tests|https://github.com/groldan/geoserver~~2.1.x/blob/GEOS~~4491/main/src/test/java/org/geoserver/config/util/LayerIdentifierInfoListConverterTest.java])
 
 And they’re used by the XStream converters so that the transient lists
 are populated when the config is loaded and serialized to the metadata
-map when the config is saved, like in:\
+map when the config is saved, like in:
 
         /**
          * Converter for layer groups.
@@ -296,7 +296,7 @@ them be non transient (serializable), but instrument the appropriate
 XStream converters to save the lists in the 2.1.x serialized form, while
 being able of reading the 2.2.x serialized form.
 
-For instance, some pseudocode:\
+For instance, some pseudocode:
 
         /**
          * Converter for layers.
@@ -359,18 +359,18 @@ in the future.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +1\
-Ben Caradoc Davies: +1\
-Gabriel Roldan: +1\
-Justin Deoliveira: +1\
-Jody Garnett: \
-Mark Leslie: \
+Andrea Aime: +1
+Alessio Fabiani: +1
+Ben Caradoc Davies: +1
+Gabriel Roldan: +1
+Justin Deoliveira: +1
+Jody Garnett: 
+Mark Leslie: 
 Simone Giannecchini:
 
 Links
 -----
 
-[JIRA Task](http://jira.codehaus.org/browse/GEOS-4491) \
-[Email Discussion|]\
+[JIRA Task](http://jira.codehaus.org/browse/GEOS-4491) 
+[Email Discussion|]
 [Wiki Page|]

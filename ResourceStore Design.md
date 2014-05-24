@@ -26,7 +26,7 @@ and manage.
 ResourceStore
 -------------
 
-The **ResourceStore** interface used for managed files:\
+The **ResourceStore** interface used for managed files:
 
     interface ResourceStore {
        Resource get(String path);
@@ -34,7 +34,7 @@ The **ResourceStore** interface used for managed files:\
        boolean move(String path, String destination);
     }
 
-The most common use is simply to look up a resource:\
+The most common use is simply to look up a resource:
 
     Resource resource = loader.get("logging.xml");
 
@@ -49,7 +49,7 @@ Resource
 --------
 
 The **Resource** interface used to interact with resources at a file by
-file level:\
+file level:
 
     interface Resource {
       String path();
@@ -77,19 +77,19 @@ file level:\
     }
 
 The interface focuses on ease of use with quick methods input and output
-stream access:\
+stream access:
 
     BufferedOutputStream out = new BufferedOutputStream( loader.get(path).out() );
     SLDFormat format = new SLDFormat(true);
     format.toRepresentation(style).write(out);
 
-File access is also available:\
+File access is also available:
 
     schemaFile = catalog.getResourceLoader().get( Paths.path("workspaces",prefix,store,name,"schema.xsd") ).file();
 
-{note}\
+{note}
 When used with JDBCConfig the latest file will be unpacked into the data
-directory.\
+directory.
 {note}
 
 Additional examples are provided in the migration plan below.
@@ -103,7 +103,7 @@ determine if a file existence should be checked, and if it should be
 created as needed.
 
 The **Resources** utility class isolates this logic from the
-ResourceStore API:\
+ResourceStore API:
 
     class Resources {
       static ResourceStore EMPTY;
@@ -158,7 +158,7 @@ from file access:
 Integration:
 
 \# (/) In GeoServer 2.4 resource access is handled by
-GeoServerResourceLoader:\
+GeoServerResourceLoader:
 
     class GeoServerResourceLoader {
       File find(String path);
@@ -168,7 +168,7 @@ GeoServerResourceLoader:\
     }
 
 \# (/) Inject ResourceStore from the application context and update
-GeoServerResourceLoader to delegate to ResourceStore.\
+GeoServerResourceLoader to delegate to ResourceStore.
 
     class GeoServerResourceLoader {
       setResourceStore(ResourceStore);
@@ -180,7 +180,7 @@ GeoServerResourceLoader to delegate to ResourceStore.\
       ...
     }
 
-\# (/) Provide easy access to ResourceStore methods:\
+\# (/) Provide easy access to ResourceStore methods:
 
     class GeoServerResourceLoader implements ResourceStore {
       setResourceStore(ResourceStore);
@@ -197,7 +197,7 @@ GeoServerResourceLoader to delegate to ResourceStore.\
     }
 
 \# Deprecated methods for direct file access (client code to use
-Resource instead).\
+Resource instead).
 
     class GeoServerResourceLoader implements ResourceStore {
       setResourceStore(ResourceStore);
@@ -218,7 +218,7 @@ org.geoserver.config.GeoServerDataDirectory
 
 The **GeoServerDataDirectory** is an example that just uses
 GeoServerResourceLoader to get a directory location, and then proceeds
-to manage files from there.\
+to manage files from there.
 
     class GeoServerDataDirectory {
        GeoServerResourceLoader resourceLoader;
@@ -238,7 +238,7 @@ to manage files from there.\
     }
 
 Much of the code here is designed to make GeoResourceLoader easier to
-use:\
+use:
 
         public File findOrCreateWorkspaceDir(WorkspaceInfo ws) throws IOException {
             return workspaceDir( true, ws );
@@ -272,7 +272,7 @@ Updated to use Resource:
             }
         }
 
-Update this interface to allow access to Resource:\
+Update this interface to allow access to Resource:
 
     class GeoServerDataDirectory {
        GeoServerResourceLoader resourceLoader;
@@ -300,7 +300,7 @@ org.vfny.geoserver.global.GeoserverDataDirectory
 ------------------------------------------------
 
 This class is actually used to access GEOSERVER\_HOME ((predating the
-split to an external GEOSERVER\_DATA directory).\
+split to an external GEOSERVER\_DATA directory).
 
     class GeoserverDataDirectory {
       File getGeoserverDataDirectory()
@@ -352,15 +352,15 @@ Migrate from “directory access” to use of Resource.
         @deprecated public File getFilterRoot();
         @deprecated public File getMasterPasswordProviderRoot();
 
-GeoServerSecurity Manger methods used to construct file references:\
+GeoServerSecurity Manger methods used to construct file references:
 
     File info = new File(getSecurityRoot(),MASTER_PASSWD_INFO_FILENAME);
 
-Can be updated to use Resource:\
+Can be updated to use Resource:
 
     File info = securityRoot().get(MASTER_PASSWD_INFO_FILENAME).file();
 
-{tip}\
+{tip}
 Note it may be worth just providing static constants for the above
 “root” paths.
 

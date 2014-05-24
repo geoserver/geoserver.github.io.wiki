@@ -26,7 +26,7 @@ Motivation
 
 The current security system&nbsp; uses a fixed set of filter chains. The
 chains can be configured but there are some common uses cases which are
-not supported.\
+not supported.
 Example:
 
 The REST filter chain uses the ANT pattern: {{/rest/**\\**}}
@@ -43,11 +43,11 @@ Chains needed (the order is important):
 Proposal
 --------
 
-This GSIP introduces the following new features:\
+This GSIP introduces the following new features:
 1) HTTP requests are matched by&nbsp; ANT patterns AND the allowed HTTP
-methods\
-2) An optional SSL filter may reject HTTP requests\
-3) Add and remove chains\
+methods
+2) An optional SSL filter may reject HTTP requests
+3) Add and remove chains
 4) Reorder the list of chains
 
 All enhancments are configureable using the Admin GUI.
@@ -66,20 +66,20 @@ State here any backwards compatibility issues.
 Voting
 ------
 
-Alessio Fabiani: \
-Andrea Aime: \
-Ben Caradoc Davies: \
-Christian Mueller:\
-Gabriel Roldan: \
-Jody Garnett: +1\
-Jukka Rahkonen: \
-Justin Deoliveira: \
-Phil Scadden: \
+Alessio Fabiani: 
+Andrea Aime: 
+Ben Caradoc Davies: 
+Christian Mueller:
+Gabriel Roldan: 
+Jody Garnett: +1
+Jukka Rahkonen: 
+Justin Deoliveira: 
+Phil Scadden: 
 Simone Giannecchini:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

@@ -6,11 +6,11 @@ Overview
 
 A cleanup of the Output Format apis in GeoServer.
 
-[Motivation|\#motivation]\
-[Proposal|\#proposal]\
-[Backwards Compatability|\#backwardscompatibility]\
-[Feedback|\#feedback]\
-[Voting|\#voting]\
+[Motivation|\#motivation]
+[Proposal|\#proposal]
+[Backwards Compatability|\#backwardscompatibility]
+[Feedback|\#feedback]
+[Voting|\#voting]
 [Links|\#links]
 
 #### Proposed By
@@ -166,16 +166,16 @@ Backwards Compatibility
 Voting
 ------
 
-Andrea Aime: \
-Alessio Fabiani\
-Justin Deoliveira:\
-Jody Garnett:\
-Saul Farber:\
+Andrea Aime: 
+Alessio Fabiani
+Justin Deoliveira:
+Jody Garnett:
+Saul Farber:
 Rob Atkinson:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

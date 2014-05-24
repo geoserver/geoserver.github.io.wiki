@@ -44,7 +44,7 @@ some limitations:
     data and/or configuration as part of its operation
 
 At the time of this writing a build with tests of all the GeoServer core
-modules takes approximately\
+modules takes approximately
 48 minutes. And this did not include any of the extension modules, some
 of which (like {{wps}} and {{app-schema}}) also have a significant
 number of system tests.
@@ -412,7 +412,7 @@ The first setup involves extending from the new base class. Also since
 mock tests by default setup once there is no need to define the static
 suite method.
 
-Before:\
+Before:
 
     public class CatalogBuilderTest extends GeoServerTestSupport {
         /**
@@ -425,7 +425,7 @@ Before:\
         ...
     }
 
-After:\
+After:
 
     public class CatalogBuilderTest extends GeoServerMockTestSupport {
 
@@ -436,7 +436,7 @@ This test requires that raster layers be included in the test setup. The
 {{MockTestData}} provides api similar to the existing {{MockData}} class
 for this.
 
-Before:\
+Before:
 
         @Override
         protected void populateDataDirectory(MockData dataDirectory) throws Exception {
@@ -444,7 +444,7 @@ Before:\
             dataDirectory.addWellKnownCoverageTypes();
         }
 
-After:\
+After:
 
         @Override
         protected MockTestData createTestData() throws Exception {
@@ -472,13 +472,13 @@ Like the last example the first step involves extending the
 default with this base class a repeated test setup must be explicitly
 set via annotation.
 
-Before:\
+Before:
 
     public class CascadeDeleteVisitorTest extends GeoServerTestSupport {
       ...
     }
 
-After:\
+After:
 
     @TestSetup(run=TestSetupFrequency.REPEAT)
     public class CascadeDeleteVisitorTest extends GeoServerMockTestSupport {
@@ -489,7 +489,7 @@ The approach with this test class is create a different mock specific to
 each test case. For example taking the {{testCascadeStore}} method as an
 example.
 
-Before:\
+Before:
 
          public void testCascadeStore() {
             String citeStore = MockData.CITE_PREFIX;
@@ -513,7 +513,7 @@ Before:\
             assertNull(catalog.getLayerGroupByName(LAKES_GROUP));
     }
 
-After:\
+After:
 
          public void testCascadeStore() {
             setMockCreator(new MockCreator() {
@@ -568,18 +568,18 @@ migration task involved.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +1\
-Ben Caradoc Davies: +1\
-Christian Mueller: +1\
-Gabriel Roldan: +1\
-Justin Deoliveira: +1 \
-Jody Garnett: +1\
+Andrea Aime: +1
+Alessio Fabiani: +1
+Ben Caradoc Davies: +1
+Christian Mueller: +1
+Gabriel Roldan: +1
+Justin Deoliveira: +1 
+Jody Garnett: +1
 Simone Giannecchini: +1
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

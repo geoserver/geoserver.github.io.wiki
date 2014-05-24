@@ -6,11 +6,11 @@ Overview
 
 A restructuring of the geoserver data directory for the 2.x series.
 
-[Motivation|\#motivation]\
-[Proposal|\#proposal]\
-[Backwards Compatability|\#backwardscompatibility]\
-[Feedback|\#feedback]\
-[Voting|\#voting]\
+[Motivation|\#motivation]
+[Proposal|\#proposal]
+[Backwards Compatability|\#backwardscompatibility]
+[Feedback|\#feedback]
+[Voting|\#voting]
 [Links|\#links]
 
 #### Proposed By
@@ -51,7 +51,7 @@ directory structure which:
 Proposal
 --------
 
-The current data directory structure:\
+The current data directory structure:
 
     catalog.xml
     services.xml
@@ -163,38 +163,38 @@ The proposed data directory structure:
 
 #### global.xml
 
-{code:xml}\
-<global>\
- <contact>\
- <addressCity>Alexandria</addressCity>\
- <addressCountry>Egypt</addressCountry>\
- <addressType>Work</addressType>\
+{code:xml}
+<global>
+ <contact>
+ <addressCity>Alexandria</addressCity>
+ <addressCountry>Egypt</addressCountry>
+ <addressType>Work</addressType>
 
-<contactEmail>[claudius.ptolomaeus@gmail.com](mailto:claudius.ptolomaeus@gmail.com)</contactEmail>\
- <contactOrganization>The ancient geographes INC</contactOrganization>\
- <contactPerson>Claudius Ptolomaeus</contactPerson>\
- <contactPosition>Chief geographer</contactPosition>\
- </contact>\
- <jai>\
- <allowInterpolation>false</allowInterpolation>\
- <recycling>false</recycling>\
- <tilePriority>5</tilePriority>\
- <tileThreads>7</tileThreads>\
- <memoryCapacity>0.5</memoryCapacity>\
- <memoryThreshold>0.75</memoryThreshold>\
- <imageIOCache>false</imageIOCache>\
- <pngAcceleration>true</pngAcceleration>\
- <jpegAcceleration>true</jpegAcceleration>\
- <allowNativeMosaic>false</allowNativeMosaic>\
- </jai>\
- <charset>UTF–8</charset>\
- <numDecimals>8</numDecimals>\
+<contactEmail>[claudius.ptolomaeus@gmail.com](mailto:claudius.ptolomaeus@gmail.com)</contactEmail>
+ <contactOrganization>The ancient geographes INC</contactOrganization>
+ <contactPerson>Claudius Ptolomaeus</contactPerson>
+ <contactPosition>Chief geographer</contactPosition>
+ </contact>
+ <jai>
+ <allowInterpolation>false</allowInterpolation>
+ <recycling>false</recycling>
+ <tilePriority>5</tilePriority>
+ <tileThreads>7</tileThreads>
+ <memoryCapacity>0.5</memoryCapacity>
+ <memoryThreshold>0.75</memoryThreshold>
+ <imageIOCache>false</imageIOCache>
+ <pngAcceleration>true</pngAcceleration>
+ <jpegAcceleration>true</jpegAcceleration>
+ <allowNativeMosaic>false</allowNativeMosaic>
+ </jai>
+ <charset>UTF–8</charset>
+ <numDecimals>8</numDecimals>
 
-<onlineResource>[http://geoserver.org](http://geoserver.org)</onlineResource>\
- <verbose>false</verbose>\
- <verboseExceptions>false</verboseExceptions>\
- <updateSequence>57</updateSequence>\
-</global>\
+<onlineResource>[http://geoserver.org](http://geoserver.org)</onlineResource>
+ <verbose>false</verbose>
+ <verboseExceptions>false</verboseExceptions>
+ <updateSequence>57</updateSequence>
+</global>
 
 
     h4. logging.xml
@@ -208,53 +208,53 @@ The proposed data directory structure:
 
 #### wfs.xml
 
-{code:xml}\
-<wfs>\
- <id>wfs</id>\
- <enabled>true</enabled>\
- <name>WFS</name>\
+{code:xml}
+<wfs>
+ <id>wfs</id>
+ <enabled>true</enabled>
+ <name>WFS</name>
 
 <title>
 GeoServer Web Feature Service
 
 </title>
-<maintainer>[http://jira.codehaus.org/secure/BrowseProject.jspa?id=10311](http://jira.codehaus.org/secure/BrowseProject.jspa?id=10311)</maintainer>\
+<maintainer>[http://jira.codehaus.org/secure/BrowseProject.jspa?id=10311](http://jira.codehaus.org/secure/BrowseProject.jspa?id=10311)</maintainer>
  <abstrct>This is the reference implementation of WFS 1.0.0 and WFS
-1.1.0, supports all WFS operations including Transaction.</abstrct>\
- <accessConstraints>NONE</accessConstraints>\
- <fees>NONE</fees>\
- <keywords>\
- <string>WFS</string>\
- <string>WMS</string>\
- <string>GEOSERVER</string>\
- </keywords>\
- <metadataLink/>\
- <citeCompliant>false</citeCompliant>\
+1.1.0, supports all WFS operations including Transaction.</abstrct>
+ <accessConstraints>NONE</accessConstraints>
+ <fees>NONE</fees>
+ <keywords>
+ <string>WFS</string>
+ <string>WMS</string>
+ <string>GEOSERVER</string>
+ </keywords>
+ <metadataLink/>
+ <citeCompliant>false</citeCompliant>
 
-<onlineResource>[http://geoserver.sourceforge.net/html/index.php](http://geoserver.sourceforge.net/html/index.php)</onlineResource>\
+<onlineResource>[http://geoserver.sourceforge.net/html/index.php](http://geoserver.sourceforge.net/html/index.php)</onlineResource>
 
-<schemaBaseURL>[http://schemas.opengis.net](http://schemas.opengis.net)</schemaBaseURL>\
- <verbose>false</verbose>\
- <gml>\
- <entry>\
+<schemaBaseURL>[http://schemas.opengis.net](http://schemas.opengis.net)</schemaBaseURL>
+ <verbose>false</verbose>
+ <gml>
+ <entry>
 
-<org.geoserver.wfs.WFSInfo_-Version>V*10</org.geoserver.wfs.WFSInfo_-Version>\
- <org.geoserver.wfs.GMLInfoImpl>\
- <srsNameStyle>XML</srsNameStyle>\
- </org.geoserver.wfs.GMLInfoImpl>\
- </entry>\
- <entry>\
+<org.geoserver.wfs.WFSInfo_-Version>V*10</org.geoserver.wfs.WFSInfo_-Version>
+ <org.geoserver.wfs.GMLInfoImpl>
+ <srsNameStyle>XML</srsNameStyle>
+ </org.geoserver.wfs.GMLInfoImpl>
+ </entry>
+ <entry>
 
-<org.geoserver.wfs.WFSInfo_-Version>V*11</org.geoserver.wfs.WFSInfo_-Version>\
- <org.geoserver.wfs.GMLInfoImpl>\
- <srsNameStyle>URN</srsNameStyle>\
- </org.geoserver.wfs.GMLInfoImpl>\
- </entry>\
- </gml>\
- <serviceLevel>COMPLETE</serviceLevel>\
- <maxFeatures>1000000</maxFeatures>\
- <featureBounding>false</featureBounding>\
-</wfs>\
+<org.geoserver.wfs.WFSInfo_-Version>V*11</org.geoserver.wfs.WFSInfo_-Version>
+ <org.geoserver.wfs.GMLInfoImpl>
+ <srsNameStyle>URN</srsNameStyle>
+ </org.geoserver.wfs.GMLInfoImpl>
+ </entry>
+ </gml>
+ <serviceLevel>COMPLETE</serviceLevel>
+ <maxFeatures>1000000</maxFeatures>
+ <featureBounding>false</featureBounding>
+</wfs>
 
 
     h4. datastore.xml
@@ -278,87 +278,87 @@ GeoServer Web Feature Service
 
 #### featuretype.xml
 
-{code:xml}\
-<featureType>\
- <name>states</name>\
- <nativeName>states</nativeName>\
- <namespace>\
- <name>topp</name>\
- </namespace>\
+{code:xml}
+<featureType>
+ <name>states</name>
+ <nativeName>states</nativeName>
+ <namespace>
+ <name>topp</name>
+ </namespace>
 
 <title>
 USA Population
 
 </title>
-<abstract>This is some census data on the states.</abstract>\
- <keywords>\
- <string>census</string>\
- <string>united</string>\
- <string>boundaries</string>\
- <string>state</string>\
- <string>states</string>\
- </keywords>\
- <nativeCRS>GEOGCS[“GCS*WGS*1984”, \
- DATUM[&quot;WGS*1984“, \
- SPHEROID[”WGS*1984“, 6378137.0, 298.257223563]] , \
- PRIMEM[”Greenwich“, 0.0], \
- UNIT[”degree“, 0.017453292519943295], \
- AXIS[”Longitude“, EAST], \
- AXIS[”Latitude&quot;, NORTH]] </nativeCRS>\
- <srs>EPSG:4326</srs>\
- <nativeBoundingBox>\
- <minx>~~124.73142200000001</minx>\
- <maxx>~~66.969849</maxx>\
- <miny>24.955967</miny>\
- <maxy>49.371735</maxy>\
- <crs>EPSG:4326</crs>\
- </nativeBoundingBox>\
- <latLonBoundingBox>\
- <minx>~~124.731422</minx>\
- <maxx>~~66.969849</maxx>\
- <miny>24.955967</miny>\
- <maxy>49.371735</maxy>\
- <crs>EPSG:4326</crs>\
- </latLonBoundingBox>\
- <projectionPolicy>FORCE*DECLARED</projectionPolicy>\
- <enabled>true</enabled>\
- <metadata>\
- <cacheAgeMax>\
- <string>3600</string>\
- </cacheAgeMax>\
- <kml.regionateFeatureLimit>\
- <int>10</int>\
- </kml.regionateFeatureLimit>\
- <indexingEnabled>\
- <boolean>false</boolean>\
- </indexingEnabled>\
- <cachingEnabled>\
- <boolean>true</boolean>\
- </cachingEnabled>\
- <dirName>\
- <string>states</string>\
- </dirName>\
- </metadata>\
- <store class="dataStore">\
- <name>states*shapefile</name>\
- </store>\
- <attributes>\
- <attribute>\
- <name>the*geom</name>\
- <minOccurs>0</minOccurs>\
- <maxOccurs>1</maxOccurs>\
- <nillable>false</nillable>\
- </attribute>\
- <attribute>\
- <name>STATE*NAME</name>\
- <minOccurs>0</minOccurs>\
- <maxOccurs>1</maxOccurs>\
- <nillable>false</nillable>\
- </attribute>\
- …\
- <maxFeatures>0</maxFeatures>\
- <numDecimals>0</numDecimals>\
-</featureType>\
+<abstract>This is some census data on the states.</abstract>
+ <keywords>
+ <string>census</string>
+ <string>united</string>
+ <string>boundaries</string>
+ <string>state</string>
+ <string>states</string>
+ </keywords>
+ <nativeCRS>GEOGCS[“GCS*WGS*1984”, 
+ DATUM[&quot;WGS*1984“, 
+ SPHEROID[”WGS*1984“, 6378137.0, 298.257223563]] , 
+ PRIMEM[”Greenwich“, 0.0], 
+ UNIT[”degree“, 0.017453292519943295], 
+ AXIS[”Longitude“, EAST], 
+ AXIS[”Latitude&quot;, NORTH]] </nativeCRS>
+ <srs>EPSG:4326</srs>
+ <nativeBoundingBox>
+ <minx>~~124.73142200000001</minx>
+ <maxx>~~66.969849</maxx>
+ <miny>24.955967</miny>
+ <maxy>49.371735</maxy>
+ <crs>EPSG:4326</crs>
+ </nativeBoundingBox>
+ <latLonBoundingBox>
+ <minx>~~124.731422</minx>
+ <maxx>~~66.969849</maxx>
+ <miny>24.955967</miny>
+ <maxy>49.371735</maxy>
+ <crs>EPSG:4326</crs>
+ </latLonBoundingBox>
+ <projectionPolicy>FORCE*DECLARED</projectionPolicy>
+ <enabled>true</enabled>
+ <metadata>
+ <cacheAgeMax>
+ <string>3600</string>
+ </cacheAgeMax>
+ <kml.regionateFeatureLimit>
+ <int>10</int>
+ </kml.regionateFeatureLimit>
+ <indexingEnabled>
+ <boolean>false</boolean>
+ </indexingEnabled>
+ <cachingEnabled>
+ <boolean>true</boolean>
+ </cachingEnabled>
+ <dirName>
+ <string>states</string>
+ </dirName>
+ </metadata>
+ <store class="dataStore">
+ <name>states*shapefile</name>
+ </store>
+ <attributes>
+ <attribute>
+ <name>the*geom</name>
+ <minOccurs>0</minOccurs>
+ <maxOccurs>1</maxOccurs>
+ <nillable>false</nillable>
+ </attribute>
+ <attribute>
+ <name>STATE*NAME</name>
+ <minOccurs>0</minOccurs>
+ <maxOccurs>1</maxOccurs>
+ <nillable>false</nillable>
+ </attribute>
+ …
+ <maxFeatures>0</maxFeatures>
+ <numDecimals>0</numDecimals>
+</featureType>
 
 
     h4. coveragestore.xml
@@ -470,31 +470,31 @@ USA Population
 
 #### layer.xml
 
-{code:xml}\
-<layer>\
- <name>states</name>\
- <path>/</path>\
- <type>VECTOR</type>\
- <defaultStyle>\
- <name>population</name>\
- </defaultStyle>\
- <styles>\
+{code:xml}
+<layer>
+ <name>states</name>
+ <path>/</path>
+ <type>VECTOR</type>
+ <defaultStyle>
+ <name>population</name>
+ </defaultStyle>
+ <styles>
 
 <style>
-<name>polygon</name>\
+<name>polygon</name>
 
 </style>
 
 <style>
-<name>pophatch</name>\
+<name>pophatch</name>
 
 </style>
-</styles>\
- <resource class="featureType">\
- <name>states</name>\
- </resource>\
- <enabled>true</enabled>\
-</layer>\
+</styles>
+ <resource class="featureType">
+ <name>states</name>
+ </resource>
+ <enabled>true</enabled>
+</layer>
 
 <pre>
 ### Persisting with events
@@ -508,7 +508,7 @@ as follows:
 
 \#. On server start up after the catalog is read, a listener is attached
 to it. Similar for the configuration. This happens in the
-GEoServerLoader class\
+GEoServerLoader class
 \#. Every time an object is changed (ie any of the Catalog.save () or
 GeoServer.save () methods are called), an event is fired. The listener
 takes the object and uses xstream to persist the change.
@@ -549,16 +549,16 @@ That said the old style data directories will still be support as an
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani\
-Justin Deoliveira: +1\
-Jody Garnett: +1\
-Saul Farber:\
+Andrea Aime: +1
+Alessio Fabiani
+Justin Deoliveira: +1
+Jody Garnett: +1
+Saul Farber:
 Rob Atkinson: +1
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

@@ -29,12 +29,12 @@ JIRA task:
 
 Email discussion:
 
-Other wiki discussions:\
-- [GEOTOOLS:Catalog Improvements]\
+Other wiki discussions:
+- [GEOTOOLS:Catalog Improvements]
 -
-[[http://udig.refractions.net/confluence/display/DEV/1+GIS+Platform](http://udig.refractions.net/confluence/display/DEV/1+GIS+Platform)]\
+[[http://udig.refractions.net/confluence/display/DEV/1+GIS+Platform](http://udig.refractions.net/confluence/display/DEV/1+GIS+Platform)]
 -
-[[http://udig.refractions.net/confluence/display/DEV/2+Catalog](http://udig.refractions.net/confluence/display/DEV/2+Catalog)]\
+[[http://udig.refractions.net/confluence/display/DEV/2+Catalog](http://udig.refractions.net/confluence/display/DEV/2+Catalog)]
 -
 [[http://udig.refractions.net/confluence/display/DEV/3+Tracking+Changes](http://udig.refractions.net/confluence/display/DEV/3+Tracking+Changes)]
 

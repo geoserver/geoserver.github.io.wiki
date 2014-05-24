@@ -6,11 +6,11 @@ Overview
 
 Reorganizing the top level structure of branches in the svn repository.
 
-[Motivation|\#motivation]\
-[Proposal|\#proposal]\
-[Backwards Compatability|\#backwardscompatibility]\
-[Feedback|\#feedback]\
-[Voting|\#voting]\
+[Motivation|\#motivation]
+[Proposal|\#proposal]
+[Backwards Compatability|\#backwardscompatibility]
+[Feedback|\#feedback]
+[Voting|\#voting]
 [Links|\#links]
 
 #### Proposed By
@@ -34,7 +34,7 @@ repository.
 ### Confusing Directory Names
 
 The first issue is that some of the directory names are misleading.
-Examine the current structure:\
+Examine the current structure:
 
       geoserver/
          configuration/
@@ -100,16 +100,16 @@ Not applicable.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani:\
-Justin Deoliveira: +1\
-Jody Garnett:\
-Saul Farber:\
+Andrea Aime: +1
+Alessio Fabiani:
+Justin Deoliveira: +1
+Jody Garnett:
+Saul Farber:
 Rob Atkinson:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

@@ -8,7 +8,7 @@ Improving GeoServer logging.
 
 #### Proposed By
 
-Justin Deoliveira\
+Justin Deoliveira
 Saul Farber
 
 #### Proposal Type
@@ -36,9 +36,9 @@ Other wiki discussions:
 
 #### Voting History
 
-Justin Deoliveira +1\
-Jody Garnett +1\
-Rob Hranac +1\
+Justin Deoliveira +1
+Jody Garnett +1
+Rob Hranac +1
 Chris Holmes +1
 
 Motivations
@@ -101,7 +101,7 @@ Implementation
 
 In Geotools is a class called “CommonHandler” which can take a
 java.logging Logger and re-direct its output to an apache common-logging
-Logger. In this way all the code already written like this:\
+Logger. In this way all the code already written like this:
 
     java.util.logger.Logger LOGGER = java.util.logger.Logger.getLogger("org.geotools.data");
     LOGGER.fine("Here's a fine-level log message");
@@ -112,12 +112,12 @@ without any fore-knowledge by the programmer, or changes in the code.
 
 This CommonHandler class is configured by the Logging utility class (in
 the metadata module). To redirect a Logger to commons-logging, run the
-following code:\
+following code:
 
     new Logging("org.geotools.data").redirectToCommonsLogging();
 
 There is a suggestion that instead of doing this on a package-by-package
-basis, we could do all loggers in one fell swoop:\
+basis, we could do all loggers in one fell swoop:
 
     new Logging(Logging.ALL).redirectToCommonsLogging();
 
@@ -126,11 +126,11 @@ entire java logging spectrum. In a shared J2EE environment, there may be
 other loggers who we **don’t** want to apply our commons-logging
 redirection mechanism to.
 
-This functionality is enabled by fixes for the following JIRA issues:\
-| JIRA issue | 2.4.x (trunk) status | 2.3.x status |\
+This functionality is enabled by fixes for the following JIRA issues:
+| JIRA issue | 2.4.x (trunk) status | 2.3.x status |
 |
 [[http://jira.codehaus.org/browse/GEOT-1202](http://jira.codehaus.org/browse/GEOT-1202)]
-| (/) | (x) (waiting for 2.3.1 to be released) |\
+| (/) | (x) (waiting for 2.3.1 to be released) |
 |
 [[http://jira.codehaus.org/browse/GEOT-1220](http://jira.codehaus.org/browse/GEOT-1220)]
 | (/) | (x) (waiting for 2.3.1 to be released) |
@@ -150,24 +150,24 @@ commons logging as soon as the geoserver context is loaded.
 
 This ContextLoaderListener is specified in the {{web.xml}} file of a web
 application. ( This is the same way the spring context is loaded and
-initialized ):\
-{code:title=web.xml}\
-<web-app>\
-…\
+initialized ):
+{code:title=web.xml}
+<web-app>
+…
 
 <!-- intialize logging -->
-<listener>\
+<listener>
 
-<listener-class>org.geoserver.logging.LoggingStartupContextListener</listener-class>\
+<listener-class>org.geoserver.logging.LoggingStartupContextListener</listener-class>
  </listener>
 
 <!-- initialize spring -->
-<listener>\
+<listener>
 
-<listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>\
- </listener>\
-…\
-</web-app>\
+<listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+ </listener>
+…
+</web-app>
 
 <pre>
 A complete implementation of the {{LoggingStartupContextListener}} would
@@ -181,8 +181,8 @@ Since relying on the servlet container to shut down cleanly is not
 always reliable this routine should probably also be invoked when the
 configuration is saved from the ui.
 
-This functionality is enabled by fixes for the following JIRA issue:\
-| JIRA issue | 1.6.x (trunk) status | 1.5.x status |\
+This functionality is enabled by fixes for the following JIRA issue:
+| JIRA issue | 1.6.x (trunk) status | 1.5.x status |
 |
 [[http://jira.codehaus.org/browse/GEOS-1021](http://jira.codehaus.org/browse/GEOS-1021)]
 | (x) waiting for GSIP~~13 to pass | waiting for 1.5.0 to be released
@@ -231,11 +231,11 @@ manner.
 
 \1. Get a handle on the current configuration and check for a well-known
 file or console logger. If the well-known name isn’t present, disable
-the controls (someone has customized the file\\!)\
+the controls (someone has customized the file\\!)
 2. Provide a pull-down to select the default logging level of the file
-or console logger\
+or console logger
 3. For a file logger, provide a text-box for a filename to use for the
-file logger.\
+file logger.
 4. When the ‘save’ button is pressed by the UI, apply the selected UI
 control values to the Log4J configuration properties and reload the
 log4j system
@@ -243,16 +243,16 @@ log4j system
 ##### Option 2 - The ‘simple’ option
 
 An alternative way to handle UI integration would be to simply provide
-three or four ‘standard’ logging configurations. Here is a sample list:\
+three or four ‘standard’ logging configurations. Here is a sample list:
 \* PRODUCTION ~~- Log to $DATA*DIR/logs/geoserver.log at Geoserver-INFO
-level, Geotools-WARN level and everything else WARN level.\
+level, Geotools-WARN level and everything else WARN level.
 \* PRODUCTION*STDOUT~~- Log to stdout (letting the log stream go where
 the container wants it to) at at Geoserver-INFO level, Geotools-WARN
-level and everything else WARN level.\
+level and everything else WARN level.
 \* DATASTORE*DEBUGGING ~~- Log to $DATA*DIR/logs/geoserver.log with
 Geoserver at DEBUG level, Geotools datastores at DEBUG level the rest of
-Geotools at INFO level, and everything else at DEBUG level\
+Geotools at INFO level, and everything else at DEBUG level
 \* DEVELOPER*DEBUGGING~~- Log to $DATA*DIR/logs/geoserver.log with
 Geoserver at DEBUG level, Geotools at DEBUG level, everything else at
-INFO level\
+INFO level
 \* User-supplied logging configurations?

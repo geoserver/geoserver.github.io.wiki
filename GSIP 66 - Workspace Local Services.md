@@ -109,19 +109,19 @@ services.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani:\
-Ben Caradoc Davies: +0\
-Gabriel Roldan:\
-Justin Deoliveira: +1\
-Jody Garnett: +1\
-Mark Leslie:\
-Rob Atkinson:\
+Andrea Aime: +1
+Alessio Fabiani:
+Ben Caradoc Davies: +0
+Gabriel Roldan:
+Justin Deoliveira: +1
+Jody Garnett: +1
+Mark Leslie:
+Rob Atkinson:
 Simone Giannecchini:
 
 Links
 -----
 
-[JIRA Task](http://jira.codehaus.org/browse/GEOS-4838) \
-[Email Discussion|]\
+[JIRA Task](http://jira.codehaus.org/browse/GEOS-4838) 
+[Email Discussion|]
 [Wiki Page|]

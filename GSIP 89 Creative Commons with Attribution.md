@@ -32,47 +32,47 @@ Proposal
 \0. Currently our documentation provides the following footer:
 
 \*
-[http://docs.geoserver.org/latest/en/developer](http://docs.geoserver.org/latest/en/developer)/\
-{panel}\
+[http://docs.geoserver.org/latest/en/developer](http://docs.geoserver.org/latest/en/developer)/
+{panel}
 © Copyright 2012, TOPP. Last updated on Jan 07, 2013. Created using
-Sphinx.\
-{panel}\
+Sphinx.
+{panel}
 \*
-[http://docs.geoserver.org/latest/en/user](http://docs.geoserver.org/latest/en/user)/\
-{panel}\
+[http://docs.geoserver.org/latest/en/user](http://docs.geoserver.org/latest/en/user)/
+{panel}
 © Copyright 2012, TOPP. Last updated on Jan 07, 2013. Created using
-Sphinx.\
-{panel}\
+Sphinx.
+{panel}
 \*
-[http://docs.geoserver.org/stable/en/user](http://docs.geoserver.org/stable/en/user)/\
-{panel}\
+[http://docs.geoserver.org/stable/en/user](http://docs.geoserver.org/stable/en/user)/
+{panel}
 © Copyright GeoServer. Last updated on Jan 09, 2013. Created using
-Sphinx.\
+Sphinx.
 {panel}
 
 \2. Following these [directions](http://creativecommons.org/choose/)
-results in a revised footer:\
-{panel}\
+results in a revised footer:
+{panel}
 © Copyright 2013, OpenPlans. Last updated on Jan 07, 2013. Created using
-Sphinx.\
+Sphinx.
 GeoServer User Manual by geoserver.org is licensed under a Creative
 Commons Attribution 3.0 Unported License. Based on a work at
-docs.geoserver.org/latest/en/user/.\
+docs.geoserver.org/latest/en/user/.
 {panel}
 
 I recommend toning that down to the following text ((or just a small
-CCbyA logo on each page)\
-{panel}\
+CCbyA logo on each page)
+{panel}
 © Copyright 2013, OpenPlans. License Creative Commons by Attribution.
-Last updated on Jan 07, 2013. Created using Sphinx.\
+Last updated on Jan 07, 2013. Created using Sphinx.
 {panel}
 
 \3. Finally we can update our [license
 page](http://docs.geoserver.org/latest/en/user/introduction/license.html)
 with the following:
 
-{noformat}\
-Document License\
+{noformat}
+Document License
 ^\^^^^^^^^\^^^^^^^\^
 
 GeoServer documentation is distributed using creative commons with
@@ -81,7 +81,7 @@ attribution.
 For details see
 [http://creativecommons.org/licenses/by/3.0](http://creativecommons.org/licenses/by/3.0)/
 
-.. image:: /images/ccAttribution.\*\
+.. image:: /images/ccAttribution.\*
 {noformat}
 
 Feedback
@@ -111,15 +111,15 @@ n/a
 Voting
 ------
 
-Alessio Fabiani: +0\
-Andrea Aime: +1\
-Ben Caradoc Davies: +1\
-Christian Mueller +0\
-Gabriel Roldan: +0\
-Jody Garnett: +1\
-Jukka Rahkonen: +1\
-Justin Deoliveira: +0\
-Phil Scadden: +1\
+Alessio Fabiani: +0
+Andrea Aime: +1
+Ben Caradoc Davies: +1
+Christian Mueller +0
+Gabriel Roldan: +0
+Jody Garnett: +1
+Jukka Rahkonen: +1
+Justin Deoliveira: +0
+Phil Scadden: +1
 Simone Giannecchini: +0
 
 Links

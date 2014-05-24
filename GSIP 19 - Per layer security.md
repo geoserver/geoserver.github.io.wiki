@@ -5,12 +5,12 @@ Overview
 --------
 
 Allowing per layer security to complete the security offering started
-with service layer security\
-[Motivation|\#motivation]\
-[Proposal|\#proposal]\
-[Backwards Compatability|\#backwardscompatibility]\
-[Feedback|\#feedback]\
-[Voting|\#voting]\
+with service layer security
+[Motivation|\#motivation]
+[Proposal|\#proposal]
+[Backwards Compatability|\#backwardscompatibility]
+[Feedback|\#feedback]
+[Voting|\#voting]
 [Links|\#links]
 
 #### Proposed By
@@ -30,7 +30,7 @@ Motivation
 
 At the moment GeoServer only sports OGC service and service method
 security, many real world use cases need more granular control based on
-the data contents, and thus a layer based security.\
+the data contents, and thus a layer based security.
 This proposal handles layer wide security only, per feature or per
 attribute security is out of the scope.
 
@@ -44,38 +44,38 @@ GeoServer feature type or coverage.
 
 Access permissions will be configurable by entries in a the
 GEOSERVER*DATA*DIR/security/layers.properties property file, following
-the syntax already available for service level security:\
+the syntax already available for service level security:
 
     namespace.layer.permission=ROLE_1[,ROLE_2][, ...]] 
 
-where:\
+where:
 \* *namespace* indicates the name of the namespace. The wildcard \* is
-used to indicate all namespaces (i.e. global scope).\
+used to indicate all namespaces (i.e. global scope).
 \* *layer* is the name of a feature type or coverage. The wildcard \* is
-used to indicate all layers in the namespace.\
-\* *permission* indicates the type of access permission\
-**\* ‘r’ - indicates read access permission\
-**\* ‘w’ - indicates write access permission\
+used to indicate all layers in the namespace.
+\* *permission* indicates the type of access permission
+**\* ‘r’ - indicates read access permission
+**\* ‘w’ - indicates write access permission
 \* *ROLE*\\\#\\\_ are the names of roles (defined in the user.properties
 file). The wildcard \* is used to indicate the permission is applied to
 all users, including anonymous users.
 
-Rules:\
+Rules:
 \* Each entry must have a unique combination of namespace, layer, and
-permission values.\
+permission values.
 \* If a permission at the global level is not specified, global
 permissions are assumed to allow read/write access, i.e. {{**.**.r=\\\*
-and/or **.**.w=\\**}}\
+and/or **.**.w=\\**}}
 ** If a permission for a namespace is not specified, it inherits
-permissions from the global specification.\
+permissions from the global specification.
 \* If a permission for a layer is not specified, it inherits permissions
-from it’s namespace specification.\
+from it’s namespace specification.
 \* If a user belongs to multiple roles, the least restrictive permission
 they inherit will apply.
 
-Once security is in place:\
+Once security is in place:
 \* the web administration tool, as well as all the demos, will only
-display namespaces and layers that the current user is allowed to see;\
+display namespaces and layers that the current user is allowed to see;
 \* all the OGC services will handle out only the layers the user can
 see, if the current user does not have write permission, all attempts at
 writing will fail
@@ -83,7 +83,7 @@ writing will fail
 To ease up implementation, GeoServer will behave as if the unauthorized
 layers are unavailable or physically read only. This also allows for
 better security (throwing an exception about the layer not being
-accessible discloses the layer is there).\
+accessible discloses the layer is there).
 Any attempt to access a secured layer with not enough rights will be
 logged for administrators to evaluate security threats and for debugging
 purposes.
@@ -91,78 +91,78 @@ purposes.
 ### Example configuration protecting a single namespace and a single layer
 
 The following entries demonstrate configuring GeoServer so that it is
-primarily a read-only server.\
-{code:title=GEOSERVER*DATA*DIR/security/layers.properties}\
-**.**.r=\*\
-**.**.w=NO*ONE\
-private.**.r=TRUSTED*ROLE\
-private.\*.w=TRUSTED*ROLE\
-topp.congress*district.w=STATE*LEGISLATORS\
-<pre\>\
-in this scenario here is the map of roles to permissions:\
+primarily a read-only server.
+{code:title=GEOSERVER*DATA*DIR/security/layers.properties}
+**.**.r=\*
+**.**.w=NO*ONE
+private.**.r=TRUSTED*ROLE
+private.\*.w=TRUSTED*ROLE
+topp.congress*district.w=STATE*LEGISLATORS
+<pre\>
+in this scenario here is the map of roles to permissions:
 || || private.\\** \\\\ || topp.\\\* || topp.congress*district || (all
-other namespaces) \\\\ ||\
-| NO*ONE |*(no access)\_ | w | *\_ | w |\
-| TRUSTED*ROLE | r/w | r | *r* | r |\
-| STATE*LEGISLATURES \\\\ |*(no access)\_ | r | r/w | r |\
+other namespaces) \\\\ ||
+| NO*ONE |*(no access)\_ | w | *\_ | w |
+| TRUSTED*ROLE | r/w | r | *r* | r |
+| STATE*LEGISLATURES \\\\ |*(no access)\_ | r | r/w | r |
 | (all other users) \\\\ | \_(no access)\_ | r | r | r |
 
 ### Example configuration for locking down GeoServer
 
 The following entries demonstrate configuring GeoServer so that it is
-locked down.\
-{code:title=GEOSERVER*DATA*DIR/security/layers.properties}\
-**.**.r=TRUSTED*ROLE\
-**.**.w=TRUSTED*ROLE\
-topp.**.r=**\
-army.**.r=MILITAR*ROLE,TRUSTED*ROLE\
-army.**.w=MILITAR*ROLE,TRUSTED*ROLE\
+locked down.
+{code:title=GEOSERVER*DATA*DIR/security/layers.properties}
+**.**.r=TRUSTED*ROLE
+**.**.w=TRUSTED*ROLE
+topp.**.r=**
+army.**.r=MILITAR*ROLE,TRUSTED*ROLE
+army.**.w=MILITAR*ROLE,TRUSTED*ROLE
 
 </pre>
-in this scenario here is the map of roles to permissions:\
-|| || topp.\\\* || army.\\\* || (all other namespaces) \\\\ ||\
-| TRUSTED*ROLE | r/w | r/w | r/w |\
-| MILITAR*ROLE | r | r/w | *\_ |\
+in this scenario here is the map of roles to permissions:
+|| || topp.\\\* || army.\\\* || (all other namespaces) \\\\ ||
+| TRUSTED*ROLE | r/w | r/w | r/w |
+| MILITAR*ROLE | r | r/w | *\_ |
 | | r |*(no access)\_ | \_(no access)\_ |
 
 ### Example Configuration for something more complex
 
 The following entries demonstrate configuring GeoServer with global~~,
-namepace~~, and layer-level permissions.\
-{code:title=GEOSERVER*DATA*DIR/security/layers.properties}\
-**.**.r=TRUSTED*ROLE\
-**.**.w=NO*ONE\
-topp.**.r=**\
-topp.states.r=USA*CITIZEN*ROLE,LAND*MANAGER*ROLE,TRUSTED*ROLE\
-topp.states.w=NO*ONE\
-topp.poly*landmarks.w=LAND*MANAGER*ROLE\
-topp.militar*bases.r=MILITAR*ROLE\
-topp.militar*bases.w=MILITAR*ROLE\
-<pre\>\
-in this scenario here is the map of roles to permissions:\
+namepace~~, and layer-level permissions.
+{code:title=GEOSERVER*DATA*DIR/security/layers.properties}
+**.**.r=TRUSTED*ROLE
+**.**.w=NO*ONE
+topp.**.r=**
+topp.states.r=USA*CITIZEN*ROLE,LAND*MANAGER*ROLE,TRUSTED*ROLE
+topp.states.w=NO*ONE
+topp.poly*landmarks.w=LAND*MANAGER*ROLE
+topp.militar*bases.r=MILITAR*ROLE
+topp.militar*bases.w=MILITAR*ROLE
+<pre\>
+in this scenario here is the map of roles to permissions:
 || || topp.states || topp.poly*landmarks || topp.militar*bases || topp.
-|| ||\
-| NO*ONE | w | *r* | *\_ | w | w |\
-| TRUSTED*ROLE | r | r | *\_ | r | r |\
-| MILITAR*ROLE | *\_ |*r\_ | r/w | r | *\_ |\
-| USA*CITIZEN*ROLE | r |*r\_ | *\_ | r |*(no access)\_ |\
-| LAND*MANAGER*ROLE | r | r/w | *\_ | r |*(no access)\_ |\
-| (all other users) | *\_ |*r\_ | *\_ | r |*(no access)\_ |\
+|| ||
+| NO*ONE | w | *r* | *\_ | w | w |
+| TRUSTED*ROLE | r | r | *\_ | r | r |
+| MILITAR*ROLE | *\_ |*r\_ | r/w | r | *\_ |
+| USA*CITIZEN*ROLE | r |*r\_ | *\_ | r |*(no access)\_ |
+| LAND*MANAGER*ROLE | r | r/w | *\_ | r |*(no access)\_ |
+| (all other users) | *\_ |*r\_ | *\_ | r |*(no access)\_ |
 Note: The topp.states.w=NO*ONE is not needed, because this permission
-would be inherited from the global level, i.e.\
-\
-**.**.w=NO*ONE\
-{noformat}\
-\\\\
+would be inherited from the global level, i.e.
+
+**.**.w=NO*ONE
+{noformat}
+\\\
 
 ### Example of an Invalid Configuration File
 
 The following set of entries would not be valid because the namespace,
-layer, permission combinations of the entries are not unique.\
+layer, permission combinations of the entries are not unique.
 
 </pre>
-topp.state.rw=ROLE1\
-topp.state.rw=ROLE2,ROLE3\
+topp.state.rw=ROLE1
+topp.state.rw=ROLE2,ROLE3
 
 <pre>
 Proposal, implementation
@@ -176,13 +176,13 @@ already leveraged by the dispatcher, that performs the necessary service
 level checks.
 
 The idea is to replicate the same checks at the catalog level, by
-introducing a security wrapper as depicted in the following diagram:\
+introducing a security wrapper as depicted in the following diagram:
 ![image](implementation.gif)
 
 The catalog wrapper would forward all calls to the actual catalog, and
 then filter out the results comparing them with the actual access level
-of the current user, in particular:\
-\* by removing all layers that the user is not authorized to see\
+of the current user, in particular:
+\* by removing all layers that the user is not authorized to see
 \* by wrapping FeatureTypeInfo if the user is not authorized to write
 them (coverages are at the moment read only, so this does not apply)
 
@@ -200,15 +200,15 @@ Relationship with service layer security
 
 GeoServer 1.6.0\\+ sports service level security as described in the
 [user guide](http://geoserver.org/display/GEOSDOC/2.5) Security
-subsystem .\
+subsystem .
 The data level security builds on top of it, reusing user and role
-definitions found in {{$GEOSERVER*DATA*DIR/security/users.properties}}.\
+definitions found in {{$GEOSERVER*DATA*DIR/security/users.properties}}.
 Each request will be subject to both security checks, according to the
-following workflow:\
+following workflow:
 \* the user gets authenticated using Acegi integration (at the moment,
-either form or HTTP basic authentication)\
+either form or HTTP basic authentication)
 \* the service level security gets checked by the dispatcher, if access
-is denied, the request ends\
+is denied, the request ends
 \* the service will attempt to access the catalog, each of those
 attempts will be subjected to data level security restrictions
 
@@ -232,11 +232,11 @@ by everyone.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +1\
-Justin Deoliveira: +1\
-Jody Garnett: +1\
-Saul Farber:\
+Andrea Aime: +1
+Alessio Fabiani: +1
+Justin Deoliveira: +1
+Jody Garnett: +1
+Saul Farber:
 Rob Atkinson:
 
 Links

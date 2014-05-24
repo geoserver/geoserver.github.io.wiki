@@ -5,37 +5,37 @@ Overview
 --------
 
 The bootstrapping of the Project Steering Committee, to give it power in
-a formal motion\
-**Proposed By:**\
-Chris Holmes\
-**Proposal Type:**\
-Process\
-**Assigned to release:**\
-N/A\
-**State:**\
-accepted\
-**Voting history:**\
-Jody Garnett +1\
-Rob Atkinson +1\
-Alessio Fabiani&nbsp;+1\
-Gabriel Roldán +1\
-Chris Holmes +1\
-Andrea Aime +1\
+a formal motion
+**Proposed By:**
+Chris Holmes
+**Proposal Type:**
+Process
+**Assigned to release:**
+N/A
+**State:**
+accepted
+**Voting history:**
+Jody Garnett +1
+Rob Atkinson +1
+Alessio Fabiani&nbsp;+1
+Gabriel Roldán +1
+Chris Holmes +1
+Andrea Aime +1
 Justin Deoliveira +1
 
 #### Links
 
-**Issue Tracker:**\
+**Issue Tracker:**
 [GEOS–679](http://jira.codehaus.org/browse/GEOS-679)
 
-**Email discussion:**\
-[[http://www.nabble.com/PSC-Nominations-tf1674552.html\#a4539674](http://www.nabble.com/PSC-Nominations-tf1674552.html#a4539674)]\
-[[http://www.nabble.com/PSC-Nominations-tf1674552.html\#a4539674](http://www.nabble.com/PSC-Nominations-tf1674552.html#a4539674)]\
-[[http://www.nabble.com/Project-Steering-Commitee-Page-tf1817423.html\#a4954477](http://www.nabble.com/Project-Steering-Commitee-Page-tf1817423.html#a4954477)]\
-[[http://www.nabble.com/PSC-member-votes-tf1956646.html\#a5366764](http://www.nabble.com/PSC-member-votes-tf1956646.html#a5366764)]\
+**Email discussion:**
+[[http://www.nabble.com/PSC-Nominations-tf1674552.html\#a4539674](http://www.nabble.com/PSC-Nominations-tf1674552.html#a4539674)]
+[[http://www.nabble.com/PSC-Nominations-tf1674552.html\#a4539674](http://www.nabble.com/PSC-Nominations-tf1674552.html#a4539674)]
+[[http://www.nabble.com/Project-Steering-Commitee-Page-tf1817423.html\#a4954477](http://www.nabble.com/Project-Steering-Commitee-Page-tf1817423.html#a4954477)]
+[[http://www.nabble.com/PSC-member-votes-tf1956646.html\#a5366764](http://www.nabble.com/PSC-member-votes-tf1956646.html#a5366764)]
 [[http://www.nabble.com/PSC-votes-are-in%21-tf1986457.html\#a5451688](http://www.nabble.com/PSC-votes-are-in%21-tf1986457.html#a5451688)]
 
-**Other wiki discussions:**\
+**Other wiki discussions:**
 [GEOSDOC:0 Project Steering Committee] history
 
 Motivations
@@ -59,13 +59,13 @@ Proposal
 --------
 
 The Project Steering Committe shall be initially formed with the
-following members:\
-\* Alessio Fabiani\
-\* Andrea Aime\
-\* Chris Holmes\
-\* Gabriel Roldan\
-\* Jody Garnett\
-\* Justin Deoliveira\
+following members:
+\* Alessio Fabiani
+\* Andrea Aime
+\* Chris Holmes
+\* Gabriel Roldan
+\* Jody Garnett
+\* Justin Deoliveira
 \* Rob Atkinson
 
 Chris Holmes will serve as the initial chair. These were gathered by a

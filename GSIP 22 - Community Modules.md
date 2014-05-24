@@ -6,10 +6,10 @@ Overview
 
 A process for managing GeoServer extensions.
 
-[Motivation|\#motivation]\
-[Proposal|\#proposal]\
-[Feedback|\#feedback]\
-[Voting|\#voting]\
+[Motivation|\#motivation]
+[Proposal|\#proposal]
+[Feedback|\#feedback]
+[Voting|\#voting]
 [Links|\#links]
 
 #### Proposed By
@@ -52,9 +52,9 @@ This proposal outlines the process of adding a community module, and
 defines the requirements for promoting a community module to a core or
 extension module.
 
-[Creating a Community Module|\#creating]\
-[Promoting a Community Module|\#promoting]\
-[Demoting a Community Module|\#demoting]\
+[Creating a Community Module|\#creating]
+[Promoting a Community Module|\#promoting]
+[Demoting a Community Module|\#demoting]
 [Stepping Down from Maintainership|\#steppingDown]
 
 ### Creating a Community Module
@@ -117,20 +117,20 @@ Every module in the build requires a maven pom file, {{pom.xml}}. Use the follow
     <groupId>org.geoserver</groupId>
     <artifactId>geoserver</artifactId>
     <version>1.7.0-SNAPSHOT</version> <)~~- change this to the proper
-GeoServer version~~-\>\
+GeoServer version~~-\>
  </parent>
 
-<groupId>org.geoserver</groupId>\
- <artifactId>myCommunityModule</artifactId>\
- <version>1.0-SNAPSHOT</version>\
- <packaging>jar</packaging>\
+<groupId>org.geoserver</groupId>
+ <artifactId>myCommunityModule</artifactId>
+ <version>1.0-SNAPSHOT</version>
+ <packaging>jar</packaging>
  <name>My Community Module</name>
 
-<dependencies>\
+<dependencies>
 
 <!-- add any dependencies your module has here -->
-</dependencies>\
-</project>\
+</dependencies>
+</project>
 
 
     Add the file to the root of your new module. IE {{myCommunityModule/pom.xml}}.
@@ -141,31 +141,31 @@ GeoServer version~~-\>\
 
     # Edit {{community/pom.xml}} and add the following inside of the {{<profiles>}} element:
 
-<profiles>\
- …\
- <profile>\
- <id>myComunityModule</id>\
- <modules>\
- <module>myCommunityModule</module>\
- </modules>\
- </profile>\
- </profiles>\
+<profiles>
+ …
+ <profile>
+ <id>myComunityModule</id>
+ <modules>
+ <module>myCommunityModule</module>
+ </modules>
+ </profile>
+ </profiles>
 
     # Edit {{web/pom.xml}} and add the following inside of the {{<profiles>}} element:
 
-<profiles>\
- …\
- <profile>\
- <id>myCommunityModule</id>\
- <dependencies>\
- <dependency>\
- <groupId>org.geoserver</groupId>\
- <artifactId>myCommuityModule</artifactId>\
- <version>1.0-SNAPSHOT</version>\
- </dependency>\
- </dependencies>\
- </profile>\
- </profiles>\
+<profiles>
+ …
+ <profile>
+ <id>myCommunityModule</id>
+ <dependencies>
+ <dependency>
+ <groupId>org.geoserver</groupId>
+ <artifactId>myCommuityModule</artifactId>
+ <version>1.0-SNAPSHOT</version>
+ </dependency>
+ </dependencies>
+ </profile>
+ </profiles>
 
 
     (!) If your community module depends on any other community modules, they too should be included in the profile definition
@@ -223,18 +223,18 @@ GeoServer version~~-\>\
 
     Core modules live under the root of the source tree. 
 
-[geoserver]% svn move community/myCommunityModule .\
+[geoserver]% svn move community/myCommunityModule .
 [geoserver]% svn commit -m “promoting my community module to a core
-module” myCommunityModule community/\
+module” myCommunityModule community/
 
 
     _Extensions_
 
     Extension modules live under the {{extension}} directory, under the root of the source tree.
 
-[geoserver]% svn move community/myCommunityModule extension\
+[geoserver]% svn move community/myCommunityModule extension
 [geoserver]% svn commit -m “promoting my community module to an
-extension” extension community\
+extension” extension community
 
 
     *3. Update the Build*
@@ -246,10 +246,10 @@ extension” extension community\
     # Edit {{community/pom.xml}} and remove the profile for the community module
     # Edit {{pom.xml}} under the root of the source tree and add a module entry
 
-<modules>\
- …\
- <module>myCommunityModule</module>\
- </modules>\
+<modules>
+ …
+ <module>myCommunityModule</module>
+ </modules>
 
     # Edit {{web/pom.xml}} and move the dependency on the community module into the main dependencies section of the pom. Then remove the profile.
 
@@ -266,14 +266,14 @@ extension” extension community\
 
     # Edit {{release/src.xml}} and add an {{<include>}} for the module:
 
-…\
- <moduleSets>\
- <moduleSet>\
- …\
- <include>org.geoserver:myCommunityModule</include>\
- </moduleSet>\
- </moduleSets>\
- …\
+…
+ <moduleSets>
+ <moduleSet>
+ …
+ <include>org.geoserver:myCommunityModule</include>
+ </moduleSet>
+ </moduleSets>
+ …
 
 
     _Extensions_
@@ -285,70 +285,70 @@ extension” extension community\
     #* Any "static" files that are required by the extension (example would be a proprietary driver not available for download via maven)
     # Create a release descriptor called 'ext-<module>.xml' under the {{release}} directory which follows the following structure (where "%module%" is the name of the module):
 
-<assembly>\
- <id>%module%</id>\
- <formats>\
- <format>zip</format>\
- </formats>\
- <includeBaseDirectory>false</includeBaseDirectory>\
- <fileSets>\
- <fileSet>\
- <directory>release/extensions/%module%</directory>\
- <outputDirectory></outputDirectory>\
- <includes>\
- <include>**</include>\
- </includes>\
- </fileSet>\
- <fileSet>\
- <directory>release/target/dependency</directory>\
- <outputDirectory></outputDirectory>\
- <includes>\
- <include>%module%-**.jar</include>\
- </includes>\
- </fileSet>\
- <fileSet>\
- <directory>release/extensions</directory>\
- <outputDirectory></outputDirectory>\
- <includes>\
- <include>LICENSE.txt</include>\
- </includes>\
- </fileSet>\
- </fileSets>\
-</assembly>\
+<assembly>
+ <id>%module%</id>
+ <formats>
+ <format>zip</format>
+ </formats>
+ <includeBaseDirectory>false</includeBaseDirectory>
+ <fileSets>
+ <fileSet>
+ <directory>release/extensions/%module%</directory>
+ <outputDirectory></outputDirectory>
+ <includes>
+ <include>**</include>
+ </includes>
+ </fileSet>
+ <fileSet>
+ <directory>release/target/dependency</directory>
+ <outputDirectory></outputDirectory>
+ <includes>
+ <include>%module%-**.jar</include>
+ </includes>
+ </fileSet>
+ <fileSet>
+ <directory>release/extensions</directory>
+ <outputDirectory></outputDirectory>
+ <includes>
+ <include>LICENSE.txt</include>
+ </includes>
+ </fileSet>
+ </fileSets>
+</assembly>
 
     #* Add additional {{include}} elements in the second {{fileSet}} for the jar dependencies of the module
     #* Add additional {{include}} elements in the third {{fileSet}} for the static file dependencies of the module
     # Add a dependency from {{release/pom.xml}} to the extension module:
 
-<dependencies>\
+<dependencies>
  …
 
-<dependency>\
- <groupId>org.geoserver.extension</groupId>\
- <artifactId>%module%</artifactId>\
- <version>%version%</version>\
- </dependency>\
- …\
- </dependencies>\
+<dependency>
+ <groupId>org.geoserver.extension</groupId>
+ <artifactId>%module%</artifactId>
+ <version>%version%</version>
+ </dependency>
+ …
+ </dependencies>
 
     # Add an entry for the release descriptor to the root {{pom.xml}} of the source tree (ie. one step up from the {{release}} directory):
 
 <!-- artifact assembly -->
-<plugin>\
- <artifactId>maven-assembly-plugin</artifactId>\
- <version>2.1</version>\
- <configuration>\
- <descriptors>\
- <descriptor>release/src.xml</descriptor>\
- <descriptor>release/war.xml</descriptor>\
- <descriptor>release/javadoc.xml</descriptor>\
- <descriptor>release/bin.xml</descriptor>\
- <descriptor>release/doc.xml</descriptor>\
- …\
- <descriptor>release/ext-%module%.xml</descriptor>\
- </descriptors>\
- </configuration>\
- </plugin>\
+<plugin>
+ <artifactId>maven-assembly-plugin</artifactId>
+ <version>2.1</version>
+ <configuration>
+ <descriptors>
+ <descriptor>release/src.xml</descriptor>
+ <descriptor>release/war.xml</descriptor>
+ <descriptor>release/javadoc.xml</descriptor>
+ <descriptor>release/bin.xml</descriptor>
+ <descriptor>release/doc.xml</descriptor>
+ …
+ <descriptor>release/ext-%module%.xml</descriptor>
+ </descriptors>
+ </configuration>
+ </plugin>
 
 <pre>
 **5. Update the Documentation**
@@ -375,11 +375,11 @@ For one reason or another a module is neglected and becomes
 unmaintained. When this happens the GeoServer PSC essentially becomes
 the maintainer and may decide to do one of two things:
 
-\# Assume Maintainership\
+\# Assume Maintainership
 In this case someone (may be more than one person) on the PSC agrees to
 take on maintainership duties responsibilities for the module, such as
-bug fixing.\
-\# Demote the Module\
+bug fixing.
+\# Demote the Module
 If no one steps up to maintain the module it **may** be demoted back to
 community status. If and when a module is demoted depends on the
 circumstances. If the module is relatively “quiet” in that it just works
@@ -449,16 +449,16 @@ Feedback
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +1\
-Justin Deoliveira: +1\
-Jody Garnett: +1\
-Simone Giannecchini: +1\
+Andrea Aime: +1
+Alessio Fabiani: +1
+Justin Deoliveira: +1
+Jody Garnett: +1
+Simone Giannecchini: +1
 Rob Atkinson:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

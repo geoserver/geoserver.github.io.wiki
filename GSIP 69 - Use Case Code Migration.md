@@ -9,25 +9,25 @@ identified as exemplary performance/scalability offenders in the [Use
 Cases|GSIP 69 - Use Cases] section, to the new API, in order to validate
 it in terms of usability.
 
-{quote}\
+{quote}
 Please not that all the usage of
 [Guava](http://code.google.com/p/guava-libraries/) utility classes is
 anecdotal implementation detail here. No such requirement exists at the
-API level. \
+API level. 
 {quote}
 
 \# [Solving Use Case
 1](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Case+Code+Migration#GSIP69-UseCaseCodeMigration-usecase1)
 : Lower the memory footprint and CPU utilization of
-{{SecureCatalogImpl}}\
+{{SecureCatalogImpl}}
 \#\# [Implement new
 methods](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Case+Code+Migration#GSIP69-UseCaseCodeMigration-implementnewmethods)
 : Implement new methods in {{SecureCatalogImpl}} in a way that the
 **filtering** of catalog objects not accessible to the current user is
 **pushed back** to the {{CatalogFacade}}, thus avoiding double creation
 of in-memory list of objects and wrapping all objects in a secure
-decorator just to throw away the ones not needed.\
-Short version:\
+decorator just to throw away the ones not needed.
+Short version:
 
     import static org.geoserver.catalog.Predicates.*;
 
@@ -92,8 +92,8 @@ Short version:\
 API](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Case+Code+Migration#GSIP69-UseCaseCodeMigration-leveragenewapi)
 : Leverage new API in {{SecureCatalogImpl’s}} existing code so that
 current **bulk query** methods **avoid double creation of a } and
-in-process filtering** of current user’s accessible objects.\
-Short version:\
+in-process filtering** of current user’s accessible objects.
+Short version:
 
     import static org.geoserver.catalog.Predicates.*;
     class SecureCatalogImpl implements Catalog {
@@ -674,7 +674,7 @@ filtered number of objects.
 
 The AFTER snippet breaks this dependency on default behavior to leverage
 the new Catalog API to obtain element count, filtering, paging, and
-sorting directly from the Catalog. \
+sorting directly from the Catalog. 
 Rest assured this could be abstracted out to a super class that does
 this all for all pages that present a list of Catalog objects (such as
 stores, workspaces, styles, layergroups, and workspaces).
@@ -959,8 +959,8 @@ Migrating code from [WMS GetCapabilities Use Case|GSIP 69 - Use Cases\#wmscapabi
 {html}
 
 <hr/>
-{html}\
-{quote}\
+{html}
+{quote}
 Return to the [main proposal page|GSIP 69 - Catalog scalability
-enhancements]\
+enhancements]
 {quote}

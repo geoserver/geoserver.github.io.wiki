@@ -29,14 +29,14 @@ Coverage** made of different bands originally available inside coverages
 (either bands of the same coverage or different coverages) of the same
 store.
 
-Some examples of usage of this capability:\
+Some examples of usage of this capability:
 \* Right now, physical entities for some metoc models are exposed as
 different coverages. As an instance, if you think about a NetCDF dataset
 storing meteo model, you may have an U coverage for the U component of
 the Wind and a V coverage for the V component of the Wind. However it’s
 often useful, if not mandatory, to expose a Wind coverage with 2 bands
 (U and V) or a single Wind coverage made of 2 bands (Speed and
-Direction).\
+Direction).
 \* Some Meteosat datasets are made of N different channels (as an
 instance, 12 channels exposed as 12 different coverages, in some cases)
 on top of which we would like to define a “Vegetation” coverage made of
@@ -57,11 +57,11 @@ At a preliminar stage, the offered capabilities will be very simple:
 just selecting the input coverages to be merged into a virtual coverage.
 
 A set of constraints will be checked before merging different
-coverages:\
-\* same CRS\
-\* same resolution\
-\* same bbox\
-\* same data type\
+coverages:
+\* same CRS
+\* same resolution
+\* same bbox
+\* same data type
 \* same dimensions (same number of dimension, same type, and same name)
 
 A new **VirtualCoveragePage** page will be defined to define the virtual
@@ -95,11 +95,11 @@ ones about same resolution, bbox, and datatype).
 
 Moreover, it would be nice to offer the capability to add some kind of
 raster processing/calculation/scripting support to get bands from one or
-more coverages and combine them using some math.\
-The development will be made to make that addition easy.\
-As an instance, an RGB VirtualCoverage may be defined as\
-\* R = Channel1 + Channel2,\
-\* G = SQRT (Channel3 \^ 2 + Channel4 \^ 2),\
+more coverages and combine them using some math.
+The development will be made to make that addition easy.
+As an instance, an RGB VirtualCoverage may be defined as
+\* R = Channel1 + Channel2,
+\* G = SQRT (Channel3 \^ 2 + Channel4 \^ 2),
 \* B = Channel5 - 1/2 Channel6
 
 Feedback
@@ -116,20 +116,20 @@ A new capability will be added. No backwards compatibility issues.
 Voting
 ------
 
-Alessio Fabiani:\
-Andrea Aime:\
-Ben Caradoc Davies:\
-Christian Mueller:\
-Gabriel Roldan:\
-Jody Garnett:\
-Jukka Rahkonen:\
-Justin Deoliveira:\
-Phil Scadden:\
+Alessio Fabiani:
+Andrea Aime:
+Ben Caradoc Davies:
+Christian Mueller:
+Gabriel Roldan:
+Jody Garnett:
+Jukka Rahkonen:
+Justin Deoliveira:
+Phil Scadden:
 Simone Giannecchini: +1
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

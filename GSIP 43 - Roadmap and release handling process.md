@@ -10,7 +10,7 @@ Process|GSIP 30] experience and tries to improve over it.
 
 #### Proposed By
 
-Andrea Aime\
+Andrea Aime
 Jody Garnett
 
 #### Assigned to Release
@@ -43,12 +43,12 @@ Proposal
 
 ### The Roadmap
 
-The road map is a time line of planned releases and features:\
+The road map is a time line of planned releases and features:
 \* The short term roadmap concerns with releases, their dates, and the
-day to day evolution of the project.\
+day to day evolution of the project.
 \* The medium term roadmap concerns major features that cannot be
 introduced in the current release, but that do have resources backing
-it, and will be thus included in the next release.\
+it, and will be thus included in the next release.
 \* The long term roadmap concerns major features that will be developed
 in the next stable series of GeoServer, as well as major features that
 are desired, but are lacking resourcing to be implemented.
@@ -64,25 +64,25 @@ download page we’ll have a past, current and future releases structure.
 The current release pages are imported in the main roadmap page to get
 better [Roadmap|visibility].
 
-A single release page will contain at the very least:\
+A single release page will contain at the very least:
 \* a reference to the point person that will keep the roadmap up to
-date\
+date
 \* a reference to the point person (s) that will perform the packaging
-and the release\
+and the release
 \* a plain text description of the objectives for the release (to be
-reused in the release annoucements)\
-\* a release date and a testing freeze date\
+reused in the release annoucements)
+\* a release date and a testing freeze date
 \* a set of major items the testing team should verify (areas the
-developers suspect might contain bugs)\
+developers suspect might contain bugs)
 \* links to the issues already fixed, resolved (but to be verified) and
 closed
 
 ### Point persons
 
-For each release cycle two new people will be appointed to be:\
+For each release cycle two new people will be appointed to be:
 \* **roadmap manager**, the responsible for keeping the roadmap up to
-date\
-\* **release manager**, the responsible for the release packaging\
+date
+\* **release manager**, the responsible for the release packaging
 \* **release team**, the people who should actually perform the release
 packaging. The **release manager** is the lead of the team and he should
 be the sole interface between the release team and the rest of the world
@@ -101,7 +101,7 @@ there was one.
 The **roadmap manager** will perform a weekly update of the wiki page.
 In particular, this person will summarize the significant changes
 occurred during the week in a mail, check for outstanding work that has
-not been complete, and update the wiki page accordingly.\
+not been complete, and update the wiki page accordingly.
 The same update will be sent to the developer list so that all people
 subscribed to the list have an idea of what is going on. It is assumed
 that people will also answer about questions made by the roadmap manager
@@ -129,7 +129,7 @@ funded features and critical bug fixes.
 Once a release series enter maintenance mode, that is, when full
 development moves to another branch, a longer interval will be used (two
 to six months ideally), and the series will be eventually become
-unsupported as resources to work on that branch dry up completely.\
+unsupported as resources to work on that branch dry up completely.
 Each stable release will use a one week freeze and testing period.
 
 New series will see a cycle with periodic
@@ -138,7 +138,7 @@ up until the developers feel comfortable calling the release a [Release
 Candidate](http://en.wikipedia.org/wiki/Software_release_life_cycle#Release_candidate)
 . The release candidate is a release that is considered solid enough to
 be re-released as final as is, without changes. As such, the RC will be
-subjected to a week of testing like a stable release..\
+subjected to a week of testing like a stable release..
 Once the RC is out an announcement will ask every use to test it out
 thoroughly, feedback will be gathered, and if major show stoppers pop
 up, another release will be made, weekly, until no more issues are
@@ -158,16 +158,16 @@ State here any backwards compatibility issues.
 Voting
 ------
 
-Andrea Aime: \
-Alessio Fabiani\
-Justin Deoliveira:\
-Jody Garnett:\
-Simone Giannecchini:\
+Andrea Aime: 
+Alessio Fabiani
+Justin Deoliveira:
+Jody Garnett:
+Simone Giannecchini:
 Rob Atkinson:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

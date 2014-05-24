@@ -6,9 +6,9 @@ Overview
 
 Adding ability to localize exception messages.
 
-{info}\
+{info}
 This proposal is actually implemented as part of [GSIP 71 - New Security
-Subsystem]. \
+Subsystem]. 
 {info}
 
 #### Proposed By
@@ -80,7 +80,7 @@ The {{getMessage ()}} method is overridden and a utility method,
 method does two things.
 
 \# Locates the bundle containing translated messages for the exception
-class\
+class
  \# Looks up the message key based on exception id
 
 ### Exception Bundles
@@ -167,19 +167,19 @@ None.
 Voting
 ------
 
-Andrea Aime:\
-Alessio Fabiani:\
-Ben Caradoc Davies:\
-Gabriel Roldan:\
-Justin Deoliveira:\
-Jody Garnett:\
-Mark Leslie:\
-Rob Atkinson:\
+Andrea Aime:
+Alessio Fabiani:
+Ben Caradoc Davies:
+Gabriel Roldan:
+Justin Deoliveira:
+Jody Garnett:
+Mark Leslie:
+Rob Atkinson:
 Simone Giannecchini:
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

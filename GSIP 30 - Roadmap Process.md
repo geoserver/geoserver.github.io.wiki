@@ -7,11 +7,11 @@ Overview
 A proposal of a development process centered around a community managed
 road map.
 
-[Motivation|\#motivation]\
-[Proposal|\#proposal]\
-[Backwards Compatability|\#backwardscompatibility]\
-[Feedback|\#feedback]\
-[Voting|\#voting]\
+[Motivation|\#motivation]
+[Proposal|\#proposal]
+[Backwards Compatability|\#backwardscompatibility]
+[Feedback|\#feedback]
+[Voting|\#voting]
 [Links|\#links]
 
 #### Proposed By
@@ -120,7 +120,7 @@ release by the PSC. The prerequisites for adding features to the road
 map are:
 
 \# The feature has a sponsor. This means either a developer willing to
-carry out the work or a customer who is paying for it.\
+carry out the work or a customer who is paying for it.
  \# The feature has has gone through the GSIP process **if necessary**.
 Whether a feature needs a GSIP can be decided by the PSC when the
 feature is proposed.
@@ -147,17 +147,17 @@ map is updated accordingly.
 
 So to sum up:
 
-\# At weekly IRC the road map is presented as an agenda item\
+\# At weekly IRC the road map is presented as an agenda item
  \# Any proposed changes are discussed and a list of “candidate changes”
-is generated\
- \# Candidate changes are emailed to the developer list\
+is generated
+ \# Candidate changes are emailed to the developer list
  \# IF no objections are brought forth the road map is updated
 
 Proposed changes might include:
 
-\* new features someone wishes to implement\
+\* new features someone wishes to implement
  \* features whose time estimate changes and must be assigned to a
-future release\
+future release
  \* features that present some other problems and must be re-evaluated
 (taken off the road map) or assigned to a future release
 
@@ -175,16 +175,16 @@ State here any backwards compatibility issues.
 Voting
 ------
 
-Andrea Aime: +1\
-Alessio Fabiani: +1\
-Justin Deoliveira: +1\
-Jody Garnett: +1\
-Saul Farber:\
+Andrea Aime: +1
+Alessio Fabiani: +1
+Justin Deoliveira: +1
+Jody Garnett: +1
+Saul Farber:
 Rob Atkinson: +1
 
 Links
 -----
 
-[JIRA Task|]\
-[Email Discussion|]\
+[JIRA Task|]
+[Email Discussion|]
 [Wiki Page|]

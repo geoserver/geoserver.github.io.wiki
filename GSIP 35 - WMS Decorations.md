@@ -6,12 +6,12 @@ Overview
 
 WMS decorations provide a framework for visually annotating images from
 WMS with absolute (rather than spatial) positioning.&nbsp; Examples of
-decorations include compasses, scalebars, and watermarks.\
-[Motivation|\#motivation]\
-[Proposal|\#proposal]\
-[Backwards Compatability|\#backwardscompatibility]\
-[Feedback|\#feedback]\
-[Voting|\#voting]\
+decorations include compasses, scalebars, and watermarks.
+[Motivation|\#motivation]
+[Proposal|\#proposal]
+[Backwards Compatability|\#backwardscompatibility]
+[Feedback|\#feedback]
+[Voting|\#voting]
 [Links|\#links]
 
 #### Proposed By
@@ -48,8 +48,8 @@ global watermark setting
 \\\* Metatiling is broken in decorated wms output.
 
 &nbsp;Obviously, these will be fixed before including the layout code in
-a GeoServer release.\
-\\\\
+a GeoServer release.
+\\\
 
 Codewise, the following changes will be made:
 
@@ -57,8 +57,8 @@ Codewise, the following changes will be made:
 implementation classes into the core WMS module.
 
 \\\* Merge the modifications made in DecoratedRasterMapProducer to
-DefaultRasterMapProducer\
-\\\\
+DefaultRasterMapProducer
+\\\
 
 To users, the feature will be available via a format\_option on
 GeoServer raster output. &nbsp;
@@ -69,8 +69,8 @@ The layout id from the format options will have a 1:1 correlation with
 XML files in the configuration directory, in layouts/<id>.xml.&nbsp; If
 a user wants to disable layout support, he needs only clear out this
 directory (or rename it, if he wants to keep the layouts around for
-future use.)&nbsp; See the wiki page for details.\
-\\\\
+future use.)&nbsp; See the wiki page for details.
+\\\
 
 Feedback
 --------
@@ -87,11 +87,11 @@ are unaware of decorations will not be affected by them.
 Voting
 ------
 
-Andrea Aime:\
-Alessio Fabiani +1\
-Simone Giannecchini:+1\
-Justin Deoliveira: +1\
-Jody Garnett: +1\
+Andrea Aime:
+Alessio Fabiani +1
+Simone Giannecchini:+1
+Justin Deoliveira: +1
+Jody Garnett: +1
 Rob Atkinson:
 
 Links
