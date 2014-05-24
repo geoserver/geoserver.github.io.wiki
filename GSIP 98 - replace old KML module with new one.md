@@ -4,10 +4,10 @@ GSIP 98 - replace old KML module with new one
 Overview
 --------
 
-{excerpt}The current KML module is seeing low maintenance due to
-convoluted class structure and abundance of internal hacks. Replace it
-with a full clean refactor with improved functionality, better speed and
-higher testing coverage.{excerpt}
+The current KML module is seeing low maintenance due to convoluted class
+structure and abundance of internal hacks. Replace it with a full clean
+refactor with improved functionality, better speed and higher testing
+coverage.
 
 {toc:maxLevel=2}
 
@@ -23,8 +23,6 @@ Andrea Aime
 
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -100,8 +98,6 @@ factored out in a bunch of small Visitor classes, plus a
 KMLFeatureAccessor that binds them all togheter:\
 [https://github.com/geoserver/geoserver/tree/master/src/community/kml2/src/main/java/org/geoserver/kml/utils](https://github.com/geoserver/geoserver/tree/master/src/community/kml2/src/main/java/org/geoserver/kml/utils)
 
-{anchor:proposal}
-
 Proposal
 --------
 
@@ -127,23 +123,17 @@ is the superverlays in raster mode (either raster layer, or vector layer
 forced to raster), which simply fail to generate the link hierarchy.\
 All of the above has been fixed in the kml2 module.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 No backwards compatibility issue, kml2 has been designed to match the
 old kml module feature by feature
-
-{anchor:voting}
 
 Voting
 ------
@@ -158,8 +148,6 @@ Jukka Rahkonen: \
 Justin Deoliveira: +1\
 Phil Scadden: +1\
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

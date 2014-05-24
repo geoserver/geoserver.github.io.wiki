@@ -4,7 +4,7 @@ GSIP 97 - Promote CSS Styling module from Community to Extension
 Overview
 --------
 
-{excerpt}Promote CSS Styling module to extension.{excerpt}
+Promote CSS Styling module to extension.
 
 [Motivation|\#motivation]\
 [Proposal|\#proposal]\
@@ -25,16 +25,12 @@ Saul Farber
 
 Under Discussion, **In Progress**, Completed, Rejected, Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
 The CSS styling extension has lived in the community modules area for a
 few years now. As clients of developers are starting to request a
 supported version it is time to promote to extension status.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -99,12 +95,8 @@ with the extension. The geocss library is under the MIT license.
  \\\\ \\\\\
  Yes.
 
-{anchor:feedback}
-
 Feedback
 --------
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -114,16 +106,12 @@ on-disk format will be required. I believe this can be accomplished such
 that only configurations actually using CSS styles will encounter
 backwards compatibility problems.
 
-{anchor:voting}
-
 Voting
 ------
 
 Andrea Aime: +1\
 Ben Caradoc Davies: +1\
 Phil Scadden: +1
-
-{anchor:links}
 
 Links
 -----

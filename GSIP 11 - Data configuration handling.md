@@ -4,8 +4,8 @@ GSIP 11 - Data configuration handling
 Overview
 --------
 
-{excerpt}Allowing developers to easily change data directory
-configurations without forcing people to download them.{excerpt}
+Allowing developers to easily change data directory configurations
+without forcing people to download them.
 
 #### Proposed By
 
@@ -58,9 +58,9 @@ for CITE tests, and so on.
 
 Installing one of these into the web module requires a plugin Justin
 developed, and setting an environemnt variable. For example:\
-{code}\
-mvn install -DconfigId=release\
-{code}\
+
+    mvn install -DconfigId=release
+
 in order to install the release configuration, which is to be found in
 the web module, release.zip file.\
 These zip files were to be stored onto external server, but crept in the

@@ -4,8 +4,8 @@ GSIP 82 - Reworking security filter chains
 Overview
 --------
 
-{excerpt}Reworking&nbsp; security filter chains.\
-{excerpt}\
+Reworking&nbsp; security filter chains.
+
 {toc:maxLevel=2}
 
 #### Proposed By
@@ -20,8 +20,6 @@ Overview
 
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -40,8 +38,6 @@ each filter on each chain which is not reasonable at all.
 
 The new design should be prepared for adding Single Sign Out extensions
 like CAS.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -86,15 +82,11 @@ happened. (e. g. avoid caching an authentication token if the system
 knows that an HTTP session will be created and the token will be stored
 in this session).
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -106,23 +98,19 @@ A migration (security directory) from 2.2.x is necessary since
     filters have to be removed from the variable part of the filter
     list.
 
-{anchor:voting}
-
 Voting
 ------
 
 Andrea Aime:\
 Alessio Fabiani:\
 Ben Caradoc Davies:\
-[Christian Mueller]: \\+1\
+[Christian Mueller]: +1\
 Gabriel Roldan:\
 Justin Deoliveira:\
 Jody Garnett:\
 Mark Leslie:\
 Rob Atkinson:\
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

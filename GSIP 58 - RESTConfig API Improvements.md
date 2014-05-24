@@ -4,7 +4,7 @@ GSIP 58 - RESTConfig API Improvements
 Overview
 --------
 
-{excerpt}Some general improvements to the RESTConfig api.{excerpt}
+Some general improvements to the RESTConfig api.
 
 {toc:maxLevel=2}
 
@@ -20,15 +20,11 @@ TBD
 
 **Completed**
 
-{anchor:motivation}
-
 Motivation
 ----------
 
 Some improvements to the REST configuration api in order to make it a
 bit more friendly.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -75,15 +71,11 @@ to maintain api backwards compatibility. Examples:
 PUT /rest/workspaces/foo/datastores/bar/file.shp?update=append\
 {noformat}
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -92,8 +84,6 @@ API wise there should be no backwards incompatibilities. The semantics
 of uploading a file to an existing store have changed slightly but only
 in cases in which the store is not the type of the file being uploaded,
 which is not supported in the existing apis.
-
-{anchor:voting}
 
 Voting
 ------
@@ -107,8 +97,6 @@ Mark Leslie:\
 Rob Atkinson:\
 Simone Giannecchini: +0\
 Chris Holmes: +1
-
-{anchor:links}
 
 Links
 -----

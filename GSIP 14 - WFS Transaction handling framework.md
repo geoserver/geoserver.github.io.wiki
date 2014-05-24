@@ -181,97 +181,96 @@ public interface TransactionListener {\
  \*/\
  void dataStoreChange (TransactionEvent event) throws WFSException;\
 }\
-{code}
 
-The TransactionPlugin interface must be implemented by anyone needing to
-get involved in the trasaction processing and have a way to tell if the
-transaction need to be aborted, as well as get notified of transaction
-start and end, allowing for batch handling of changes:
 
-{code:java}\
-/**\*\
-** A transaction plugin is able to listen to a transaction evolution,\
- \* perform checks and throw exceptions, alter transaction requests, as
-\
- \* well as \
-interface TransactionPlugin extends TransactionListener {\
- /**\*\
-** Check/alter the transaction request elements\
- \*/\
- TransactionType beforeTransaction (TransactionType request) throws
-WFSExceptoin;
+    The TransactionPlugin interface must be implemented by anyone needing to get involved in the trasaction processing and have a way to tell if the transaction need to be aborted, as well as get notified of transaction start and end, allowing for batch handling of changes:
 
-/**\*\
-** Say the last word before we actually commit the transaction\
- \*/\
- void beforeCommit () throws WFSEXception
+    {code:java}
+    /**
+     * A transaction plugin is able to listen to a transaction evolution,
+     * perform checks and throw exceptions, alter transaction requests, as 
+     * well as 
+    interface TransactionPlugin extends TransactionListener {
+       /**
+        * Check/alter the transaction request elements
+        */
+       TransactionType beforeTransaction(TransactionType request) throws WFSExceptoin;
 
-/**\*\
-** Notification the transaction ended\
- \*
-`param committed true if the transaction was successful, false if the
-    *        transaction was aborted for any reason
-    */
-   void afterTransaction(boolean committed);
+       /**
+        * Say the last word before we actually commit the transaction
+        */
+       void beforeCommit() throws WFSEXception
 
-   /**
-    * Aspects gets called in a specific order. State your priority, the higher
-    * the number, the earlier the plugin will be processed.
-    */
-   int getPriority();
-}
-{code}
+       /**
+        * Notification the transaction ended
+        * @param committed true if the transaction was successful, false if the
+        *        transaction was aborted for any reason
+        */
+       void afterTransaction(boolean committed);
+
+       /**
+        * Aspects gets called in a specific order. State your priority, the higher
+        * the number, the earlier the plugin will be processed.
+        */
+       int getPriority();
+    }
 
 Finally, transaction element handlers need to implement this interface:
 
-{code:java}
-/**
- * Transaction elements are an open ended set, both thanks to the Native element
- * type, and to the XSD sustitution group concept (xsd inheritance). Element
- * handlers know how to process a certain element in a wfs transaction request.
+{code:java}\
+/**\*\
+** Transaction elements are an open ended set, both thanks to the Native
+element\
+ \* type, and to the XSD sustitution group concept (xsd inheritance).
+Element\
+ \* handlers know how to process a certain element in a wfs transaction
+request.\
+ \* \
+ \* `author Andrea Aime - TOPP
  * 
- * `author Andrea Aime - TOPP\
- \* \
- **/\
-public interface TransactionElementHandler {\
- /**\*\
- \* Returns the element class this handler can proces\
- \*/\
- Class getElementClass ();
-
-/**\*\
-** Returns the qualified names of feature types needed to handle this\
- \* element\
- \*/\
- QName[] getTypeNames (EObject element) throws WFSTransactionException;
-
-/**\*\
-** Checks the element content is valid, throws an exception otherwise\
- \* \
- \* `param element
-     *            the transaction element we're checking
-     * `param featureTypeInfos\
- \* a map from {`link QName} to {`link FeatureTypeInfo}, where\
- \* the keys contain all the feature type names reported by\
- \* {`link #getTypeNames(EObject)}
+ */
+public interface TransactionElementHandler {
+    /**
+     * Returns the element class this handler can proces
      */
-    void checkValidity(EObject element, Map featureTypeInfos) throws WFSTransactionException;
+    Class getElementClass();
 
     /**
-     * Executes the element against the provided feature sources
+     * Returns the qualified names of feature types needed to handle this
+     * element
+     */
+    QName[] getTypeNames(EObject element) throws WFSTransactionException;
+
+    /**
+     * Checks the element content is valid, throws an exception otherwise
      * 
      * `param element\
- \* the tranaction element to be executed\
- \* `param request
-     *            the transaction request
-     * `param featureStores\
- \* map from {`link QName} to {`link FeatureStore}, where the\
- \* keys do contain all the feature type names reported by\
- \* {`link #getTypeNames(EObject)}
-     * `param response\
- \* the transaction response, that the element will update\
- \* according to the processing done\
- \* @param listener\
+ \* the transaction element we’re checking\
+ \* `param featureTypeInfos
+     *            a map from {`link QName} to
+{`link FeatureTypeInfo}, where
+     *            the keys contain all the feature type names reported by
+     *            {`link \#getTypeNames (EObject)}\
+ \*/\
+ void checkValidity (EObject element, Map featureTypeInfos) throws
+WFSTransactionException;
+
+/**\*\
+** Executes the element against the provided feature sources\
+ \* \
+ \* `param element
+     *            the tranaction element to be executed
+     * `param request\
+ \* the transaction request\
+ \* `param featureStores
+     *            map from {`link QName} to
+{`link FeatureStore}, where the
+     *            keys do contain all the feature type names reported by
+     *            {`link \#getTypeNames (EObject)}\
+ \* `param response
+     *            the transaction response, that the element will update
+     *            according to the processing done
+     * `param listener\
  \* a transaction listener that will be called before and after\
  \* each change performed against the data stores\
  \*/\
@@ -280,8 +279,8 @@ featureStores,\
  TransactionListener listener, TransactionResponseType response) throws
 WFSTransactionException;\
 }\
-{code}
 
+<pre>
 Same as above, depicted as a class diagram:
 
 ![image](TransactionFramework.png)

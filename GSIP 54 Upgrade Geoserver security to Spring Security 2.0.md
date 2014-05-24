@@ -4,12 +4,10 @@ GSIP 54 Upgrade Geoserver security to Spring Security 2.0
 Overview
 --------
 
-{excerpt}Upgrade from Acegi Security to Spring Security 2.0. This update
-is a prerequisite to continue with [GSIP 53 Geoserver security
-improvement
+Upgrade from Acegi Security to Spring Security 2.0. This update is a
+prerequisite to continue with [GSIP 53 Geoserver security improvement
 ](http://geoserver.org/display/GEOS/GSIP+53+Geoserver+security+improvement)
 
-{excerpt}\
 {toc:maxLevel=2}
 
 #### Proposed By
@@ -25,8 +23,6 @@ The update is scheduled for Geoserver 2.1.0
 Choose one of: Under Discussion, In Progress, **Completed**, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -35,8 +31,6 @@ a minimal implementation. At the moment it is tricky to add custom
 security plugins. Spring Security offers a lot of
 authentication/authorization mechanisms , including customized security
 modules.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -51,15 +45,11 @@ the new architecture. Additionally, the admin GUI has to be extended to
 offer a lot of security settings to the Geoserver administrator. Last
 not least, some new configuration files will be necessary.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -67,8 +57,6 @@ Backwards Compatibility
 The current file based modules are redesigned to fit into the new
 architecture. No migration is necessary for already deployed Geoserver
 installations.
-
-{anchor:voting}
 
 Voting
 ------
@@ -84,8 +72,6 @@ it moved forward without a formal vote)
 \\- \\[\~simboss\\]\
 \\- Ben Caradoc-Davies\
 \\- Mark Leslie
-
-{anchor:links}
 
 Links
 -----

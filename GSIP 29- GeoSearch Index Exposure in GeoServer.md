@@ -4,8 +4,8 @@ GSIP 29- GeoSearch Index Exposure in GeoServer
 Overview
 --------
 
-{excerpt}Augment GeoServer’s exposure in Google’s GeoSearch by providing
-a nice summary page for layers.{excerpt}\
+Augment GeoServer’s exposure in Google’s GeoSearch by providing a nice
+summary page for layers.\
 [Motivation|\#motivation]\
 [Proposal|\#proposal]\
 [Backwards Compatability|\#backwardscompatibility]\
@@ -25,8 +25,6 @@ Saul Farber
 
 Completed
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -36,8 +34,6 @@ generation facilities in GeoWebCache, GeoServer administrators can
 easily have GeoServer data indexed.&nbsp; This module enhances those
 search results by linking to a friendly summary page for the layer,
 rather than sending users straight to GeoServer’s KML output.&nbsp;
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -63,8 +59,6 @@ links into the hierarchy\
 After that, all that is needed is to move the geosearch and rest modules
 to core for the 1.7.2 release.
 
-{anchor:feedback}
-
 Feedback
 --------
 
@@ -86,14 +80,10 @@ Jdeolive: What is the current test coverage of those modules?
 
 &nbsp;geosearch: 49%
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 State here any backwards compatibility issues.
-
-{anchor:voting}
 
 Voting
 ------
@@ -104,8 +94,6 @@ Justin Deoliveira: +1\
 Jody Garnett:\
 Saul Farber:\
 Rob Atkinson:
-
-{anchor:links}
 
 Links
 -----

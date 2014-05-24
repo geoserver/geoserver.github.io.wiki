@@ -4,10 +4,10 @@ GSIP 20 - Automated Regionating in KML MapProducer
 Overview
 --------
 
-{excerpt}Merge the code that does automated “regionating” (a
-Google-coined term for choosing to hide or show features based on zoom
-level)&nbsp; in the GeoSearch community module back into the main KML
-map producer.{excerpt}[Motivation|\#motivation]\
+Merge the code that does automated “regionating” (a Google-coined term
+for choosing to hide or show features based on zoom level)&nbsp; in the
+GeoSearch community module back into the main KML map
+producer.[Motivation|\#motivation]\
 [Proposal|\#proposal]\
 [Backwards Compatability|\#backwardscompatibility]\
 [Feedback|\#feedback]\
@@ -25,8 +25,6 @@ David Winslow
 #### State
 
 Under Discussion
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -46,18 +44,16 @@ different constructor than the analogous KML class from the main wms
 module) as well as some minor user-facing issues like using a bogus
 mimetype to request regionated output.&nbsp; This should be cleaned up.
 
-{anchor:proposal}
-
 Proposal
 --------
 
 We should make all of the regionating-related features controllable via
 format\_options.&nbsp; A request like\
 \\\\\
-{code}\
-[http://someserver/geoserver/wms?bbox=--180,-90,0,90&styles=&Format=application/vnd.google-earth.kml+xml&request=GetMap&version=1.1.1&layers=topp:somelayer&width=800&height=386&srs=EPSG:4326](http://someserver/geoserver/wms?bbox=--180,-90,0,90&styles=&Format=application/vnd.google-earth.kml+xml&request=GetMap&version=1.1.1&layers=topp:somelayer&width=800&height=386&srs=EPSG:4326)\
- \
-{code}\
+
+    http://someserver/geoserver/wms?bbox=--180,-90,0,90&styles=&Format=application/vnd.google-earth.kml+xml&request=GetMap&version=1.1.1&layers=topp:somelayer&width=800&height=386&srs=EPSG:4326
+     
+
 should return “normal” KML (ie, feature inclusion is controlled by the
 SLD only) while adding “&format\_options=regionateBy:data” will return
 the same layer filtered by some data-based regionating algorithm.
@@ -87,8 +83,6 @@ tile whose bounding box does not entirely contain the feature. \\\\ |\
 [http://geoserver.org/display/GEOS/Vector+Super+Overlays].&nbsp; Note
 that the “data” and especially “geo” algorithms are still not completely
 implemented, and that others may prove useful in the future.
-
-{anchor:feedback}
 
 Implementation
 --------------
@@ -137,8 +131,6 @@ Feedback
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
@@ -146,19 +138,15 @@ Since all the format\_options will default to the previous behavior,
 clients unaware of the regionating functionality will be unaffected by
 these changes.
 
-{anchor:voting}
-
 Voting
 ------
 
-Andrea Aime: \\+1\
+Andrea Aime: +1\
 Alessio Fabiani:\
 Justin Deoliveira:\
-Jody Garnett: \\+1\
+Jody Garnett: +1\
 Saul Farber:\
-Rob Atkinson: \\+1
-
-{anchor:links}
+Rob Atkinson: +1
 
 Links
 -----

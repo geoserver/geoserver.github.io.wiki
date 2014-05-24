@@ -4,7 +4,7 @@ GSIP 66 - Workspace Local Services
 Overview
 --------
 
-{excerpt}Storing OGC service configuration per workspace.{excerpt}
+Storing OGC service configuration per workspace.
 
 {toc:maxLevel=2}
 
@@ -20,8 +20,6 @@ Justin Deoliveira
 
 **Completed**
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -32,8 +30,6 @@ workspace basis.
 
 This proposal is really a continuation of [GSIP 44 - Virtual services
 with workspaces].
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -72,18 +68,15 @@ Existing service configuration files live directly under the root of the
 data directory. Naturally a workspace specific configuration file lives
 under the root of the workspace directory.
 
-{code}\
-data\_dir/\
- wms.xml (global)\
- wfs.xml\
- …\
- workspaces/\
- topp/\
- wfs.xml (workspace specific)\
- wms.xml\
- …
-
-{code}
+    data_dir/
+       wms.xml   (global)
+       wfs.xml
+       ...
+       workspaces/
+         topp/
+           wfs.xml   (workspace specific)
+           wms.xml
+           ...
 
 ### Web UI
 
@@ -101,15 +94,11 @@ custom to the workspace.
 
 ![image](ui2.jpg)
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -118,8 +107,6 @@ In terms of configuration format, there should be no compatibility
 issues backwards or forwards. Previous versions of GeoServer run on a
 configuration with workspace specific services will simply ignore the
 services.
-
-{anchor:voting}
 
 Voting
 ------
@@ -133,8 +120,6 @@ Jody Garnett: +1\
 Mark Leslie:\
 Rob Atkinson:\
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

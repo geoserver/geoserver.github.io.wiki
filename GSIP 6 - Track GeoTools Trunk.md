@@ -4,7 +4,7 @@ GSIP 6 - Track GeoTools Trunk
 Overview
 --------
 
-{excerpt}**Move GeoServer trunk to geotools trunk**{excerpt}
+**Move GeoServer trunk to geotools trunk**
 
 #### Proposed By
 

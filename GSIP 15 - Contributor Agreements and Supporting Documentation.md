@@ -4,17 +4,16 @@ GSIP 15 - Contributor Agreements and Supporting Documentation
 Overview
 --------
 
-{excerpt}Creating Contributor Agreements and supporting
-documentation{excerpt}. This proposal contains a copyright assignment
-agreement, to be completed by all committers to GeoServer, as well as a
-number of supporting documents, to become wiki pages in the main
-GeoServer documentation, explaining the licensing and how it works.
-Assigning copyright makes it much easier for the Project Steering
-Committee to change the license in the future, both for special
-exceptions and general changes. Copyright will be assigned to
-[OpenPlans](http://openplans.org) , the 501c3 non-profit that started
-GeoServer, but all power over licensing decisions will be given to the
-Project Steering Committee.
+Creating Contributor Agreements and supporting documentation. This
+proposal contains a copyright assignment agreement, to be completed by
+all committers to GeoServer, as well as a number of supporting
+documents, to become wiki pages in the main GeoServer documentation,
+explaining the licensing and how it works. Assigning copyright makes it
+much easier for the Project Steering Committee to change the license in
+the future, both for special exceptions and general changes. Copyright
+will be assigned to [OpenPlans](http://openplans.org) , the 501c3
+non-profit that started GeoServer, but all power over licensing
+decisions will be given to the Project Steering Committee.
 
 #### Proposed By
 

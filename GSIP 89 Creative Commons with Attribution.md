@@ -4,8 +4,7 @@ GSIP 89 Creative Commons with Attribution
 Overview
 --------
 
-{excerpt}Make our user and developer docs available under a CC-by-A
-license{excerpt}
+Make our user and developer docs available under a CC-by-A license
 
 {toc:maxLevel=2}
 
@@ -21,8 +20,6 @@ This change will take placed on both development and stable branches.
 
 In discussion
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -30,8 +27,6 @@ The OSGeo Incubation process asks that our documentation be made under
 an open license. Creative Commons is widely understood, while by
 attribute alerts readers to the presence of our official documentation
 (and respects our documentation contributors).
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -91,8 +86,6 @@ For details see
 .. image:: /images/ccAttribution.\*\
 {noformat}
 
-{anchor:feedback}
-
 Feedback
 --------
 
@@ -112,14 +105,10 @@ provided to help writers.
 OpenPlans like the [website](http://openplans.org) - thanks Justin for
 asking.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 n/a
-
-{anchor:voting}
 
 Voting
 ------
@@ -134,8 +123,6 @@ Jukka Rahkonen: +1\
 Justin Deoliveira: +0\
 Phil Scadden: +1\
 Simone Giannecchini: +0
-
-{anchor:links}
 
 Links
 -----

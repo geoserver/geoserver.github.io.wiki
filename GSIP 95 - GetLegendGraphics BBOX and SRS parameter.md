@@ -4,8 +4,7 @@ GSIP 95 - GetLegendGraphics BBOX and SRS parameter
 Overview
 --------
 
-{excerpt}GetLegendGraphic BBOX+SRS parameter to reflect the map on
-screen.{excerpt}
+GetLegendGraphic BBOX+SRS parameter to reflect the map on screen.
 
 {toc:maxLevel=2}
 
@@ -20,8 +19,6 @@ Slated for master release, intended back-port for 2.3.3.
 #### State
 
 **Under Discussion**, In Progress, Completed, Rejected, Deferred
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -107,15 +104,11 @@ Alternatives:
     JSON recipe to [GSIP 81 - GetLegendGraphic as text (JSON)]. This is
     too risky as the status of GSIP 81 is unknown.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -125,8 +118,6 @@ supplied, leaving no known backwards compatibility issues.
 
 This section may need updating if any changes are required to utility
 classes.
-
-{anchor:voting}
 
 Voting
 ------
@@ -141,8 +132,6 @@ Jukka Rahkonen: \
 Justin Deoliveira:\
 Phil Scadden: \
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

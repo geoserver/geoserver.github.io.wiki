@@ -10,14 +10,10 @@ questions/correcting the existing answers
 GeoServer sources are assigned to a single legal entity, The Open
 Planning Project, as reported by the source code headers:
 
-{code}\
-/\* Copyright © 2001 - 2007 TOPP - www.openplans.org. All rights
-reserved.\
- \* This code is licensed under the GPL 2.0 license, available at the
-root\
- \* application directory.\
- \*/\
-{code}
+    /* Copyright (c) 2001 - 2007 TOPP - www.openplans.org. All rights reserved.
+     * This code is licensed under the GPL 2.0 license, available at the root
+     * application directory.
+     */
 
 {info}\
  A mail address is missing. Not sure what to insert here. Maybe Chris
@@ -241,14 +237,9 @@ reveals 19 active committers:\
 
 The list has been obtained using the following commands on July 24
 2009:\
-{code}\
-svn log
-[https://svn.codehaus.org/geoserver/trunk](https://svn.codehaus.org/geoserver/trunk)
-~~~~xml~~~~limit 1000 | grep “<author>” | sort | less\
-svn log
-[https://svn.codehaus.org/geoserver/branches/1.7.x](https://svn.codehaus.org/geoserver/branches/1.7.x)
-~~~~xml~~~~limit 500 | grep “<author>” | sort | less\
-{code}
+
+    svn log https://svn.codehaus.org/geoserver/trunk --xml --limit 1000 | grep "<author>" | sort | less
+    svn log https://svn.codehaus.org/geoserver/branches/1.7.x --xml --limit 500 | grep "<author>" | sort | less
 
 #### 15. How many people have commit access to the source code repository?
 

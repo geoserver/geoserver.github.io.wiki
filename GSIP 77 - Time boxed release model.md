@@ -4,9 +4,9 @@ GSIP 77 - Time boxed release model
 Overview
 --------
 
-{excerpt}Switching releases to a time boxed release model with clear
-indications of what can be done when to get out more releases, more
-often, and with good preticability of what can be done when.{excerpt}\
+Switching releases to a time boxed release model with clear indications
+of what can be done when to get out more releases, more often, and with
+good preticability of what can be done when.\
 {toc:maxLevel=2}
 
 #### Proposed By
@@ -22,8 +22,6 @@ GeoServer 2.2.0 final release.
 
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -61,8 +59,6 @@ Of couse all the stability preserving rules stated in the proposal also
 make sense only if they are applied on GeoTools as well, this means the
 above proposal will have to be voted and accepted by both control
 commitees to be well working.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -205,15 +201,11 @@ trunk for an extended period of time
 Trunk in “green” mode can take everything, of course large changes are
 still subject to proposals and reviews.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC/PMC members who may
 have a problem with the proposal.
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -228,23 +220,21 @@ Tasks
 -   Update the GeoServer developer guide with the contents of this
     proposal
 
-{anchor:voting}
-
 Voting
 ------
 
 List of committee members, and their affiliation to GeoTools/GeoServer
 steering/management commitees:
 
-Andrea Aime (gt/gs): \\+1\
-Alessio Fabiani (gs): \\+1\
-Ben Caradoc Davies (gt/gs): \\+1\
+Andrea Aime (gt/gs): +1\
+Alessio Fabiani (gs): +1\
+Ben Caradoc Davies (gt/gs): +1\
 Chris Holmes (gt/gs):\
-Christian Mueller (gt/gs): \\+1\
+Christian Mueller (gt/gs): +1\
 Gabriel Roldan (gs):\
 Ian Turton (gt):\
-Justin Deoliveira (gt/gs): \\+1\
-Jody Garnett (gt/gs): \\+1\
+Justin Deoliveira (gt/gs): +1\
+Jody Garnett (gt/gs): +1\
 Mark Leslie (gs):\
 Rob Atkinson (gs):\
 Simone Giannecchini (gt/gs):
@@ -253,8 +243,6 @@ GeoTools:
 
 -   [Timed
     Release](http://docs.codehaus.org/display/GEOTOOLS/Timed+Release)
-
-{anchor:links}
 
 Links
 -----

@@ -4,8 +4,7 @@ GSIP 39 - Promote app-schema to extension
 Overview
 --------
 
-{excerpt}Promote the app-schema community module to an
-extension.{excerpt}\
+Promote the app-schema community module to an extension.\
 {toc:maxLevel=2}
 
 #### Proposed By
@@ -41,27 +40,21 @@ Feedback
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 State here any backwards compatibility issues.
 
-{anchor:voting}
-
 Voting
 ------
 
 Alessio Fabiani\
-Andrea Aime: \\+1\
-Chris Holmes \\+1\
-Jody Garnett: \\+1\
-Justin Deoliveira: \\+1\
-Rob Atkinson: \\+1\
-Simone Giannecchini \\+1
-
-{anchor:links}
+Andrea Aime: +1\
+Chris Holmes +1\
+Jody Garnett: +1\
+Justin Deoliveira: +1\
+Rob Atkinson: +1\
+Simone Giannecchini +1
 
 Links
 -----

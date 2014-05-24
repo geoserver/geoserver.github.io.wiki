@@ -4,8 +4,8 @@ GSIP 86 - Promote monitor module to extension
 Overview
 --------
 
-{excerpt}Promoting the monitoring module from community to extension
-with some restructuring along the way.{excerpt}
+Promoting the monitoring module from community to extension with some
+restructuring along the way.
 
 {toc:maxLevel=2}
 
@@ -24,8 +24,6 @@ Under Discussion, In Progress, **Completed**, Rejected, Deferred
 [Current
 implementation|[https://github.com/jdeolive/geoserver/compare/mon\_refactor](https://github.com/jdeolive/geoserver/compare/mon_refactor)]
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -41,8 +39,6 @@ plugin into two parts.
 The main motivation for doing so is to relieve users who don’t require
 persistence from paying the pice that comes with hibernate, which is a
 very sizeable (and complex) dependency.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -124,19 +120,13 @@ Current documentation sits
 
 (/) The maintainer has signed the GeoServer Contributor Agreement
 
-{anchor:feedback}
-
 Feedback
 --------
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
 
 None.
-
-{anchor:voting}
 
 Voting
 ------
@@ -149,8 +139,6 @@ Justin Deoliveira: +1\
 Jody Garnett:\
 Simone Giannecchini: +1\
 Jukka Rahkonen: +1
-
-{anchor:links}
 
 Links
 -----

@@ -4,8 +4,8 @@ GSIP 107 - Extended Release Schedule
 Overview
 --------
 
-{excerpt}A more relaxed release schedule, extending support out to a
-year with a maintenance phase.{excerpt}
+A more relaxed release schedule, extending support out to a year with a
+maintenance phase.
 
 {toc:maxLevel=2}
 
@@ -21,15 +21,11 @@ The release that this proposal will be implemented for GeoServer 2.5.0.
 
 Choose one of: **Completed**
 
-{anchor:motivation}
-
 Motivation
 ----------
 
 Alleviate the pressure on users to stay up to date, and extend the
 support window to a year for embedded GeoServer users.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -66,8 +62,6 @@ ease the transition.\
 | May 2015 | | | |\
 | Jun 2015 | 2.6.6 | | |
 
-{anchor:feedback}
-
 Feedback
 --------
 
@@ -77,14 +71,10 @@ scheduling|[https://docs.google.com/spreadsheet/ccc?key=0Aq3GF1EnUyHEdE9sVG54VzF
 resulted in the occasionally month with three releases and the idea was
 dropped.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 No backwards compatibility issues.
-
-{anchor:voting}
 
 Voting
 ------
@@ -99,8 +89,6 @@ Jukka Rahkonen: +1\
 Justin Deoliveira: +1\
 Phil Scadden: +1\
 Simone Giannecchini: +1
-
-{anchor:links}
 
 Links
 -----

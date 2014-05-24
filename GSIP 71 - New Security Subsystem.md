@@ -4,8 +4,8 @@ GSIP 71 - New Security Subsystem
 Overview
 --------
 
-{excerpt}A completely reengineered security system with emphasis on
-flexibility and configurability.{excerpt}
+A completely reengineered security system with emphasis on flexibility
+and configurability.
 
 {toc:maxLevel=3}
 
@@ -29,8 +29,6 @@ Intended for 2.2
 
 Under Discussion, In Progress, **Completed**, Rejected, Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -45,8 +43,6 @@ The following highlights the added functionality:
     (ex. LDAP) out of the box
 -   Extensibility - ability to extend system to add new authentication
     types, user and role database backends, etc… through plug-ins
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -71,8 +67,6 @@ subsystem.
 
 The current version of the class can be found
 [here|[https://github.com/jdeolive/geoserver/blob/security/src/main/src/main/java/org/geoserver/security/GeoServerSecurityManager.java](https://github.com/jdeolive/geoserver/blob/security/src/main/src/main/java/org/geoserver/security/GeoServerSecurityManager.java)]
-
-{anchor:ugroleservices}
 
 ### User/Group and Role Services
 
@@ -125,8 +119,6 @@ More documentation available
 [here](http://echobase.opengeo.org/~jdeolive/geoserver_docs/security/passwd.html)
 .
 
-{anchor:passwdpolicy}
-
 ### Password Policies
 
 The new security work adds the ability to place constraints on user
@@ -135,8 +127,6 @@ passwords such as password length, mix of case and characters, etc…
 Documented in more detail
 [here](http://echobase.opengeo.org/~jdeolive/geoserver_docs/webadmin/security/passwords.html#password-policies)
 .
-
-{anchor:auth}
 
 ### Authentication
 
@@ -163,8 +153,6 @@ authentication chain.
 The username for the root account is “root” and the password is the
 [master password|\#masterpw], explained in more detail below.
 
-{anchor:keystore}
-
 ### Encryption Keys and the Keystore
 
 With the ability to do password encryption comes the requirement to
@@ -184,8 +172,6 @@ explained in more detail below. Documentation regarding the keystore can
 be found
 [here](http://echobase.opengeo.org/~jdeolive/geoserver_docs/security/passwd.html#secret-keys-and-the-keystore)
 .
-
-{anchor:masterpw}
 
 ### Master Password
 
@@ -231,21 +217,19 @@ exposure of the password.
 2.  Always scramble the char array when we are done
 
 To illustrate with code, instead of doing this:\
-{code}\
-String masterpw = getSecurityManager ().getMasterPassword ();\
-//do sometthing\
-{code}
+
+    String masterpw = getSecurityManager().getMasterPassword();
+    //do sometthing
 
 We always do this:\
-{code}\
-char[] masterpw = getSecurityManager ().getMasterPassword ();\
-try {\
- // do something\
-}\
-finally {\
- getSecurityManager ().disposePassword (masterpw);\
-}\
-{code}
+
+    char[] masterpw = getSecurityManager().getMasterPassword();
+    try {
+      // do something
+    }
+    finally {
+      getSecurityManager().disposePassword(masterpw);
+    }
 
 The reason for this is that java strings are immutable, and pooled in
 memory for performance reasons. Which means it would be possible to
@@ -254,10 +238,9 @@ So for this reason we use a char[] array and scramble the contents of it
 after we are done in order to minimize the risk.
 
 So it is important that code never do this:\
-{code}\
- char[] masterpw = getSecurityManager ().getMasterPassword ();\
- new String (masterpw);\
-{code}
+
+      char[] masterpw = getSecurityManager().getMasterPassword();
+      new String(masterpw);
 
 Lastly the {{GeoServerSecurityManager.getMasterPassword ()}} method is
 of package visibility meaning only code within the
@@ -276,19 +259,17 @@ The new security subsystem comes with a new structure in the data
 directory under the {{security}} directory. The new file tree looks like
 the following:
 
-{code}\
-config.xml\
-geoserver.jceks\
-layers.properties\
-service.properties\
-rest.properties\
-auth/\
-filter/\
-masterpw\
-pwpolicy\
-role\
-usergroup\
-{code}
+    config.xml
+    geoserver.jceks
+    layers.properties
+    service.properties
+    rest.properties
+    auth/
+    filter/
+    masterpw
+    pwpolicy
+    role
+    usergroup
 
 -   {{config.xml}} is the top level configuration file. It contains
     global security options.
@@ -331,72 +312,59 @@ with a user group service and role service configuration. Both of the
 configurations are named “default” and located under the {{usergroup}}
 and {{role}} directories respectively.
 
-{code}\
-usergroup/\
- default/\
- config.xml\
- users.xml\
- users.xsd\
-role/\
- default/\
- config.xml\
- roles.xml\
- roles.xsd
-
-{code}
+    usergroup/
+       default/
+           config.xml
+           users.xml
+           users.xsd
+    role/
+       default/
+           config.xml
+           roles.xml
+           roles.xsd
 
 Both services persist the user and role databases as xml. The default
 {{users.xml}} has the following contents:
 
-{code}\
-<userRegistry version="1.0" xmlns="http://www.geoserver.org/security/users">\
- <users>\
-
-<user enabled="true" name="admin" password="crypt1:e114FDdortfDNv01rzEpnDk3cmd+UsNE"/>\
- </users>\
- <groups>\
- </groups>\
-</userRegistry>\
-{code}
+    <userRegistry version="1.0" xmlns="http://www.geoserver.org/security/users">
+        <users>
+          <user enabled="true" name="admin" password="crypt1:e114FDdortfDNv01rzEpnDk3cmd+UsNE"/>
+        </users>
+        <groups>
+        </groups>
+    </userRegistry>
 
 The default {{roles.xml}} has the following contents:
 
-{code}\
-<roleRegistry version="1.0" xmlns="http://www.geoserver.org/security/roles">\
- <roleList>\
- <role id="ROLE_ADMINISTRATOR"/>\
- </roleList>\
- <userList>\
- <userRoles username="admin">\
- <roleRef roleID="ROLE_ADMINISTRATOR"/>\
- </userRoles>\
- </userList>\
- <groupList/>\
-</roleRegistry>\
-{code}
+    <roleRegistry version="1.0" xmlns="http://www.geoserver.org/security/roles">
+        <roleList>
+            <role id="ROLE_ADMINISTRATOR"/>
+        </roleList>
+        <userList>
+            <userRoles username="admin">
+                <roleRef roleID="ROLE_ADMINISTRATOR"/>
+            </userRoles>
+        </userList>
+        <groupList/>
+    </roleRegistry>
 
 Also during migration a default authentication provider is created that
 authenticates users by using the usergroup service to look up user info,
 and verify passwords.
 
-{code}\
-auth/\
- default/\
- config.xml\
-{code}
+    auth/
+       default/
+          config.xml
 
 The {{config.xml}} contains mainly the name of the usergroup service to
 use for the user lookup.
 
-{code}\
-<usernamePassword>\
- <id>~~344bdadf:1358c667d8c:~~7ffb</id>\
- <name>default</name>\
-
-<className>org.geoserver.security.UsernamePasswordAuthenticationProvider</className>\
- <userGroupServiceName>default</userGroupServiceName>\
-</usernamePassword>\
-{code}
+    <usernamePassword>
+      <id>-344bdadf:1358c667d8c:-7ffb</id>
+      <name>default</name>
+      <className>org.geoserver.security.UsernamePasswordAuthenticationProvider</className>
+      <userGroupServiceName>default</userGroupServiceName>
+    </usernamePassword>
 
 During migration a master password provider configuration is created for
 storing the geoserver master password. For historical reasons the
@@ -407,24 +375,20 @@ strategies for storing and retrieving the geoserver master password. The
 default provider uses a file named {{passwd}} inside of the
 configuration directory that stores the encrypted master password.
 
-{code}\
-masterpw/\
- default/\
- config.xml\
- passwd\
-{code}
+    masterpw/
+      default/
+         config.xml
+         passwd
 
 Master password providers explained in more detail [above|\#masterpw].
 
 During migration two password policies are created:
 
-{code}\
-pwpolicy/\
- default/\
- config.xml\
- master/\
- config.xml\
-{code}
+    pwpolicy/
+      default/
+        config.xml
+      master/
+        config.xml
 
 The first, “default”, is the default policy used for user passwords. It
 places no constraints on user passwords.
@@ -435,8 +399,6 @@ characters, which is required in order to password protect the keystore.
 
 Password policies explained in more detail [above|\#passwdpolicy].
 
-{anchor:feedback}
-
 Feedback
 --------
 
@@ -444,8 +406,6 @@ Feedback
 |Developer docs| |\
 |User doc tweaks| |\
 |JCE policy jars not available everywhere, state that| |
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -455,8 +415,6 @@ structure, but migrates old configuration upon startup. So the work is
 backward compatible but not forward compatible. This mirrors how the
 catalog / configuration handed backward compatibly during the upgrade
 from 1.7 to 2.0.
-
-{anchor:voting}
 
 Voting
 ------
@@ -470,8 +428,6 @@ Jody Garnett:\
 Mark Leslie:\
 Rob Atkinson:\
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

@@ -4,9 +4,9 @@ GSIP 72 - Control Flow Module Enhancements
 Overview
 --------
 
-{excerpt}Extend the control flow module to include ip based filtering
-and throttling of concurrent requests\
-{excerpt}\
+Extend the control flow module to include ip based filtering and
+throttling of concurrent requests
+
 {toc:maxLevel=2}
 
 #### Proposed By
@@ -23,8 +23,6 @@ in a future release (tentatively 2.2)
 Choose one of: Under Discussion, In Progress, **Completed**, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -35,8 +33,6 @@ throttling relies on identifying them through cookies, which works well
 but for browser based clients but not for others. This proposal is meant
 to extend the control flow module to include filtering of ip addresses
 and throttling of concurrent requests coming from the same ip address.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -60,139 +56,128 @@ implementation, this proposal includes a bit of refactoring to include
 common code in a parent abstract class that both UserFlowController and
 IpFlowController extend from:
 
-{code}\
-public abstract class QueueController implements FlowController {
+    public abstract class QueueController implements FlowController {
 
-static ThreadLocal<String> QUEUE\_ID = new ThreadLocal<String>();
+        static ThreadLocal<String> QUEUE_ID = new ThreadLocal<String>();
 
-int queueSize;
+        int queueSize;
 
-Map<String, TimedBlockingQueue> queues = new
-ConcurrentHashMap<String, TimedBlockingQueue>();
+        Map<String, TimedBlockingQueue> queues = new ConcurrentHashMap<String, TimedBlockingQueue>();
 
-`Override
-    public boolean requestIncoming(Request request, long timeout) {
-        return false;
-    }
-
-    `Override\
- public void requestComplete (Request request) {\
- String queueId = QUEUE\_ID.get ();\
- QUEUE\_ID.remove ();\
- BlockingQueue<Request> queue = queues.get (queueId);\
- if (queue != null)\
- queue.remove (request);\
- }
-
-`Override
-    public int getPriority() {
-        return queueSize;
-    }
-
-    `SuppressWarnings (“serial”)\
- protected static class TimedBlockingQueue extends
-ArrayBlockingQueue<Request> {\
- long lastModified;
-
-public TimedBlockingQueue (int capacity, boolean fair) {\
- super (capacity, fair);\
- }
-
-`Override
-        public void put(Request o) throws InterruptedException {
-            super.put(o);
-            lastModified = System.currentTimeMillis();
+        @Override
+        public boolean requestIncoming(Request request, long timeout) {
+            return false;
         }
 
-        `Override\
- public boolean remove (Object o) {\
- lastModified = System.currentTimeMillis ();\
- return super.remove (o);\
- }
+        @Override
+        public void requestComplete(Request request) {
+            String queueId = QUEUE_ID.get();
+            QUEUE_ID.remove();
+            BlockingQueue<Request> queue = queues.get(queueId);
+            if (queue != null)
+                queue.remove(request);
+        }
 
-}
+        @Override
+        public int getPriority() {
+            return queueSize;
+        }
 
-}
+        @SuppressWarnings("serial")
+        protected static class TimedBlockingQueue extends ArrayBlockingQueue<Request> {
+            long lastModified;
 
-{code}
+            public TimedBlockingQueue(int capacity, boolean fair) {
+                super(capacity, fair);
+            }
+
+            @Override
+            public void put(Request o) throws InterruptedException {
+                super.put(o);
+                lastModified = System.currentTimeMillis();
+            }
+
+            @Override
+            public boolean remove(Object o) {
+                lastModified = System.currentTimeMillis();
+                return super.remove(o);
+            }
+
+        }
+
+    }
 
 The implementation for IpFlowController is as follows:
 
-{code}\
-public class IpFlowController extends QueueController {
+    public class IpFlowController extends QueueController {
 
-/**\*\
-** A flow controller that throttles concurrent requests made from the
-same ip (any ip)\
- \*\
- \* `author Juan Marin, OpenGeo
-     */
+        /**
+         * A flow controller that throttles concurrent requests made from the same ip (any ip)
+         *
+         * @author Juan Marin, OpenGeo
+         */
 
-    static final Logger LOGGER = Logging.getLogger(IpFlowController.class);
+        static final Logger LOGGER = Logging.getLogger(IpFlowController.class);
 
-    public IpFlowController(int queueSize) {
-        this.queueSize = queueSize;
-    }
+        public IpFlowController(int queueSize) {
+            this.queueSize = queueSize;
+        }
 
-    protected List<String> ipAddresses = new ArrayList<String>();
+        protected List<String> ipAddresses = new ArrayList<String>();
 
-    `Override\
- public boolean requestIncoming (Request request, long timeout) {\
- boolean retval = true;\
- // check if this client already made other connections\
- String incomingIp = “”;\
- String ip = request.getHttpRequest ().getRemoteAddr ();\
- if (ipAddresses.size () \> 0) {\
- for (String ipAddress : ipAddresses) {\
- if (ipAddress.equals (ip)) {\
- incomingIp = ipAddress;\
- break;\
- }\
- }\
- }
+        @Override
+        public boolean requestIncoming(Request request, long timeout) {
+            boolean retval = true;
+            // check if this client already made other connections
+            String incomingIp = "";
+            String ip = request.getHttpRequest().getRemoteAddr();
+            if (ipAddresses.size() > 0) {
+                for (String ipAddress : ipAddresses) {
+                    if (ipAddress.equals(ip)) {
+                        incomingIp = ipAddress;
+                        break;
+                    }
+                }
+            }
 
-if (incomingIp.equals (“”)) {\
- incomingIp = ip;\
- }
+            if (incomingIp.equals("")) {
+                incomingIp = ip;
+            }
 
-// see if we have that queue already\
- TimedBlockingQueue queue = null;\
- if (incomingIp ![image](= null && )incomingIp.equals (“”)) {\
- queue = queues.get (incomingIp);\
- }
+            // see if we have that queue already
+            TimedBlockingQueue queue = null;
+            if (incomingIp != null && !incomingIp.equals("")) {
+                queue = queues.get(incomingIp);
+            }
 
-// generate a unique queue id for this client if none was found\
- if (queue == null) {\
- queue = new TimedBlockingQueue (queueSize, true);\
- queues.put (incomingIp, queue);\
- }\
- QUEUE\_ID.set (incomingIp);\
- ipAddresses.add (incomingIp);
+            // generate a unique queue id for this client if none was found
+            if (queue == null) {
+                queue = new TimedBlockingQueue(queueSize, true);
+                queues.put(incomingIp, queue);
+            }
+            QUEUE_ID.set(incomingIp);
+            ipAddresses.add(incomingIp);
 
-// queue token handling\
- try {\
- if (timeout \> 0) {\
- retval = queue.offer (request, timeout, TimeUnit.MILLISECONDS);\
- } else {\
- queue.put (request);\
- }\
- } catch (InterruptedException e) {\
- LOGGER.log (Level.WARNING, “Unexpected interruption while”\
- + “blocking on the request queue”);\
- }\
- if (LOGGER.isLoggable (Level.FINE)) {\
- LOGGER.fine (“IpFlowController (” + queueSize + “,” + incomingIp + “)
-queue size”\
- + queue.size ());\
- LOGGER.fine (“IpFlowController (” + queueSize + “,” + incomingIp + “)
-total queues”\
- + queues.size ());\
- }\
- return retval;
+            // queue token handling
+            try {
+                if (timeout > 0) {
+                    retval = queue.offer(request, timeout, TimeUnit.MILLISECONDS);
+                } else {
+                    queue.put(request);
+                }
+            } catch (InterruptedException e) {
+                LOGGER.log(Level.WARNING, "Unexpected interruption while "
+                        + "blocking on the request queue");
+            }
+            if (LOGGER.isLoggable(Level.FINE)) {
+                LOGGER.fine("IpFlowController(" + queueSize + "," + incomingIp + ") queue size "
+                        + queue.size());
+                LOGGER.fine("IpFlowController(" + queueSize + "," + incomingIp + ") total queues "
+                        + queues.size());
+            }
+            return retval;
 
-}
-
-{code}
+        }
 
 \2. Specify limits for the number of requests that a particular IP
 address can take, same as above but specific to a particular IP
@@ -208,103 +193,98 @@ Where *<count>* is the maximum number of requests the ip speficied in
 The class implementing this functionality extends from IpFlowController
 and overrides the requestIncoming method as follows:
 
-{code}\
-public class SingleIpFlowController extends IpFlowController {
+    public class SingleIpFlowController extends IpFlowController {
 
-public SingleIpFlowController (int queueSize) {\
- super (queueSize);\
- }
-
-public SingleIpFlowController (int queueSize, String ip) {\
- super (queueSize);\
- ipAddresses.add (ip);\
- }
-
-`Override
-    public boolean requestIncoming(Request request, long timeout) {
-        boolean retval = true;
-        String incomingIp = request.getHttpRequest().getRemoteAddr();
-        if (incomingIp.equals(ipAddresses.get(0))) {
-            TimedBlockingQueue queue = null;
-            if (incomingIp != null && !incomingIp.equals("")) {
-                queue = queues.get(incomingIp);
-            }
-
-            if (queue == null) {
-                queue = new TimedBlockingQueue(queueSize, true);
-                queues.put(incomingIp, queue);
-            }
-            QUEUE_ID.set(incomingIp);
-
-            try {
-                if (timeout > 0) {
-                    retval = queue.offer(request, timeout, TimeUnit.MILLISECONDS);
-                } else {
-                    queue.put(request);
-                }
-            } catch (InterruptedException e) {
-                LOGGER.log(Level.WARNING, "Unexpected interruption while "
-                        + "blocking on the request queue");
-            }
-            if (LOGGER.isLoggable(Level.FINE)) {
-                LOGGER.fine("SingleIpFlowController(" + queueSize + "," + incomingIp + ") queue size "
-                        + queue.size());
-                LOGGER.fine("SingleIpFlowController(" + queueSize + "," + incomingIp + ") total queues "
-                        + queues.size());
-            }
+        public SingleIpFlowController(int queueSize) {
+            super(queueSize);
         }
-        return retval;
+
+        public SingleIpFlowController(int queueSize, String ip) {
+            super(queueSize);
+            ipAddresses.add(ip);
+        }
+
+        @Override
+        public boolean requestIncoming(Request request, long timeout) {
+            boolean retval = true;
+            String incomingIp = request.getHttpRequest().getRemoteAddr();
+            if (incomingIp.equals(ipAddresses.get(0))) {
+                TimedBlockingQueue queue = null;
+                if (incomingIp != null && !incomingIp.equals("")) {
+                    queue = queues.get(incomingIp);
+                }
+
+                if (queue == null) {
+                    queue = new TimedBlockingQueue(queueSize, true);
+                    queues.put(incomingIp, queue);
+                }
+                QUEUE_ID.set(incomingIp);
+
+                try {
+                    if (timeout > 0) {
+                        retval = queue.offer(request, timeout, TimeUnit.MILLISECONDS);
+                    } else {
+                        queue.put(request);
+                    }
+                } catch (InterruptedException e) {
+                    LOGGER.log(Level.WARNING, "Unexpected interruption while "
+                            + "blocking on the request queue");
+                }
+                if (LOGGER.isLoggable(Level.FINE)) {
+                    LOGGER.fine("SingleIpFlowController(" + queueSize + "," + incomingIp + ") queue size "
+                            + queue.size());
+                    LOGGER.fine("SingleIpFlowController(" + queueSize + "," + incomingIp + ") total queues "
+                            + queues.size());
+                }
+            }
+            return retval;
+        }
+
     }
 
-}
+\3. IP blacklist, which would reject requests coming from specific IP
+addresses.
 
+To do this, the following would have to be added to
+controlflow.properties:
 
-{code}
-3. IP blacklist, which would reject requests coming from specific IP addresses.
+*ip.blacklist=<ip_addr1>,<ip_addr2>*,…
 
-To do this, the following would have to be added to controlflow.properties:
+Where *<ip_addr1>*, *<ip_addr2>* etc. are the individual IP addresses
+that need to be blocked
 
-_ip.blacklist=<ip_addr1>,<ip_addr2>_,...
+The implementing class will be a filter that will act on blacklisted IP
+addresses:
 
-Where _<ip_addr1>_, _<ip_addr2>_ etc. are the individual IP addresses that need to be blocked
+    public class IpBlacklistFilter implements GeoServerFilter {
 
-The implementing class will be a filter that will act on blacklisted IP addresses:
+     @Override
+        public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
+                throws IOException, ServletException {
+            isBlocked = false;
+            HttpServletRequest httpRequest = (HttpServletRequest) request;
+            String incomingIp = httpRequest.getRemoteAddr();
+            if (response instanceof HttpServletResponse) {
+                HttpServletResponse httpResponse = (HttpServletResponse) response;
+                for (String ipAddress : ipAddresses) {
+                    if (ipAddress.equals(incomingIp)) {
+                        httpResponse.sendError(HttpServletResponse.SC_FORBIDDEN,
+                                "This IP has been blocked. Please contact the server administrator");
+                        isBlocked = true;
+                        break;
+                    }
+                }
+                if (!isBlocked) {
+                    chain.doFilter(request, response);
+                }
+            }
 
-{code}
-public class IpBlacklistFilter implements GeoServerFilter {
+        }
 
- `Override\
- public void doFilter (ServletRequest request, ServletResponse response,
-FilterChain chain)\
- throws IOException, ServletException {\
- isBlocked = false;\
- HttpServletRequest httpRequest = (HttpServletRequest) request;\
- String incomingIp = httpRequest.getRemoteAddr ();\
- if (response instanceof HttpServletResponse) {\
- HttpServletResponse httpResponse = (HttpServletResponse) response;\
- for (String ipAddress : ipAddresses) {\
- if (ipAddress.equals (incomingIp)) {\
- httpResponse.sendError (HttpServletResponse.SC\_FORBIDDEN,\
- “This IP has been blocked. Please contact the server administrator”);\
- isBlocked = true;\
- break;\
- }\
- }\
- if (!isBlocked) {\
- chain.doFilter (request, response);\
- }\
- }
-
-}
-
-}
-
-{code}
+    }
 
 All new functionality is covered by automated unit tests and will be
 load tested for proper behavior where relevant (IP throttling).
-
-{anchor:feedback}
 
 Feedback
 --------
@@ -312,15 +292,11 @@ Feedback
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 No backwards compatibility issues. New implementing classes will
 integrate with existing logic without affecting it.
-
-{anchor:voting}
 
 Voting
 ------
@@ -334,8 +310,6 @@ Jody Garnett:\
 Mark Leslie:\
 Rob Atkinson:\
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

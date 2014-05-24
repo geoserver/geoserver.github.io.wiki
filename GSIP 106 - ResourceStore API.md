@@ -7,10 +7,10 @@ Overview
 The JDBC config module is a great way to share configuration, except it
 missed out on configuration file management.
 
-This proposal is to {excerpt}introduce a file management
-API{excerpt}allowing JDBC config store configuration files as blobs in
-the database. File access will be streaming (as often as we can) and
-unpacked into the data directory as a last resort.
+This proposal is to introduce a file management APIallowing JDBC config
+store configuration files as blobs in the database. File access will be
+streaming (as often as we can) and unpacked into the data directory as a
+last resort.
 
 {toc:maxLevel=2}
 
@@ -27,8 +27,6 @@ This proposal is for GeoServer 2.6-beta.
 Choose one of: Under Discussion, **In Progress**, Completed, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -40,8 +38,6 @@ outside of our XStream configuration set-up used for core geoserver.
 -   Extensions such as monitor that rely on configuration files
 -   It may help community modules such as app-schema that rely on the
     file system (but specific testing is outside of scope).
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -79,8 +75,6 @@ Out of scope:
 -   It may be possible to construct a wicket UI to review “managed
     files” which will be of benefit even (even if jdbcconfig is not
     being used)
-
-{anchor:feedback}
 
 Feedback
 --------
@@ -141,8 +135,6 @@ discussion](http://osgeo-org.1560.x6.nabble.com/GeoServerExtensions-and-testing-
 \* (fixed) [GEOS–6461](http://jira.codehaus.org/browse/GEOS-6461)
 GeoServerPersister stray namespace and workspace files
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
@@ -165,8 +157,6 @@ unpack to styles/temperature.sld)\
 inconsistent fashion depending on the presence of the “data” folder.
 These methods now operate in a consistent fashion.
 
-{anchor:voting}
-
 Voting
 ------
 
@@ -180,8 +170,6 @@ Jukka Rahkonen: \
 Justin Deoliveira: +1\
 Phil Scadden: +1\
 Simone Giannecchini: +0
-
-{anchor:links}
 
 Links
 -----

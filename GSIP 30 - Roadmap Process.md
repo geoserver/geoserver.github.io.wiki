@@ -4,8 +4,8 @@ GSIP 30 - Roadmap Process
 Overview
 --------
 
-{excerpt}A proposal of a development process centered around a community
-managed road map.{excerpt}
+A proposal of a development process centered around a community managed
+road map.
 
 [Motivation|\#motivation]\
 [Proposal|\#proposal]\
@@ -25,8 +25,6 @@ n/a
 #### State
 
 Under Discussion, In Progress, **Completed**, Rejected, Deferred
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -66,8 +64,6 @@ This process gives everyone an equal say about features, not only those
 who have funding. Those organizations wishing to sponsor features must
 go through the community. And the community always has a say and must
 approve such features.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -165,22 +161,16 @@ future release\
  \* features that present some other problems and must be re-evaluated
 (taken off the road map) or assigned to a future release
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 State here any backwards compatibility issues.
-
-{anchor:voting}
 
 Voting
 ------
@@ -191,8 +181,6 @@ Justin Deoliveira: +1\
 Jody Garnett: +1\
 Saul Farber:\
 Rob Atkinson: +1
-
-{anchor:links}
 
 Links
 -----

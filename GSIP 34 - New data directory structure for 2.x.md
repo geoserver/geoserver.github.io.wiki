@@ -4,8 +4,7 @@ GSIP 34 - New data directory structure for 2.x
 Overview
 --------
 
-{excerpt}A restructuring of the geoserver data directory for the 2.x
-series.{excerpt}
+A restructuring of the geoserver data directory for the 2.x series.
 
 [Motivation|\#motivation]\
 [Proposal|\#proposal]\
@@ -25,8 +24,6 @@ Justin Deoliveira
 #### State
 
 Under Discussion, In Progress, **Completed**, Rejected, Deferred
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -51,92 +48,87 @@ directory structure which:
 1.  Better reflects the new catalog and configuration apis
 2.  Allows objects to be persisted in a granular way
 
-{anchor:proposal}
-
 Proposal
 --------
 
 The current data directory structure:\
-{code}\
-catalog.xml\
-services.xml\
-featureTypes/\
- ft1/\
- info.xml\
- title.ftl\
- description.ftl\
- ft2/\
- info.xml\
- …\
-coverages/\
- c1/\
- info.xml\
- c2/\
- info.xml\
- …\
-styles/\
- s1.sld\
- s2.sld\
- …\
-templates/\
-{code}
+
+    catalog.xml
+    services.xml
+    featureTypes/
+       ft1/
+         info.xml
+         title.ftl
+         description.ftl
+       ft2/
+         info.xml
+       ...
+    coverages/
+       c1/
+         info.xml
+       c2/
+         info.xml
+       ...
+    styles/
+       s1.sld
+       s2.sld
+       ...
+    templates/
 
 The proposed data directory structure:
 
-{code}\
-global.xml\
-logging.xml\
-wms.xml\
-wcs.xml\
-wfs.xml\
-workspaces/\
- ws1/\
- ds1/\
- datastore.xml\
- ft1/\
- featuretype.xml\
- layer.xml\
- title.ftl\
- description.ftl\
- ft2/\
- featuretype.xml\
- layer.xml\
- …\
- ds2/\
- datastore.xml\
- ft1/\
- featuretype.xml\
- layer.xml\
- …\
- ws2/\
- cs1/\
- coveragestore.xml\
- c1/\
- coverage.xml\
- layer.xml\
- …\
- cs2/\
- coveragestore.xml\
- c1/\
- coverage.xml\
- layer.xml\
- …\
-namespaces/\
- topp.xml\
- tiger.xml\
- …\
-layergroups/\
- lg1.xml\
- lg2.xml\
-styles/\
- s1.sld\
- s1.xml\
- s2.sld\
- s2.xml\
- …\
-templates/\
- …\
-{code}
+    global.xml
+    logging.xml
+    wms.xml
+    wcs.xml
+    wfs.xml
+    workspaces/
+       ws1/
+         ds1/
+           datastore.xml
+           ft1/
+             featuretype.xml
+             layer.xml
+             title.ftl
+             description.ftl
+           ft2/
+             featuretype.xml
+             layer.xml
+           ...
+         ds2/
+           datastore.xml
+           ft1/
+             featuretype.xml
+             layer.xml
+         ...
+        ws2/
+          cs1/
+            coveragestore.xml
+            c1/
+              coverage.xml
+              layer.xml
+            ...
+          cs2/
+            coveragestore.xml
+            c1/
+              coverage.xml
+              layer.xml
+          ...
+    namespaces/
+        topp.xml
+        tiger.xml
+        ...
+    layergroups/
+        lg1.xml
+        lg2.xml
+    styles/
+        s1.sld
+        s1.xml
+        s2.sld
+        s2.xml
+        ...
+    templates/
+        ...
 
 (!) Things to note:
 
@@ -203,17 +195,16 @@ templates/\
  <verboseExceptions>false</verboseExceptions>\
  <updateSequence>57</updateSequence>\
 </global>\
-{code}
 
-#### logging.xml
 
-{code:xml}\
-<logging>\
- <level>DEFAULT\_LOGGING.properties</level>\
- <location>logs/geoserver.log</location>\
- <stdOutLogging>true</stdOutLogging>\
-</logging>\
-{code}
+    h4. logging.xml
+
+    {code:xml}
+    <logging>
+      <level>DEFAULT_LOGGING.properties</level>
+      <location>logs/geoserver.log</location>
+      <stdOutLogging>true</stdOutLogging>
+    </logging>
 
 #### wfs.xml
 
@@ -264,29 +255,26 @@ GeoServer Web Feature Service
  <maxFeatures>1000000</maxFeatures>\
  <featureBounding>false</featureBounding>\
 </wfs>\
-{code}
 
-#### datastore.xml
 
-{code:xml}\
-<dataStore>\
- <name>states\_shapefile</name>\
- <enabled>true</enabled>\
- <workspace>\
- <name>topp</name>\
- </workspace>\
- <connectionParameters>\
- <namespace>\
+    h4. datastore.xml
 
-<string>[http://www.openplans.org/topp](http://www.openplans.org/topp)</string>\
- </namespace>\
- <url>\
-
-<string>[file:data/shapefiles/states.shp](file:data/shapefiles/states.shp)</string>\
- </url>\
- </connectionParameters>\
-</dataStore>\
-{code}
+    {code:xml}
+    <dataStore>
+      <name>states_shapefile</name>
+      <enabled>true</enabled>
+      <workspace>
+        <name>topp</name>
+      </workspace>
+      <connectionParameters>
+        <namespace>
+          <string>http://www.openplans.org/topp</string>
+        </namespace>
+        <url>
+          <string>file:data/shapefiles/states.shp</string>
+        </url>
+      </connectionParameters>
+    </dataStore>
 
 #### featuretype.xml
 
@@ -371,122 +359,114 @@ USA Population
  <maxFeatures>0</maxFeatures>\
  <numDecimals>0</numDecimals>\
 </featureType>\
-{code}
 
-#### coveragestore.xml
 
-{code:xml}\
-<coverageStore>\
- <name>arcGridSample</name>\
- <enabled>true</enabled>\
- <workspace>\
- <name>nurc</name>\
- </workspace>\
- <type>ArcGrid</type>\
+    h4. coveragestore.xml
 
-<url>[file:coverages/arc\_sample/precip30min.asc](file:coverages/arc_sample/precip30min.asc)</url>\
-</coverageStore>\
-{code}
+    {code:xml}
+    <coverageStore>
+      <name>arcGridSample</name>
+      <enabled>true</enabled>
+      <workspace>
+        <name>nurc</name>
+      </workspace>
+      <type>ArcGrid</type>
+      <url>file:coverages/arc_sample/precip30min.asc</url>
+    </coverageStore>
 
 #### coverage.xml
 
-{code}\
-<coverage>\
- <name>Arc*Sample</name>\
- <nativeName>Arc*Sample</nativeName>\
- <namespace>\
- <name>nurc</name>\
- </namespace>\
-
-<title>
-Global annual rainfall
-
-</title>
-<description>Global annual rainfall in ArcGrid format</description>\
- <keywords>\
- <string>WCS</string>\
- <string>arcGridSample</string>\
- <string>arcGridSample*Coverage</string>\
- </keywords>\
- <nativeCRS>GEOGCS] , \
- AUTHORITY] , \
- PRIMEM] , \
- UNIT, \
- AXIS, \
- AXIS, \
- AUTHORITY] </nativeCRS>\
- <srs>EPSG:4326</srs>\
- <nativeBoundingBox>\
- <minx>~~180.0</minx>\
- <maxx>180.0</maxx>\
- <miny>~~90.0</miny>\
- <maxy>90.0</maxy>\
- <crs>EPSG:4326</crs>\
- </nativeBoundingBox>\
- <latLonBoundingBox>\
- <minx>~~180.0</minx>\
- <maxx>180.0</maxx>\
- <miny>~~90.0</miny>\
- <maxy>90.0</maxy>\
- <crs>EPSG:4326</crs>\
- </latLonBoundingBox>\
- <enabled>true</enabled>\
- <metadata>\
- <dirName>\
- <string>arcGridSample*Arc\_Sample</string>\
- </dirName>\
- </metadata>\
- <store class="coverageStore">\
- <name>arcGridSample</name>\
- </store>\
- <nativeFormat>ArcGrid</nativeFormat>\
- <grid dimension="2">\
- <range>\
- <low>0 0</low>\
- <high>720 360</high>\
- </range>\
- <transform>\
- <scaleX>0.5</scaleX>\
- <scaleY>~~0.5</scaleY>\
- <shearX>0.0</shearX>\
- <shearX>0.0</shearX>\
- <translateX>~~179.75</translateX>\
- <translateY>89.75</translateY>\
- </transform>\
- <crs>EPSG:4326</crs>\
- </grid>\
- <supportedFormats>\
- <string>ARCGRID</string>\
- <string>ARCGRID-GZIP</string>\
- <string>GEOTIFF</string>\
- <string>PNG</string>\
- <string>GIF</string>\
- <string>TIFF</string>\
- </supportedFormats>\
- <interpolationMethods>\
- <string>nearest neighbor</string>\
- </interpolationMethods>\
- <defaultInterpolationMethod>nearest
-neighbor</defaultInterpolationMethod>\
- <dimensions>\
- <coverageDimension>\
- <name>precip30min</name>\
-
-<description>GridSampleDimension[~~9999.0,8849.000000000002]</description>\
- <range>\
- <min>~~9999.0</min>\
- <max>8849.0</max>\
- </range>\
- </coverageDimension>\
- </dimensions>\
- <requestSRS>\
- <string>EPSG:4326</string>\
- </requestSRS>\
- <responseSRS>\
- <string>EPSG:4326</string>\
- </responseSRS>\
-</coverage>\
-{code}
+    <coverage>
+      <name>Arc_Sample</name>
+      <nativeName>Arc_Sample</nativeName>
+      <namespace>
+        <name>nurc</name>
+      </namespace>
+      <title>Global annual rainfall</title>
+      <description>Global annual rainfall in ArcGrid format</description>
+      <keywords>
+        <string>WCS</string>
+        <string>arcGridSample</string>
+        <string>arcGridSample_Coverage</string>
+      </keywords>
+      <nativeCRS>GEOGCS[&quot;WGS 84&quot;, 
+      DATUM[&quot;World Geodetic System 1984&quot;, 
+        SPHEROID[&quot;WGS 84&quot;, 6378137.0, 298.257223563, AUTHORITY[&quot;EPSG&quot;,&quot;7030&quot;]] , 
+        AUTHORITY[&quot;EPSG&quot;,&quot;6326&quot;]] , 
+      PRIMEM[&quot;Greenwich&quot;, 0.0, AUTHORITY[&quot;EPSG&quot;,&quot;8901&quot;]] , 
+      UNIT[&quot;degree&quot;, 0.017453292519943295], 
+      AXIS[&quot;Geodetic longitude&quot;, EAST], 
+      AXIS[&quot;Geodetic latitude&quot;, NORTH], 
+      AUTHORITY[&quot;EPSG&quot;,&quot;4326&quot;]] </nativeCRS>
+      <srs>EPSG:4326</srs>
+      <nativeBoundingBox>
+        <minx>-180.0</minx>
+        <maxx>180.0</maxx>
+        <miny>-90.0</miny>
+        <maxy>90.0</maxy>
+        <crs>EPSG:4326</crs>
+      </nativeBoundingBox>
+      <latLonBoundingBox>
+        <minx>-180.0</minx>
+        <maxx>180.0</maxx>
+        <miny>-90.0</miny>
+        <maxy>90.0</maxy>
+        <crs>EPSG:4326</crs>
+      </latLonBoundingBox>
+      <enabled>true</enabled>
+      <metadata>
+        <dirName>
+          <string>arcGridSample_Arc_Sample</string>
+        </dirName>
+      </metadata>
+      <store class="coverageStore">
+        <name>arcGridSample</name>
+      </store>
+      <nativeFormat>ArcGrid</nativeFormat>
+      <grid dimension="2">
+        <range>
+          <low>0 0</low>
+          <high>720 360</high>
+        </range>
+        <transform>
+          <scaleX>0.5</scaleX>
+          <scaleY>-0.5</scaleY>
+          <shearX>0.0</shearX>
+          <shearX>0.0</shearX>
+          <translateX>-179.75</translateX>
+          <translateY>89.75</translateY>
+        </transform>
+        <crs>EPSG:4326</crs>
+      </grid>
+      <supportedFormats>
+        <string>ARCGRID</string>
+        <string>ARCGRID-GZIP</string>
+        <string>GEOTIFF</string>
+        <string>PNG</string>
+        <string>GIF</string>
+        <string>TIFF</string>
+      </supportedFormats>
+      <interpolationMethods>
+        <string>nearest neighbor</string>
+      </interpolationMethods>
+      <defaultInterpolationMethod>nearest neighbor</defaultInterpolationMethod>
+      <dimensions>
+        <coverageDimension>
+          <name>precip30min</name>
+          <description>GridSampleDimension[-9999.0,8849.000000000002]</description>
+          <range>
+            <min>-9999.0</min>
+            <max>8849.0</max>
+          </range>
+        </coverageDimension>
+      </dimensions>
+      <requestSRS>
+        <string>EPSG:4326</string>
+      </requestSRS>
+      <responseSRS>
+        <string>EPSG:4326</string>
+      </responseSRS>
+    </coverage>
 
 #### layer.xml
 
@@ -515,8 +495,8 @@ neighbor</defaultInterpolationMethod>\
  </resource>\
  <enabled>true</enabled>\
 </layer>\
-{code}
 
+<pre>
 ### Persisting with events
 
 As mentioned above, in GeoServer 1.x persisting a single change means
@@ -555,12 +535,8 @@ interface for importing old style data directories. Doing so is
 relatively simple and simply involves reusing the same classes used to
 do the import automatically on startup.
 
-{anchor:feedback}
-
 Feedback
 --------
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -569,8 +545,6 @@ This is a new data directory structure. However it has generally been
 known and accepted that come 2.x data directory structure will change.
 That said the old style data directories will still be support as an
 “import”.
-
-{anchor:voting}
 
 Voting
 ------
@@ -581,8 +555,6 @@ Justin Deoliveira: +1\
 Jody Garnett: +1\
 Saul Farber:\
 Rob Atkinson: +1
-
-{anchor:links}
 
 Links
 -----

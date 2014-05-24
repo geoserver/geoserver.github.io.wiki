@@ -4,8 +4,7 @@ GSIP 57 - Improving GeoServer authorization framework
 Overview
 --------
 
-{excerpt}Adding support for data filtering in GeoServer security
-framework{excerpt}
+Adding support for data filtering in GeoServer security framework
 
 {toc:maxLevel=2}
 
@@ -21,8 +20,6 @@ TBD, tentatively 2.1.0 or 2.1.1
 
 Choose one of: Under Discussion, In Progress, **Completed**, Rejected,
 Deferred
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -40,8 +37,6 @@ parts of a layer, or to certain attributes of it.\
 The proposal introduces a new interface, ResourceAccessManager, that the
 GeoServer security subsystem can query to get more granular information
 about data access rules.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -103,8 +98,7 @@ public static class WMSLimits extends AccessLimits {\
 
 }
 
-{code}
-
+<pre>
 Comparisons with the old DataAccessManager:\
 \* there is no workspace specific call, that is unecessary as the
 workspace is always available as part of the layer/resource definition\
@@ -165,15 +159,11 @@ for adding the often requested per layer and per attribute security,
 allowing to perform such upgrade at a reduced effort, and to plug in
 separate security implementations such as GeoXACML.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -184,22 +174,19 @@ new interface via a wrapper. \
 So the existing authorization code, as well as any other implementation
 of DataAccessManager, will keep on working unaltered.
 
-{anchor:voting}
-
 Voting
 ------
 
-Andrea Aime: \\+1\
-Alessio Fabiani: \\+0\
-Simone Giannecchini: \\+0\
+Andrea Aime: +1\
+Alessio Fabiani: +0\
+Simone Giannecchini: +0\
 Ben Caradoc Davies: \
-Jody Garnett: \\+1\
-Mark Leslie: \\+1\
+Jody Garnett: +1\
+Mark Leslie: +1\
 Rob Atkinson: \
 Justin Deoliveira:\
 Gabriel Roldan: \
-Chris Holmes: \\+1\
-{anchor:links}
+Chris Holmes: +1
 
 Links
 -----

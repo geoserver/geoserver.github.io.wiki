@@ -1,7 +1,7 @@
 GSIP 25 - New Documentation Framework
 =====================================
 
-{excerpt}Formalizing GeoServer documentation process and tools{excerpt}
+Formalizing GeoServer documentation process and tools
 
 Overview
 ========
@@ -29,8 +29,6 @@ State
 
 Accepted
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -57,8 +55,6 @@ doing diffs is difficult.
 
 And there are various others. To put it simply Confluence was not
 designed to be a document publishing system.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -105,19 +101,13 @@ And more. Basically the plan is to have all “manual” like documentation
 managed with Sphinx. This includes the user guide and the developer
 guide.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 Please enter in any any comments and suggestions.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
-
-{anchor:voting}
 
 Voting
 ------
@@ -128,5 +118,3 @@ Justin Deoliveira: +1\
 Simone Giannecchini: +1\
 Jody Garnett:\
 Rob Atkinson:
-
-{anchor:links}

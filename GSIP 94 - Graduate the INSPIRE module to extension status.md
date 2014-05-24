@@ -4,7 +4,7 @@ GSIP 94 - Graduate the INSPIRE module to extension status
 Overview
 --------
 
-{excerpt}Promoto the INSPIRE community module to extension{excerpt}
+Promoto the INSPIRE community module to extension
 
 {toc:maxLevel=2}
 
@@ -20,8 +20,6 @@ GeoServer 2.3.2
 
 Choose one of: Under Discussion, In Progress, **Completed**, Rejected,
 Deferred
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -47,22 +45,16 @@ available](http://docs.geoserver.org/stable/en/user/community/inspire/index.html
 \* **The maintainer has signed the GeoServer contributor Agreement**:
 yep
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 Being an extension, there are no backwards compatibility issues.
-
-{anchor:voting}
 
 Voting
 ------
@@ -77,8 +69,6 @@ Jukka Rahkonen: +1\
 Justin Deoliveira: \
 Phil Scadden: +1\
 Simone Giannecchini: +1
-
-{anchor:links}
 
 Links
 -----

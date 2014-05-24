@@ -4,10 +4,10 @@ GSIP 91 - Enhance authentication filter chain configuration
 Overview
 --------
 
-{excerpt}Enhance the filter chain configuration to cover common
-configuration uses cases. This GSIP is motivated by the security
-elements offered by the J2EE web.xml file.\
-{excerpt}\
+Enhance the filter chain configuration to cover common configuration
+uses cases. This GSIP is motivated by the security elements offered by
+the J2EE web.xml file.
+
 {toc:maxLevel=2}
 
 #### Proposed By
@@ -22,8 +22,6 @@ elements offered by the J2EE web.xml file.\
 
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -44,8 +42,6 @@ Chains needed (the order is important):
 -   {{/rest/**\\**}} (GET,POST)
 -   {{/rest/**\\** (\\\*y)}} , SSL required
 
-{anchor:proposal}
-
 Proposal
 --------
 
@@ -58,22 +54,16 @@ methods\
 
 All enhancments are configureable using the Admin GUI.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 State here any backwards compatibility issues.
-
-{anchor:voting}
 
 Voting
 ------
@@ -88,8 +78,6 @@ Jukka Rahkonen: \
 Justin Deoliveira: \
 Phil Scadden: \
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

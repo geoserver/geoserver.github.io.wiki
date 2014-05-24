@@ -4,9 +4,9 @@ GSIP 113 - ResourceAccessManager to Build Security Filter
 Overview
 --------
 
-{excerpt}Add methods to ResourceAccessManager and CatalogFilter to allow
-them to build the filter currently built by SecureCatalogImpl.\
-{excerpt}\
+Add methods to ResourceAccessManager and CatalogFilter to allow them to
+build the filter currently built by SecureCatalogImpl.
+
 {toc:maxLevel=2}
 
 #### Proposed By
@@ -21,8 +21,6 @@ Kevin Smith
 
 Under Discussion
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -33,17 +31,13 @@ ResourceAccessManager which determines which objects need to be
 filtered, allows for well known filters to be used when it is possible
 to do so.
 
-{anchor:proposal}
-
 Proposal
 --------
 
 The following method would be added to ResourceAccessManager
 
-{code}\
-Filter ResourceAccessManager.getSecurityFilter (Authentication user,
-Class<? extends CatalogInfo\> clazz)\
-{code}\
+    Filter ResourceAccessManager.getSecurityFilter(Authentication user, Class<? extends CatalogInfo> clazz)
+
 This would return a Filter which when applied to a CatalogInfo would
 remove it if the getAccessLimits would have hidden it by returning an
 AccessLimits that specified that the user can’t read it, and that
@@ -58,11 +52,7 @@ objects.&nbsp; Extending that interface in the same way would allow
 CatalogFilterAccessManager to build well known filters if all of its
 CatalogFilters produce well known filters.
 
-{code}\
-Filter CatalogFilter.getSecurityFilter (Class<? extends CatalogInfo\>
-clazz)\
-{code}\
-{anchor:feedback}
+    Filter CatalogFilter.getSecurityFilter(Class<? extends CatalogInfo> clazz)
 
 Feedback
 --------
@@ -79,42 +69,35 @@ Examples
 AllowAllResourceAccessManager which just allows access to everything
 would have a getSecurityFilter like this
 
-{code}\
-public Filter getSecurityFilter (Authentication user, Class clazz) {\
-    return Predicates.allowAll ();\
-}\
-{code}\
+    public Filter getSecurityFilter(Authentication user, Class clazz) {
+        return Predicates.allowAll();
+    }
+
 While WorkspaceCatalogFilter which hides one specific workspace might
 have a getSecurityFilter like this:
 
-{code}\
-public Filter getSecurityFilter (Class clazz) {\
-    if (WorkspaceInfo.class.isAssignableFrom (clazz)) {\
-        return Predicates.not (Predicates.equals (“id”, workspace.getId
-()));    } else {\
-        return Predicates.not (Predicates.equals (“workspace.id”,
-workspace.getId ()));    \
-  }\
-}\
-{code}\
+    public Filter getSecurityFilter(Class clazz) {
+        if(WorkspaceInfo.class.isAssignableFrom(clazz)) {
+            return Predicates.not(Predicates.equals("id", workspace.getId()));      } else {
+            return Predicates.not(Predicates.equals("workspace.id", workspace.getId()));    
+        }
+    }
+
 By implementing the methods on AbstractResourceAccessManager and
 AbstractCatalog the “old way” any class extending them will be
 automatically compatible, and if well known filters are only sometimes
 possible, implementations can use the default as a fallback as in this
 example from DataAccessManagerAdapter.\
-{code}\
-`SuppressWarnings("deprecation")
-`Override\
-public Filter getSecurityFilter (Authentication user, Class clazz) {\
- if (delegate.getMode ()==CatalogMode.CHALLENGE)\
-    // If we’re in CHALLENGE mode, everything should be
-visible           \
- return Predicates.acceptAll ();\
-    else\
-        return super.toFilter (user, clazz);\
-}\
-{code}\
-{anchor:backwardscompatibility}
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public Filter getSecurityFilter(Authentication user, Class clazz) {
+        if(delegate.getMode()==CatalogMode.CHALLENGE)
+        // If we're in CHALLENGE mode, everything should be visible           
+            return Predicates.acceptAll();
+        else
+            return super.toFilter(user, clazz);
+    }
 
 Backwards Compatibility
 -----------------------
@@ -122,23 +105,19 @@ Backwards Compatibility
 This adds new methods to interfaces used as public extension
 points.&nbsp;&nbsp; GeoFence and GeoShield use these extension points.
 
-{anchor:voting}
-
 Voting
 ------
 
-Alessio Fabiani: \\+1\
-Andrea Aime: \\+1\
+Alessio Fabiani: +1\
+Andrea Aime: +1\
 Ben Caradoc Davies:\
 Christian Mueller:\
-Gabriel Roldan: \\+1\
-Jody Garnett: \\+1\
+Gabriel Roldan: +1\
+Jody Garnett: +1\
 Jukka Rahkonen:\
 Justin Deoliveira: +1\
 Phil Scadden:\
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

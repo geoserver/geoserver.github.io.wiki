@@ -4,8 +4,8 @@ GSIP 48 - Parametric SQL views in GeoServer
 Overview
 --------
 
-{excerpt}Allow GeoServer to use a raw, parametric SQL statement as a
-data source for WFS/WMS{excerpt}
+Allow GeoServer to use a raw, parametric SQL statement as a data source
+for WFS/WMS
 
 {toc:maxLevel=2}
 
@@ -22,8 +22,6 @@ The release that this proposal will be implemented for release 2.1.0
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -36,8 +34,6 @@ view definitions)\
 - it is not possible to make the source dynamic in terms of what its
 filtering, it’s not possible to leverage native filtering abilities of
 the data source
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -132,22 +128,19 @@ STATE*NAME LIKE ‘M%’</sql>\
  <maxFeatures>0</maxFeatures>\
  <numDecimals>0</numDecimals>\
 </featureType>\
-{code}
 
-- the rest configuration should be able to handle sql views out of the
-box using the above xml syntax
 
-#### Parametric workflow
+    - the rest configuration should be able to handle sql views out of the box using the above xml syntax
 
-A parametric sql query will have %param% markers inside of it that need
-to be replaced with actual values. It will look something like:
+    h4. Parametric workflow
 
-{code:sql}\
-select a, b, c\
-from t1 inner join t2 on t1.id = t2.fk\
-where t1.class = ‘%class%’\
-%extra\_condition%\
-{code}
+    A parametric sql query will have %param% markers inside of it that need to be replaced with actual values. It will look something like:
+
+    {code:sql}
+    select a, b, c
+    from t1 inner join t2 on t1.id = t2.fk
+    where t1.class = '%class%'
+    %extra_condition%
 
 Each parameter needs to be explicitly declared in the sql view
 definition along with:\
@@ -167,16 +160,11 @@ Passing parameters to the views from a GetMap request will use a new
 "view*params" parameter which the same structure as format*options and
 env. For the above query passing down the parameters will look like:
 
-{code}\
-http://host:port/geoserver/wms?…&request=GetMap&view*params"=class:vertebrate;extra*condition=’value’%20and%20attr2%20in%20
-(1,2,3) \
-{code}
+    http://host:port/geoserver/wms?...&request=GetMap&view_params"=class:vertebrate;extra_condition='value'%20and%20attr2%20in%20(1,2,3) 
 
 The documentation will make it very clear that allowing to pass full sql
 constructs like in the example opens up opportunities for sql injection
 attacks.
-
-{anchor:feedback}
 
 Feedback
 --------
@@ -184,28 +172,22 @@ Feedback
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 State here any backwards compatibility issues.
 
-{anchor:voting}
-
 Voting
 ------
 
-- Alessio Fabiani \\+1\
-- Andrea Aime \\+1\
+- Alessio Fabiani +1\
+- Andrea Aime +1\
 - Chris Holmes (Chair)\
-- Jody Garnett \\+1\
-- Rob Atkinson \\+1\
+- Jody Garnett +1\
+- Rob Atkinson +1\
 - Simone Giannecchini\
-- Ben Caradoc-Davies \\+1\
+- Ben Caradoc-Davies +1\
 - Mark Leslie
-
-{anchor:links}
 
 Links
 -----

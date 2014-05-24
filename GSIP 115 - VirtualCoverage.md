@@ -4,10 +4,10 @@ GSIP 115 - VirtualCoverage
 Overview
 --------
 
-{excerpt}Allow configuring a VirtualCoverage built on top of different
-coverages from a store. Original coverages will be exposed as different
-bands of the same new Virtual Coverage\
-{excerpt}\
+Allow configuring a VirtualCoverage built on top of different coverages
+from a store. Original coverages will be exposed as different bands of
+the same new Virtual Coverage
+
 {toc:maxLevel=2}
 
 #### Proposed By
@@ -22,8 +22,6 @@ bands of the same new Virtual Coverage\
 
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -45,8 +43,6 @@ Direction).\
 instance, 12 channels exposed as 12 different coverages, in some cases)
 on top of which we would like to define a “Vegetation” coverage made of
 channels \#3,\#2,\#1.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -94,8 +90,6 @@ similar to what is available for Feature sources where the ResourcePool
 looks for a VirtualTable definition as part of the FeatureTypeInfo
 metadata object.
 
-{anchor:Future evolutions}
-
 ### Future evolutions
 
 Future improvements would relax some constraints (as an instance, the
@@ -110,22 +104,16 @@ As an instance, an RGB VirtualCoverage may be defined as\
 \* G = SQRT (Channel3 \^ 2 + Channel4 \^ 2),\
 \* B = Channel5 - 1/2 Channel6
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 A new capability will be added. No backwards compatibility issues.
-
-{anchor:voting}
 
 Voting
 ------
@@ -140,8 +128,6 @@ Jukka Rahkonen:\
 Justin Deoliveira:\
 Phil Scadden:\
 Simone Giannecchini: +1
-
-{anchor:links}
 
 Links
 -----

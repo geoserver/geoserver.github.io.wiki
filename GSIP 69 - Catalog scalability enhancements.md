@@ -4,9 +4,8 @@ GSIP 69 - Catalog scalability enhancements
 Overview
 --------
 
-{excerpt}Improved vertical scalability of Catalog resources (i.e. being
-able to efficiently manage hundreds of thousands of layers, styles,
-etc).{excerpt}
+Improved vertical scalability of Catalog resources (i.e. being able to
+efficiently manage hundreds of thousands of layers, styles, etc).
 
 {toc:maxLevel=2}
 
@@ -21,8 +20,6 @@ GeoServer 2.3.x master branch.
 #### State
 
 Under Discussion, In Progress, **Completed**, Rejected, Deferred
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -82,16 +79,12 @@ said, this proposal also doesn’t forbid Catalog/Config backend
 implementations to allow for applications outside GeoServer to directly
 edit the configuration objects.
 
-{anchor:use\_cases}
-
 Use Case Drivers
 ----------------
 
 {excerpt-include:GSIP 69 - Use Cases|nopanel=true}
 
 Check the [GSIP 69 - Use Cases] page for further detail.
-
-{anchor:requirements}
 
 Requirements
 ------------
@@ -119,8 +112,6 @@ proposal:
 9.  **Leverage sub-system cohesion**: Shall introduce no external
     dependencies at the API level.
 
-{anchor:api}
-
 Proposed Catalog API extensions
 -------------------------------
 
@@ -130,8 +121,6 @@ Proposal] page for further detail.\
 {quote}
 
 {excerpt-include:GSIP 69 - API Proposal|nopanel=true}
-
-{anchor:api\_validation}
 
 API Validation
 --------------
@@ -166,83 +155,71 @@ This is so to minimize the maintenance costs while the Catalog and
 configuration object model evolves, hence having to maintain only the
 XStream persistence code for both the on-disk and database back ends.
 
-{anchor:adoption\_guidelines}
-
 API Adoption Guidelines
 -----------------------
 
 \# If you need to get a count of Catalog objects, use the {{count}}
 method instead of {{getXXX ().size ()}}:\
-{code}\
- int allLayers = catalog.count (LayerInfo.class, Predicates.acceptAll
-());\
- int workspaceLayers = catalog.count (LayerInfo.class, Predicates.equal
-(“resource.workspace.id”, workspaceId);\
-{code}\
+
+     int allLayers = catalog.count(LayerInfo.class, Predicates.acceptAll());
+     int workspaceLayers = catalog.count(LayerInfo.class, Predicates.equal("resource.workspace.id", workspaceId);
+
 \# If only a subset of objects is needed, consider using a {{Filter}}
 instead of in-process filtering:\
-{code}\
- //BAD:\
- for (LayerInfo layer : catalog.getLayers ()){\
- if (“topp”.equals (layer.getResource ().getStore ().getWorkspace
-().getName ()){\
- //do something with layer\
- }\
- }\
- //GOOD:\
- Filter filter = Predicates.equal (“resource.store.workspace.name”,
-“topp”);\
- Iterator<LayerInfo> layers = catalog.list (LayerInfo.class, filter);\
- try{\
- LayerInfo layer;\
- while (layers.hasNext ()){\
- layer = layers.next ();\
- // do something with layer\
- }\
-}finally{\
- CloseableIteratorAdapter.close (layers);\
-}\
-{code}\
-\# Push sorting to the backend:\
-{code}\
- //BAD:\
- List<StyleInfo> styles = new ArrayList<StyleInfo>(catalog.getStyles
-());\
- Comparator<StyleInfo> comparator = new Comparator<StyleInfo>{\
- @Override\
- public int compare (StyleInfo s1, StyleInfo s2){\
- return s1.getName ().compareTo (s2.getName ());\
- }\
- } \
- Collections.sort (styles);
 
-//GOOD:\
- boolean ascending = true;\
- SortBy sortOrder = Predicates.sortBy (“name”, ascending);\
- Iterator<StyleInfo> styles = catalog.list (StyleInfo.class, acceptAll
-(), null, null, sortOrder);\
-{code}\
+     //BAD:
+     for(LayerInfo layer : catalog.getLayers()){
+      if("topp".equals(layer.getResource().getStore().getWorkspace().getName()){
+        //do something with layer
+      }
+     }
+     //GOOD:
+     Filter filter = Predicates.equal("resource.store.workspace.name", "topp");
+     Iterator<LayerInfo> layers = catalog.list(LayerInfo.class, filter);
+     try{
+       LayerInfo layer;
+       while(layers.hasNext()){
+         layer = layers.next();
+         // do something with layer
+       }
+    }finally{
+      CloseableIteratorAdapter.close(layers);
+    }
+
+\# Push sorting to the backend:\
+
+     //BAD:
+     List<StyleInfo> styles = new ArrayList<StyleInfo>(catalog.getStyles());
+     Comparator<StyleInfo> comparator = new Comparator<StyleInfo>{
+      @Override
+      public int compare(StyleInfo s1, StyleInfo s2){
+        return s1.getName().compareTo(s2.getName());
+      }
+     } 
+     Collections.sort(styles);
+
+     //GOOD:
+     boolean ascending = true;
+     SortBy sortOrder = Predicates.sortBy("name", ascending);
+     Iterator<StyleInfo> styles = catalog.list(StyleInfo.class, acceptAll(), null, null, sortOrder);
+
 \# Use catalog backend’s paging, even if what you really want is a List
 and not an Iterator:\
-{code}\
- int startIndex = 50;\
- int pageSize = 25;\
- //BAD:\
- List<LayerInfo> layers = catalog.getLayers ();\
- List<LayerInfo> page = layers.subList (startIndex, startIndex +
-pageSize);
 
-//GOOD:\
- Iterator<LayerInfo> pageIterator = catalog.list (LayerInfo.class,
-acceptAll (), startIndex, pageSize, null);\
- List<LayerInfo> page;\
- try{\
- page = com.google.common.collect.Lists.newArrayList (pageIterator);\
- }finally{\
- CloseableIteratorAdapter.close (pageIterator);\
- }\
-{code}\
-{anchor:feedback}
+     int startIndex = 50;
+     int pageSize = 25;
+     //BAD:
+     List<LayerInfo> layers = catalog.getLayers();
+     List<LayerInfo> page = layers.subList(startIndex, startIndex + pageSize);
+
+     //GOOD:
+     Iterator<LayerInfo> pageIterator = catalog.list(LayerInfo.class, acceptAll(), startIndex, pageSize, null);
+     List<LayerInfo> page;
+     try{
+      page = com.google.common.collect.Lists.newArrayList(pageIterator);
+     }finally{
+       CloseableIteratorAdapter.close(pageIterator);
+     }
 
 Feedback
 --------
@@ -250,16 +227,12 @@ Feedback
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 Backwards compatibility is preserved since the API changes are additive
 only. All existing code using the current API will keep working
 untouched.
-
-{anchor:voting}
 
 Voting
 ------
@@ -271,8 +244,6 @@ Gabriel Roldan: +1\
 Justin Deoliveira: +1\
 Jody Garnett: +1\
 Simone Giannecchini: +1
-
-{anchor:links}
 
 Links
 -----

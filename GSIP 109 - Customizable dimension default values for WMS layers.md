@@ -4,9 +4,9 @@ GSIP 109 - Customizable dimension default values for WMS layers
 Overview
 --------
 
-{excerpt}Add support for user-controlled default values for layer
-dimensions. Also fixes the unexpected “current” default values for times
-in the future.{excerpt}
+Add support for user-controlled default values for layer dimensions.
+Also fixes the unexpected “current” default values for times in the
+future.
 
 {toc:maxLevel=2}
 
@@ -22,8 +22,6 @@ Ilkka Rinne
 
 Choose one of: Under Discussion, In Progress, **Completed**, Rejected,
 Deferred
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -65,8 +63,6 @@ to expose the resolved default value for each dimension to the users of
 the service. This proposal exposes the resolved default values to the
 WMS capabilities documents according to the OGC WMS specifications also
 when the default value is not “current”.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -155,16 +151,12 @@ added to the Geotools master with commit
 for English, I’d suppose it needs native speakers to translate the new
 properties for the rest of the supported languages.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 Any feedback is highly appreciated. The majority of the discussion
 should be kept in the developer list to keep all the interested parties
 in the loop.
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -186,8 +178,6 @@ dimension default values into 2.4.x branch without the possibility of
 user-defined default value settings. This would still fix the original
 issue of selecting the time furtherest in the future for “current” time.
 
-{anchor:voting}
-
 Voting
 ------
 
@@ -201,8 +191,6 @@ Jukka Rahkonen: +1+1\
 Justin Deoliveira:\
 Phil Scadden: +1+1\
 Simone Giannecchini: +1
-
-{anchor:links}
 
 Links
 -----

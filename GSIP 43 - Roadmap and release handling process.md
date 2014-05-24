@@ -4,10 +4,9 @@ GSIP 43 - Roadmap and release handling process
 Overview
 --------
 
-{excerpt}A proposal for long and short term roadmap process and its
-relationship with releases and testing. Builds son top of the [GSIP 30 -
-Roadmap Process|GSIP 30] experience and tries to improve over it.
-{excerpt}
+A proposal for long and short term roadmap process and its relationship
+with releases and testing. Builds son top of the [GSIP 30 - Roadmap
+Process|GSIP 30] experience and tries to improve over it.
 
 {toc:maxLevel=2}
 
@@ -28,8 +27,6 @@ Deferred
 Never completed, and much of what it tried to accomplished has been
 iteratively improved.
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -42,8 +39,6 @@ where GeoServer is headed.
 Compared to GSIP 30 this iteration suggest a different presentation of
 the roadmap and works a bit more on the details and responsibilities of
 the involved parties.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -151,22 +146,16 @@ thoroughly, feedback will be gathered, and if major show stoppers pop
 up, another release will be made, weekly, until no more issues are
 found. The last RC released this way will be re-released as final.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 State here any backwards compatibility issues.
-
-{anchor:voting}
 
 Voting
 ------
@@ -177,8 +166,6 @@ Justin Deoliveira:\
 Jody Garnett:\
 Simone Giannecchini:\
 Rob Atkinson:
-
-{anchor:links}
 
 Links
 -----

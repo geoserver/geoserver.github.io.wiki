@@ -4,8 +4,8 @@ GSIP 21 - KML Vector Transformer Refactoring
 Overview
 --------
 
-{excerpt}Clean up KMLVectorTransformer before it becomes more
-unmanageable than it already is.{excerpt}\
+Clean up KMLVectorTransformer before it becomes more unmanageable than
+it already is.\
 [Motivation|\#motivation]\
 [Proposal|\#proposal]\
 [Backwards Compatability|\#backwardscompatibility]\
@@ -23,8 +23,6 @@ unmanageable than it already is.{excerpt}\
 
 Under Discussion
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -35,8 +33,6 @@ even creating the potential for plugins to customize the KML
 output.&nbsp; This proposal is really a conglomeration of several
 suggestions for changes to be made to KMLVectorTransformer which can be
 implemented incrementally.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -73,33 +69,31 @@ elements, would allow easier browsing for endusers by dividing the KML
 treeview up by some salient attribute of the data (ie, the treeview
 would have sections for major roads, minor roads, bike lanes, and duck
 crossings).&nbsp; A KMLClassifier interface could be defined as:\
-{code}\
-/**\*\
-** The KMLClassifier interface should be implemented by classes that
-wish to provide extra\
- \* organizational divisions to a KML map.\
- **/\
-public interface KMLClassifier {\
- /**\*\
- \* Return the name of this classification strategy. This will be
-matched, case-insensitive, when\
- \* looking for a strategy based on user specification.\
- **/\
- public String getName method should return some set of attributes by
-which to sort the data.\
-**/\
- public SortBy[] getSortBy (WMSMapRequest request, MapLayerInfo layer);
 
-/**\*\
-** The terminate () method will be called for each feature in the order
-of their insertion into the map,\
- \* which will follow the sort order dictated by getSortBy (). This
-method should return true when its\
- \* argument is the first feature of a new Document within the KML.\
- \*/\
- public boolean terminate (SimpleFeature f);\
-}\
-{code}\
+    /**
+     * The KMLClassifier interface should be implemented by classes that wish to provide extra
+     * organizational divisions to a KML map.
+     */
+    public interface KMLClassifier {
+      /**
+       * Return the name of this classification strategy.  This will be matched, case-insensitive, when
+       * looking for a strategy based on user specification.
+       */
+      public String getName();
+
+      /**
+       * The getSortBy() method should return some set of attributes by which to sort the data.
+       */
+      public SortBy[] getSortBy(WMSMapRequest request, MapLayerInfo layer);
+
+      /**
+       * The terminate() method will be called for each feature in the order of their insertion into the map,
+       * which will follow the sort order dictated by getSortBy().  This method should return true when its
+       * argument is the first feature of a new Document within the KML.
+       */
+      public boolean terminate(SimpleFeature f);
+    }
+
 Classifiers could then be registered via spring and automagically
 inserted by plugins.&nbsp; A format\_option like: “classifyOn:discrete”
 could specify to classify data such that all categories contain the same
@@ -110,18 +104,16 @@ value of some attribute, etc.
 Rather than the current placemark encoding technique of having a single
 method that simply hardcodes the set of information that goes into a
 placemark, we could create an interface like so:\
-{code}\
-public interface KMLPlacemarkListener {\
- /**\*\
-** Add content to a KML Placemark.\
- \*
-`param translator the TranslatorSupport instance that is writing the XML for the KML document
-     * `param f the feature being represented in the placemark\
- \*/\
- public void addContent (TranslatorSupport translator, SimpleFeature
-f);\
-}\
-{code}\
+
+    public interface KMLPlacemarkListener {
+        /**
+         * Add content to a KML Placemark.
+         * @param translator the TranslatorSupport instance that is writing the XML for the KML document
+         * @param f the feature being represented in the placemark
+         */
+        public void addContent(TranslatorSupport translator, SimpleFeature f);
+    }
+
 The vector transformer could find all implementations of this interface
 in the application context when rendering a KML document, or we could
 allow a format\_option like placemarkContents:style,geometry,atom (ie, a
@@ -135,18 +127,15 @@ add extra elements to the Document node as well.&nbsp; A similar
 approach to that proposed for Placemark elements could be taken, with
 the interface looking like:\
 \\\\\
-{code}\
-public interface KMLDocumentListener {\
- /**\*\
-** Add content to a KML Document.\
- \*
-`param translator the TranslatorSupport instance that is writing the XML for the KML document
-     * `param layer the configuration object for the layer\
- \*/\
- public void addContent (TranslatorSupport translator, MapLayerInfo
-layer);\
-}\
-{code}
+
+    public interface KMLDocumentListener {
+        /**
+         * Add content to a KML Document.
+         * @param translator the TranslatorSupport instance that is writing the XML for the KML document
+         * @param layer the configuration object for the layer
+         */
+        public void addContent(TranslatorSupport translator, MapLayerInfo layer);
+    }
 
 #### Extension Point: Content Filters
 
@@ -160,15 +149,11 @@ RegionatingStrategy can be seen at
 .&nbsp;&nbsp; Again, by adding a format\_option and a name attribute for
 content filters, these could be specified at runtime by end-users.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -183,8 +168,6 @@ functionality will remain the same aside from any format\_options
 added.&nbsp; Any such options will retain a default that is identical to
 the previous behavior.
 
-{anchor:voting}
-
 Voting
 ------
 
@@ -194,8 +177,6 @@ Justin Deoliveira:\
 Jody Garnett:\
 Saul Farber:\
 Rob Atkinson:
-
-{anchor:links}
 
 Links
 -----

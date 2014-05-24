@@ -4,8 +4,7 @@ GSIP 26 - New GeoServer Branding
 Overview
 --------
 
-{excerpt}Proposal for new branding - primarily logo, font and color
-scheme{excerpt}\
+Proposal for new branding - primarily logo, font and color scheme\
 [Motivation|\#motivation]\
 [Proposal|\#proposal]\
 [Backwards Compatability|\#backwardscompatibility]\
@@ -26,8 +25,6 @@ scheme, on 1.7.x and 2.0.x, when ready
 
 Accepted.
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -41,8 +38,6 @@ else that may make sense. We could decide to keep the old logo, or to
 entertain other proposals, but no matter what I think it makes sense to
 spend some energy on promoting a logo and brand, establishing a stronger
 visual identity.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -59,22 +54,16 @@ etc.)
 
 The new proposed assets can be found at: [GeoServer Branding]
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 None
-
-{anchor:voting}
 
 Voting
 ------
@@ -85,8 +74,6 @@ Voting
 -   Simone Giannecchini +1
 -   Rob Atkinson +1
 -   Chris Holmes +1
-
-{anchor:links}
 
 Links
 -----

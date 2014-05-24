@@ -4,11 +4,11 @@ GSIP 27 - Long freeze handling procedures
 Overview
 --------
 
-{excerpt}For every major release we have a long running freeze period
-that prevents every activity on the stable branch for a long period,
-making it harder development on the same branch. This needs to be
-addressed to allow small features and non critical bug fixes to be
-attended without un-nedeeded delays{excerpt}\
+For every major release we have a long running freeze period that
+prevents every activity on the stable branch for a long period, making
+it harder development on the same branch. This needs to be addressed to
+allow small features and non critical bug fixes to be attended without
+un-nedeeded delays\
 [Motivation|\#motivation]\
 [Proposal|\#proposal]\
 [Backwards Compatability|\#backwardscompatibility]\
@@ -29,14 +29,10 @@ The release that this proposal will be implemented for.
 Choose one of: Under Discussion, In Progress, Completed, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
 Explain in decent detail why you are putting forth the proposal.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -73,8 +69,6 @@ immediately ported to a.b.x and trunk.\
 and small new features\
 - when the a.b.0 final release is made, the rc branch is closed
 
-{anchor:feedback}
-
 Feedback
 --------
 
@@ -93,14 +87,10 @@ Feedback
     stability of core modules are accepted. Example of such new features
     are new output formats, new services, new restlets.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 No backwards compatibility issues
-
-{anchor:voting}
 
 Voting
 ------

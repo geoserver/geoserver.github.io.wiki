@@ -4,8 +4,8 @@ GSIP 12 - Mock Test Support
 Overview
 --------
 
-{excerpt}Provide base classes which make it trivial to develop unit
-tests based on a “mock” GeoServer setup.{excerpt}
+Provide base classes which make it trivial to develop unit tests based
+on a “mock” GeoServer setup.
 
 #### Proposed By
 
@@ -52,50 +52,49 @@ Develop base classes which create a mock geoserver instance and make it
 available to test cases. Such base classes would provide the following:
 
 \# API which allows tests to simulate requests from a client. Example:\
-{code}\
-public class GetFeatureMockTest extends GeoServerMockTest {
 
-public void testGet () {\
- //execute a mock GetFeature “get” request\
- String request = “request=GetFeature&typeName=topp:states&….”;\
- org.w3c.dom.Document response = getAsDOM ( request );
+    public class GetFeatureMockTest extends GeoServerMockTest {
 
-//make assertions\
- …\
- }
+      public void testGet() {
+        //execute a mock GetFeature "get" request
+        String request = "request=GetFeature&typeName=topp:states&....";
+        org.w3c.dom.Document response = getAsDOM( request );
 
-public void testPost () {\
- //execute a mock GetFeature “post” request\
- String request = \
- “<wfs:GetFeature typeName="topp:states"/>”;\
- org.w3c.dom.Document response = postAsDOM ( request );
+        //make assertions
+        ...
+      }
 
-//make assertions\
- …\
- }\
-}\
-{code}\
+      public void testPost() {
+         //execute a mock GetFeature "post" request
+         String request = 
+           "<wfs:GetFeature typeName="topp:states"/>";
+         org.w3c.dom.Document response = postAsDOM( request );
+
+         //make assertions
+         ...
+      }
+    }
+
 \# Provide an instance of the spring context which is used in a live
 GeoServer instance, and access to the components inside of it. Example:\
-{code}\
-public class DataTest extends GeoServerMockTest {
 
-public void testData () {\
- //get the “data” component / bean\
- Data data = (Data) context.getBean ( “data” );
+    public class DataTest extends GeoServerMockTest {
 
-//make assertions\
- }
+      public void testData() {
+         //get the "data" component / bean
+         Data data = (Data) context.getBean( "data" );
 
-public void testGeoServer () {\
- //get the “GeoServer” component / bean\
- GeoServer geoServer = (GeoServer) context.getBean ( “geoServer” );
+         //make assertions
+      }
 
-//make assertions\
- …\
- }\
-}\
-{code}
+      public void testGeoServer() {
+         //get the "GeoServer" component / bean
+         GeoServer geoServer = (GeoServer) context.getBean( "geoServer" );
+
+         //make assertions
+         ...
+      }
+    }
 
 Implementation
 --------------

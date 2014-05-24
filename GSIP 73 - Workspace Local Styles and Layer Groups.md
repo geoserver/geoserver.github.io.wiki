@@ -4,7 +4,7 @@ GSIP 73 - Workspace Local Styles and Layer Groups
 Overview
 --------
 
-{excerpt}Storing styles and layer groups under a workspace.{excerpt}
+Storing styles and layer groups under a workspace.
 
 {toc:maxLevel=2}
 
@@ -20,8 +20,6 @@ Justin Deoliveira
 
 Under Discussion, In Progress, **Completed**, Rejected, Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -35,8 +33,6 @@ proposals:
 -   [GSIP 44 - Virtual services with workspaces]
 -   [GSIP 66 - Workspace Local Services]
 -   [GSIP 67 - Workspace Local Settings]
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -54,143 +50,108 @@ Proposal
 
 Workspace property added to {{StyleInfo}}.
 
-{code}\
- /**\*\
-** The workspace the style is part of, or <code>null</code> if the style
-is global.\
- \*/\
- WorkspaceInfo getWorkspace ();
+        /**
+         * The workspace the style is part of, or <code>null</code> if the style is global.
+         */
+        WorkspaceInfo getWorkspace();
 
-/**\*\
-** Sets the workspace the style is part of.\
- \*/\
- void setWorkspace (WorkspaceInfo workspace);\
-{code}
+        /**
+         * Sets the workspace the style is part of.
+         */
+        void setWorkspace(WorkspaceInfo workspace);
 
 #### LayerGroupInfo
 
 Workspace property added to {{LayerGroupInfo}}.
 
-{code}\
- /**\*\
-** The workspace the layer group is part of, or <code>null</code> if the
-layer group is global.\
- \*/\
- WorkspaceInfo getWorkspace ();
+        /**
+         * The workspace the layer group is part of, or <code>null</code> if the layer group is global.
+         */
+        WorkspaceInfo getWorkspace();
 
-/**\*\
-** Sets the workspace the layer group is part of.\
- \*/\
- void setWorkspace (WorkspaceInfo workspace);\
-{code}
+        /**
+         * Sets the workspace the layer group is part of.
+         */
+        void setWorkspace(WorkspaceInfo workspace);
 
 #### StyleAccessLimits
 
 New subclass of {{AccessLimits}} for styles.
 
-{code}\
-/**\*\
-** Access limits to a style.\
- \*/\
-public class StyleAccessLimits extends AccessLimits {
+    /**
+     * Access limits to a style.
+     */
+    public class StyleAccessLimits extends AccessLimits {
 
-public StyleAccessLimits (CatalogMode mode) {\
- super (mode);\
- }\
-}\
-{code}
+        public StyleAccessLimits(CatalogMode mode) {
+            super(mode);
+        }
+    }
 
 #### LayerGroupAccessLimits
 
 New subclass of {{AccessLimits}} for layer groups.
 
-{code}\
-/**\*\
-** Access limits to a layer group.\
- \*/
+    /**
+     * Access limits to a layer group.
+     */
 
-public class LayerGroupAccessLimits extends AccessLimits {
+    public class LayerGroupAccessLimits extends AccessLimits {
 
-public LayerGroupAccessLimits (CatalogMode mode) {\
- super (mode);\
- }
+        public LayerGroupAccessLimits(CatalogMode mode) {
+            super(mode);
+        }
 
-}\
-{code}
+    }
 
 #### ResourceAccessManager
 
 Two methods added to the {{ResourceAccessManager}} for the two new
 access limits classes.\
-{code}\
- /**\*\
-** Returns the access limits for the specified style, or null if there
-are no limits.\
- \*/\
- public StyleAccessLimits getAccessLimits (Authentication user,
-StyleInfo style);
 
-/**\*\
-** Returns the access limits for the specified layer group, or null if
-there are no limits.\
- \*/\
- public LayerGroupAccessLimits getAccessLimits (Authentication user,
-LayerGroupInfo layerGroup);\
-{code}
+        /**
+         * Returns the access limits for the specified style, or null if there are no limits.
+         */
+        public StyleAccessLimits getAccessLimits(Authentication user, StyleInfo style);
+
+        /**
+         * Returns the access limits for the specified layer group, or null if there are no limits.
+         */
+        public LayerGroupAccessLimits getAccessLimits(Authentication user, LayerGroupInfo layerGroup);
 
 ### Global vs Local
 
 The workspace property added to {{StyleInfo}} and {{LayerGroupInfo}} is
-allowed to be {{code}} This is unlike stores which must be contained
-within a workspace. A {{null}} workspace specifies that the style /
-layer group is global, and is “inherited” all workspaces. This is more
-clearly explained with an example.
+allowed to be {
 
-Consider two workspaces, “foo” and “bar”. And 3 styles “point”, “line”,
-and [poly]()
+    } This is unlike stores which must be contained within a workspace. A {{null}} workspace specifies that the style / layer group is global, and is "inherited" all workspaces. This is more clearly explained with an example.
 
--   “point” is global, and has no workspace
--   “line” references the “foo” workspace
--   “poly” references the “bar” workspace
+    Consider two workspaces, "foo" and "bar". And 3 styles "point", "line", and "poly":
 
-Now consider a **global** WMS GetCapabilities request,
-{{/geoserver/wms?request=GetCapabilities}}. Global services request
-contain only global entities, so the resulting document would contain
-only the “point” style.
+    * "point" is global, and has no workspace
+    * "line" references the "foo" workspace
+    * "poly" references the "bar" workspace
 
-Considering the request against the virtual “foo” endpoint,
-{{/geoserver/foo.wms?request=GetCapabilities}} would result in all the
-global styles, plus the ones local to foo, which includes “point”, and
-“line”.
+    Now consider a *global* WMS GetCapabilities request, {{/geoserver/wms?request=GetCapabilities}}. Global services request contain only global entities, so the resulting document would contain only the "point" style.
 
-Similarly the request against the “bar” endpoint would contain the
-styles “point” and “poly”.
+    Considering the request against the virtual "foo" endpoint, {{/geoserver/foo.wms?request=GetCapabilities}} would result in all the global styles, plus the ones local to foo, which includes "point", and "line". 
 
-To summarize:
+    Similarly the request against the "bar" endpoint would contain the styles "point" and "poly".
 
-1.  A global requests contains global styles and layer groups
-2.  A virtual / workspace request contains all global styles/layer
-    groups plus ones defined local to the workspace
+    To summarize:
 
-### Behaviour with Layer Groups
+    # A global requests contains global styles and layer groups
+    # A virtual / workspace request contains all global styles/layer groups plus ones defined local to the workspace
 
-Some further explanation of the handling of workspace local layer groups
-is required. Since a layer group\
-is really just a container for a set of layers, and styles, whether or
-not a layer group can be local is dictated by its contents. Which
-basically means that in order for a layer group to be local to a
-workspace, its contents must be local to the same workspace, or global.
-In other words it is not possible for a layer group to be local to a
-workspace and access anything outside of that workspace that is not
-global. Since layers are by definition contained within a workspace this
-mostly amounts to styles.
+    h3. Behaviour with Layer Groups
 
-### Data Directory Changes
+    Some further explanation of the handling of workspace local layer groups is required. Since a layer group
+    is really just a container for a set of layers, and styles, whether or not a layer group can be local is dictated by its contents. Which basically means that in order for a layer group to be local to a workspace, its contents must be local to the same workspace, or global. In other words  it is not possible for a layer group to be local to a workspace and access anything outside of that workspace that is not global. Since layers are by definition contained within a workspace this mostly amounts to styles. 
 
-Workspace specific styles and layer groups are stored relative to the
-workspace root rather than the data directory root.
+    h3. Data Directory Changes
 
-{code}\
+    Workspace specific styles and layer groups are stored relative to the workspace root rather than the data directory root.
+
 workspaces/\
  topp/\
  styles/\
@@ -198,10 +159,8 @@ workspaces/\
 
 styles/\
 layergroups/\
-{code}
 
-{anchor:feedback}
-
+<pre>
 Feedback
 --------
 
@@ -215,8 +174,6 @@ filtering| |\
 |Better ui, one global workspace drop down to rule them all| Push off as
 future improvement |
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
@@ -224,8 +181,6 @@ In terms of configuration format, there should be no compatibility
 issues backwards or forwards. Previous versions of GeoServer run on a
 configuration with workspace specific styles and layer groups will
 simply ignore them.
-
-{anchor:voting}
 
 Voting
 ------
@@ -239,8 +194,6 @@ Jody Garnett: +1\
 Mark Leslie:\
 Rob Atkinson:\
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

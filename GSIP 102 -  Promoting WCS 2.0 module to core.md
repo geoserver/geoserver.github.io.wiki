@@ -4,7 +4,7 @@ GSIP 102 - Promoting WCS 2.0 module to core
 Overview
 --------
 
-{excerpt}Promote the WCS 2.0 module to core status{excerpt}
+Promote the WCS 2.0 module to core status
 
 {toc:maxLevel=2}
 
@@ -21,15 +21,11 @@ Andrea Aime
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
 WCS 2.0 is the most current OGC WCS version, and is a significant
 improvement over WCS 1.0/1.1 usability wise
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -56,22 +52,16 @@ existing pages just need a tweak to mention wcs 2.0 is available and
 links to the OGC documentation, there is no extra configuration need\
 The maintainer has signed the GeoServer contributor Agreement: yes
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 No backwards compatibility issues should arise.
-
-{anchor:voting}
 
 Voting
 ------
@@ -86,8 +76,6 @@ Jukka Rahkonen: \
 Justin Deoliveira: +1\
 Phil Scadden: +1\
 Simone Giannecchini: +1
-
-{anchor:links}
 
 Links
 -----

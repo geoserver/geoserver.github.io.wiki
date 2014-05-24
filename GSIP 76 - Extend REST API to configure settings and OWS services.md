@@ -4,8 +4,8 @@ GSIP 76 - Extend REST API to configure settings and OWS services
 Overview
 --------
 
-{excerpt}Provide the capability to configure global and workspace
-specific settings and OWS services.{excerpt}
+Provide the capability to configure global and workspace specific
+settings and OWS services.
 
 {toc:maxLevel=2}
 
@@ -22,8 +22,6 @@ Juan Marin
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -33,8 +31,6 @@ This enhancement would allow it to also include REST endpoints to
 configure general purpose settings (i.e. contact info) and OWS services
 (WMS, WFS, WCS), both at the global and workspace specific level
 (virtual services)
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -48,28 +44,25 @@ Catalog. Complete patch with unit tests and documentation has been
 submitted as a JIRA ticket at
 [https://jira.codehaus.org/browse/GEOS-5122](https://jira.codehaus.org/browse/GEOS-5122)
 
-{code}
 
-public abstract class CatalogResourceBase extends ReflectiveResource {
+    public abstract class CatalogResourceBase extends ReflectiveResource {
 
-protected GeoServer geoServer;
+     protected GeoServer geoServer;
 
-…
+     ...
 
-public CatalogResourceBase (Context context,Request request, Response
-response,\
- Class clazz, Catalog catalog) {\
- super ( context, request, response );\
- this.clazz = clazz;\
- this.catalog = catalog;\
- this.xpf = GeoServerExtensions.bean (XStreamPersisterFactory.class);\
- this.geoServer = GeoServerExtensions.bean (GeoServer.class);\
- }
+     public CatalogResourceBase(Context context,Request request, Response response,
+                                Class clazz, Catalog catalog) {
+            super( context, request, response );
+            this.clazz = clazz;
+            this.catalog = catalog;
+            this.xpf = GeoServerExtensions.bean(XStreamPersisterFactory.class);
+            this.geoServer = GeoServerExtensions.bean(GeoServer.class);
+        }
 
-….
+    ....
 
-}\
-{code}
+    }
 
 All the new endpoints have been implemented following the same
 conventions and structure present in the Catalog REST API, by creating
@@ -77,20 +70,17 @@ an AbstractGeoServerFinder that is extended by each implementation to
 provide the Restlet Finder, and its corresponding Resource to describe
 the REST endpoint.
 
-{code}
 
-public class AbstractGeoServerFinder extends AbstractCatalogFinder {
+    public class AbstractGeoServerFinder extends AbstractCatalogFinder {
 
-protected GeoServer geoServer;
+        protected GeoServer geoServer;
 
-protected AbstractGeoServerFinder (GeoServer geoServer) {\
- super (geoServer.getCatalog ());\
- this.geoServer = geoServer;\
- }
+        protected AbstractGeoServerFinder(GeoServer geoServer) {
+            super(geoServer.getCatalog());
+            this.geoServer = geoServer;
+        }
 
-}
-
-{code}
+    }
 
 The proposal includes implementation of REST endpoints for the following
 (example URL endpoints assume locally deployed GeoServer running on port
@@ -138,144 +128,135 @@ provide specifics for each OWS service by using the appropriate instance
 
 The service settings parent class is as follows:
 
-{code}
 
-public class ServiceSettingsResource extends AbstractCatalogResource {
+    public class ServiceSettingsResource extends AbstractCatalogResource {
 
-protected GeoServer geoServer;
+        protected GeoServer geoServer;
 
-private Class clazz;
+        private Class clazz;
 
-public ServiceSettingsResource (Context context, Request request,
-Response response,\
- Class clazz, GeoServer geoServer) {\
- super (context, request, response, clazz, geoServer.getCatalog ());\
- this.clazz = clazz;\
- this.geoServer = geoServer;\
- }
-
-`Override
-    public boolean allowPost() {
-        return allowNew();
-    }
-
-    `Override\
- public boolean allowPut () {\
- return allowExisting ();\
- }
-
-`Override
-    public boolean allowDelete() {
-        String workspace = getAttribute("workspace");
-        if (workspace != null) {
-            WorkspaceInfo ws = geoServer.getCatalog().getWorkspaceByName(workspace);
-            return geoServer.getService(ws, clazz) != null;
+        public ServiceSettingsResource(Context context, Request request, Response response,
+                Class clazz, GeoServer geoServer) {
+            super(context, request, response, clazz, geoServer.getCatalog());
+            this.clazz = clazz;
+            this.geoServer = geoServer;
         }
-        return false;
-    }
 
-    private boolean allowNew() {
-        String workspace = getAttribute("workspace");
-        WorkspaceInfo ws = geoServer.getCatalog().getWorkspaceByName(workspace);
-        assert (ws != null);
-        return geoServer.getService(ws, clazz) == null;
-    }
-
-    private boolean allowExisting() {
-        String workspace = getAttribute("workspace");
-        if (workspace != null) {
-            WorkspaceInfo ws = geoServer.getCatalog().getWorkspaceByName(workspace);
-            return geoServer.getService(ws, clazz) != null;
+        @Override
+        public boolean allowPost() {
+            return allowNew();
         }
-        return geoServer.getService(clazz) != null;
-    }
 
-    `Override\
- protected Object handleObjectGet () throws Exception {\
- String workspace = getAttribute (“workspace”);\
- if (workspace != null) {\
- WorkspaceInfo ws = geoServer.getCatalog ().getWorkspaceByName
-(workspace);\
- if (geoServer.getService (ws, clazz) == null) {\
- throw new RestletException (“Service for workspace” + workspace + "
-does not exist“,\
- Status.CLIENT*ERROR*NOT\_FOUND);\
- }\
- return geoServer.getService (ws, clazz);\
- }\
- if (geoServer.getService (clazz) == null) {\
- throw new RestletException (”Service for workspace " + workspace + "
-does not exist",\
- Status.CLIENT*ERROR*NOT\_FOUND);\
- }\
- return (ServiceInfo) geoServer.getService (clazz);\
- }
-
-`Override
-    protected String handleObjectPost(Object object) throws Exception {
-        String name = "";
-        ServiceInfo serviceInfo = handlePost(object);
-        name = serviceInfo.getName();
-        if (name == null) {
-            throw new RestletException("Service name cannot be null",
-                    Status.CLIENT_ERROR_BAD_REQUEST);
+        @Override
+        public boolean allowPut() {
+            return allowExisting();
         }
-        geoServer.add(serviceInfo);
-        return name;
-    }
 
-    protected ServiceInfo handlePost(Object object) {
-        String workspace = getAttribute("workspace");
-        if (workspace != null) {
+        @Override
+        public boolean allowDelete() {
+            String workspace = getAttribute("workspace");
+            if (workspace != null) {
+                WorkspaceInfo ws = geoServer.getCatalog().getWorkspaceByName(workspace);
+                return geoServer.getService(ws, clazz) != null;
+            }
+            return false;
+        }
+
+        private boolean allowNew() {
+            String workspace = getAttribute("workspace");
             WorkspaceInfo ws = geoServer.getCatalog().getWorkspaceByName(workspace);
-            if (ws == null) {
-                throw new RestletException("Workspace does not exist",
+            assert (ws != null);
+            return geoServer.getService(ws, clazz) == null;
+        }
+
+        private boolean allowExisting() {
+            String workspace = getAttribute("workspace");
+            if (workspace != null) {
+                WorkspaceInfo ws = geoServer.getCatalog().getWorkspaceByName(workspace);
+                return geoServer.getService(ws, clazz) != null;
+            }
+            return geoServer.getService(clazz) != null;
+        }
+
+        @Override
+        protected Object handleObjectGet() throws Exception {
+            String workspace = getAttribute("workspace");
+            if (workspace != null) {
+                WorkspaceInfo ws = geoServer.getCatalog().getWorkspaceByName(workspace);
+                if (geoServer.getService(ws, clazz) == null) {
+                    throw new RestletException("Service for workspace " + workspace + " does not exist",
+                            Status.CLIENT_ERROR_NOT_FOUND);
+                }
+                return geoServer.getService(ws, clazz);
+            }
+            if (geoServer.getService(clazz) == null) {
+                throw new RestletException("Service for workspace " + workspace + " does not exist",
+                        Status.CLIENT_ERROR_NOT_FOUND);
+            }
+            return (ServiceInfo) geoServer.getService(clazz);
+        }
+
+        @Override
+        protected String handleObjectPost(Object object) throws Exception {
+            String name = "";
+            ServiceInfo serviceInfo = handlePost(object);
+            name = serviceInfo.getName();
+            if (name == null) {
+                throw new RestletException("Service name cannot be null",
                         Status.CLIENT_ERROR_BAD_REQUEST);
             }
-            if (geoServer.getService(ws, clazz) != null) {
-                throw new RestletException(
-                        "Service information already exists, creation of a new object is not allowed",
-                        Status.CLIENT_ERROR_FORBIDDEN);
-            }
-            ServiceInfo serviceInfo = (ServiceInfo) object;
-            serviceInfo.setWorkspace(ws);
-            return serviceInfo;
+            geoServer.add(serviceInfo);
+            return name;
         }
-        return null;
+
+        protected ServiceInfo handlePost(Object object) {
+            String workspace = getAttribute("workspace");
+            if (workspace != null) {
+                WorkspaceInfo ws = geoServer.getCatalog().getWorkspaceByName(workspace);
+                if (ws == null) {
+                    throw new RestletException("Workspace does not exist",
+                            Status.CLIENT_ERROR_BAD_REQUEST);
+                }
+                if (geoServer.getService(ws, clazz) != null) {
+                    throw new RestletException(
+                            "Service information already exists, creation of a new object is not allowed",
+                            Status.CLIENT_ERROR_FORBIDDEN);
+                }
+                ServiceInfo serviceInfo = (ServiceInfo) object;
+                serviceInfo.setWorkspace(ws);
+                return serviceInfo;
+            }
+            return null;
+        }
+
+        @Override
+        protected void handleObjectPut(Object object) throws Exception {
+            String workspace = getAttribute("workspace");
+            ServiceInfo original = null;
+            if (workspace != null) {
+                WorkspaceInfo ws = geoServer.getCatalog().getWorkspaceByName(workspace);
+                original = geoServer.getService(ws, clazz);
+                OwsUtils.copy(object, original, clazz);
+                original.setWorkspace(ws);
+            } else {
+                original = geoServer.getService(clazz);
+            }
+            OwsUtils.copy(object, original, clazz);
+            geoServer.save(original);
+        }
+
+        @Override
+        protected void handleObjectDelete() throws Exception {
+            String workspace = getAttribute("workspace");
+            if (workspace != null) {
+                WorkspaceInfo ws = geoServer.getCatalog().getWorkspaceByName(workspace);
+                ServiceInfo serviceInfo = geoServer.getService(ws, clazz);
+                if (serviceInfo != null) {
+                    geoServer.remove(serviceInfo);
+                }
+            }
+        }
     }
-
-    `Override\
- protected void handleObjectPut (Object object) throws Exception {\
- String workspace = getAttribute (“workspace”);\
- ServiceInfo original = null;\
- if (workspace != null) {\
- WorkspaceInfo ws = geoServer.getCatalog ().getWorkspaceByName
-(workspace);\
- original = geoServer.getService (ws, clazz);\
- OwsUtils.copy (object, original, clazz);\
- original.setWorkspace (ws);\
- } else {\
- original = geoServer.getService (clazz);\
- }\
- OwsUtils.copy (object, original, clazz);\
- geoServer.save (original);\
- }
-
-@Override\
- protected void handleObjectDelete () throws Exception {\
- String workspace = getAttribute (“workspace”);\
- if (workspace != null) {\
- WorkspaceInfo ws = geoServer.getCatalog ().getWorkspaceByName
-(workspace);\
- ServiceInfo serviceInfo = geoServer.getService (ws, clazz);\
- if (serviceInfo != null) {\
- geoServer.remove (serviceInfo);\
- }\
- }\
- }\
-}
-
-{code}
 
 Classes created: ServiceSettingsResource, WCSSettingsFinder,
 WCSSettingsResource,WFSSettingsFinder, WFSSettingsResource,
@@ -304,22 +285,16 @@ These endpoints can be accessed at the following URLs:
 They allow GET, POST, PUT and DELETE operations, and support HTML
 (default), XML and JSON
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 No backwards compatibility issues.
-
-{anchor:voting}
 
 Voting
 ------
@@ -333,8 +308,6 @@ Jody Garnett:\
 Mark Leslie:\
 Rob Atkinson:\
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

@@ -27,18 +27,16 @@ ResourceStore
 -------------
 
 The **ResourceStore** interface used for managed files:\
-{code}\
-interface ResourceStore {\
- Resource get (String path);\
- boolean remove (String path);\
- boolean move (String path, String destination);\
-}\
-{code}
+
+    interface ResourceStore {
+       Resource get(String path);
+       boolean remove(String path);
+       boolean move(String path, String destination);
+    }
 
 The most common use is simply to look up a resource:\
-{code}\
-Resource resource = loader.get (“logging.xml”);\
-{code}
+
+    Resource resource = loader.get("logging.xml");
 
 Anything more complicated will be handled by a utility class:
 
@@ -52,47 +50,42 @@ Resource
 
 The **Resource** interface used to interact with resources at a file by
 file level:\
-{code}\
-interface Resource {\
- String path ();\
- String name ();
 
-Lock lock ();\
- addListener ( GeoServerResourceListener listener );\
- removeListener ( GeoServerResourceListener listener );
+    interface Resource {
+      String path();
+      String name();
 
-InputStream in ();\
- OutputStream out ();
+      Lock lock();
+      addListener( GeoServerResourceListener listener );
+      removeListener( GeoServerResourceListener listener );
 
-File file ();\
- File dir ();
+      InputStream in();
+      OutputStream out();
 
-long lastmodified ();
+      File file();
+      File dir();
 
-Resource parent ();\
- Resource get (String path);\
- Resource[] list ();
+      long lastmodified();
 
-Type getType ();
+      Resource parent();
+      Resource get(String path);
+      Resource[] list();
 
-enum Type {DIRECTORY,RESOURCE,UNDEFINED}\
-}\
-{code}
+      Type getType();
+
+      enum Type {DIRECTORY,RESOURCE,UNDEFINED}
+    }
 
 The interface focuses on ease of use with quick methods input and output
 stream access:\
-{code}\
-BufferedOutputStream out = new BufferedOutputStream ( loader.get
-(path).out () );\
-SLDFormat format = new SLDFormat (true);\
-format.toRepresentation (style).write (out);\
-{code}
+
+    BufferedOutputStream out = new BufferedOutputStream( loader.get(path).out() );
+    SLDFormat format = new SLDFormat(true);
+    format.toRepresentation(style).write(out);
 
 File access is also available:\
-{code}\
-schemaFile = catalog.getResourceLoader ().get ( Paths.path
-(“workspaces”,prefix,store,name,“schema.xsd”) ).file ();\
-{code}
+
+    schemaFile = catalog.getResourceLoader().get( Paths.path("workspaces",prefix,store,name,"schema.xsd") ).file();
 
 {note}\
 When used with JDBCConfig the latest file will be unpacked into the data
@@ -111,19 +104,18 @@ created as needed.
 
 The **Resources** utility class isolates this logic from the
 ResourceStore API:\
-{code}\
-class Resources {\
- static ResourceStore EMPTY;
 
-static File find (Resource);\
- static File directory (Resource);\
- static File file (Resource);\
- static File createNewDirectory (Resource);\
- static File createNewFile (Resource);
+    class Resources {
+      static ResourceStore EMPTY;
 
-static File search (Resource, long);\
-}\
-{code}
+      static File find(Resource);
+      static File directory(Resource);
+      static File file(Resource);
+      static File createNewDirectory(Resource);
+      static File createNewFile(Resource);
+
+      static File search(Resource, long);
+    }
 
 Paths
 -----
@@ -132,17 +124,15 @@ The remaining complexity of GeoServerResourceLoader and
 GeoSeverDataDirectory comes from filename manipulation. There are also a
 fair number of examples where code assumes unix style “/” separators.
 
-{code}\
-class Paths {\
- static String path (String…);\
- static List<String> names (String);
+    class Paths {
+      static String path(String...);
+      static List<String> names(String);
 
-static String convert (File, File);\
- static String convert (File, File, String);\
- static String convert (File, File, String…);\
- static String convert (String);\
- static String convert (String, String);\
-{code}
+      static String convert(File, File);
+      static String convert(File, File, String);
+      static String convert(File, File, String...);
+      static String convert(String);
+      static String convert(String, String);
 
 Integration Plan
 ================
@@ -169,228 +159,218 @@ Integration:
 
 \# (/) In GeoServer 2.4 resource access is handled by
 GeoServerResourceLoader:\
-{code}\
-class GeoServerResourceLoader {\
- File find (String path);\
- File createFile (String path);\
- File findOrCreateDirectory (String path);\
- …\
-}\
-{code}\
+
+    class GeoServerResourceLoader {
+      File find(String path);
+      File createFile(String path);
+      File findOrCreateDirectory(String path);
+      ...
+    }
+
 \# (/) Inject ResourceStore from the application context and update
 GeoServerResourceLoader to delegate to ResourceStore.\
-{code}\
-class GeoServerResourceLoader {\
- setResourceStore (ResourceStore);\
- ResourceStore getResourceStore ();
 
-File find (String path);\
- File createFile (String path);\
- File findOrCreateDirectory (String path);\
- …\
-}\
-{code}\
+    class GeoServerResourceLoader {
+      setResourceStore(ResourceStore);
+      ResourceStore getResourceStore();
+
+      File find(String path);
+      File createFile(String path);
+      File findOrCreateDirectory(String path);
+      ...
+    }
+
 \# (/) Provide easy access to ResourceStore methods:\
-{code}\
-class GeoServerResourceLoader implements ResourceStore {\
- setResourceStore (ResourceStore);\
- ResourceStore getResourceStore ();
 
-Resource get (String path);\
- boolean remove (String path);\
- boolean move (String path, String destination);
+    class GeoServerResourceLoader implements ResourceStore {
+      setResourceStore(ResourceStore);
+      ResourceStore getResourceStore();
 
-File find (String path);\
- File createFile (String path);\
- File findOrCreateDirectory (String path);\
- …\
-}\
-{code}\
+      Resource get(String path);
+      boolean remove(String path);
+      boolean move(String path, String destination);
+
+      File find(String path);
+      File createFile(String path);
+      File findOrCreateDirectory(String path);
+      ...
+    }
+
 \# Deprecated methods for direct file access (client code to use
 Resource instead).\
-{code}\
-class GeoServerResourceLoader implements ResourceStore {\
- setResourceStore (ResourceStore);\
- ResourceStore getResourceStore ();
 
-Resource get (String path);\
- boolean remove (String path);\
- boolean move (String path, String destination);
+    class GeoServerResourceLoader implements ResourceStore {
+      setResourceStore(ResourceStore);
+      ResourceStore getResourceStore();
 
-`Deprecated File find(String path);
-  `Deprecated File createFile (String path);\
- `Deprecated File findOrCreateDirectory(String path);
-  ...
-}
-{code}
+      Resource get(String path);
+      boolean remove(String path);
+      boolean move(String path, String destination);
 
-h2. org.geoserver.config.GeoServerDataDirectory
-
-The *GeoServerDataDirectory* is an example that just uses GeoServerResourceLoader to get a directory location, and then proceeds to manage files from there.
-{code}
-class GeoServerDataDirectory {
-   GeoServerResourceLoader resourceLoader;
-   ...
-   public File findStoreFile( StoreInfo s );
-   public File findOrResolveStoreFile( StoreInfo s );
-   private File storeFile( boolean create, StoreInfo s );
-   ...
-   public File findSecurityRoot()
-   public File findOrCreateSecurityRoot()
-   private File securityRoot(boolean create)
-   public File findSecurityDir(String...)
-   public File findOrCreateSecurityDir(String...)
-   private File securityDir(boolean create, String...)
-   public void copyToSecurityDir(File)
-   public void copyToSecurityDir(InputStream, String)
-}
-{code}
-
-Much of the code here is designed to make GeoResourceLoader easier to use:
-{code}
-    public File findOrCreateWorkspaceDir(WorkspaceInfo ws) throws IOException {
-        return workspaceDir( true, ws );
+      @Deprecated File find(String path);
+      @Deprecated File createFile(String path);
+      @Deprecated File findOrCreateDirectory(String path);
+      ...
     }
-    File workspaceDir( boolean create, WorkspaceInfo ws ) throws IOException {
-        File workspaces = create ? resourceLoader.findOrCreateDirectory( "workspaces" ) 
-           : resourceLoader.find( "workspaces" );
-        if ( workspaces != null ) {
-            return dir(new File( workspaces, ws.getName() ), create);
+
+org.geoserver.config.GeoServerDataDirectory
+-------------------------------------------
+
+The **GeoServerDataDirectory** is an example that just uses
+GeoServerResourceLoader to get a directory location, and then proceeds
+to manage files from there.\
+
+    class GeoServerDataDirectory {
+       GeoServerResourceLoader resourceLoader;
+       ...
+       public File findStoreFile( StoreInfo s );
+       public File findOrResolveStoreFile( StoreInfo s );
+       private File storeFile( boolean create, StoreInfo s );
+       ...
+       public File findSecurityRoot()
+       public File findOrCreateSecurityRoot()
+       private File securityRoot(boolean create)
+       public File findSecurityDir(String...)
+       public File findOrCreateSecurityDir(String...)
+       private File securityDir(boolean create, String...)
+       public void copyToSecurityDir(File)
+       public void copyToSecurityDir(InputStream, String)
+    }
+
+Much of the code here is designed to make GeoResourceLoader easier to
+use:\
+
+        public File findOrCreateWorkspaceDir(WorkspaceInfo ws) throws IOException {
+            return workspaceDir( true, ws );
         }
-        return null;
-    }
-{code}
+        File workspaceDir( boolean create, WorkspaceInfo ws ) throws IOException {
+            File workspaces = create ? resourceLoader.findOrCreateDirectory( "workspaces" ) 
+               : resourceLoader.find( "workspaces" );
+            if ( workspaces != null ) {
+                return dir(new File( workspaces, ws.getName() ), create);
+            }
+            return null;
+        }
 
 Updated to use Resource:
 
-{code}
-    public File findOrCreateWorkspaceDir(WorkspaceInfo ws) throws IOException {
-        Resource directory = get(path(ws));
-        return directory.dir();
-    }
-    private String path(WorkspaceInfo workspace) {
-        return Paths.path("workspaces", workspace.getName());
-    }
-    `Deprecated\
- private File workspaceDir (boolean create, WorkspaceInfo ws) throws
-IOException {\
- if (create) {\
- Resource directory = get (path (ws));\
- return directory.dir ();\
- } else {\
- Resource directory = get (path (ws));\
- return Resources.directory (directory);\
- }\
- }\
-{code}
+        public File findOrCreateWorkspaceDir(WorkspaceInfo ws) throws IOException {
+            Resource directory = get(path(ws));
+            return directory.dir();
+        }
+        private String path(WorkspaceInfo workspace) {
+            return Paths.path("workspaces", workspace.getName());
+        }
+        @Deprecated
+        private File workspaceDir(boolean create, WorkspaceInfo ws) throws IOException {
+            if (create) {
+                Resource directory = get(path(ws));
+                return directory.dir();
+            } else {
+                Resource directory = get(path(ws));
+                return Resources.directory(directory);
+            }
+        }
 
 Update this interface to allow access to Resource:\
-{code}\
-class GeoServerDataDirectory {\
- GeoServerResourceLoader resourceLoader;\
- …\
- Resource get ( StoreInfo s );\
- Resource get ( WorkspaceInfo w );\
- Resource security ();\
- …\
- `deprecate public File findStoreFile( StoreInfo s );
-   `deprecate public File findOrResolveStoreFile ( StoreInfo s );\
- `deprecate private File storeFile( boolean create, StoreInfo s );
-   ...
-   ...
-   `deprecate public File findSecurityRoot ()\
- `deprecate public File findOrCreateSecurityRoot()
-   `deprecate private File securityRoot (boolean create)\
- `deprecate public File findSecurityDir(String...)
-   `deprecate public File findOrCreateSecurityDir (String…)\
- `deprecate private File securityDir(boolean create, String...)
-   `deprecate public void copyToSecurityDir (File)\
- `deprecate public void copyToSecurityDir(InputStream, String)
-}
-{code}
 
-h2. org.vfny.geoserver.global.GeoserverDataDirectory
+    class GeoServerDataDirectory {
+       GeoServerResourceLoader resourceLoader;
+       ...
+       Resource get( StoreInfo s );
+       Resource get( WorkspaceInfo w );
+       Resource security();
+       ...
+       @deprecate public File findStoreFile( StoreInfo s );
+       @deprecate public File findOrResolveStoreFile( StoreInfo s );
+       @deprecate private File storeFile( boolean create, StoreInfo s );
+       ...
+       ...
+       @deprecate public File findSecurityRoot()
+       @deprecate public File findOrCreateSecurityRoot()
+       @deprecate private File securityRoot(boolean create)
+       @deprecate public File findSecurityDir(String...)
+       @deprecate public File findOrCreateSecurityDir(String...)
+       @deprecate private File securityDir(boolean create, String...)
+       @deprecate public void copyToSecurityDir(File)
+       @deprecate public void copyToSecurityDir(InputStream, String)
+    }
 
-This class is actually used to access GEOSERVER_HOME ((predating the split to an external GEOSERVER_DATA directory).
-{code}
-class GeoserverDataDirectory {
-  File getGeoserverDataDirectory()
-  String findFeatureTypeDirName(SimpleFeatureType)
-  String findCoverageDirName(String)
-  File findConfigDir(File, String)
-  File findCreateConfigDir(String)
-  File findDataFile(URL)
-  File findStyleFile(String)
-  File findStyleFile(String, boolean)
-  File findDataFile(String)
-  File findConfigFile(String)
-}
-{code}
+org.vfny.geoserver.global.GeoserverDataDirectory
+------------------------------------------------
 
+This class is actually used to access GEOSERVER\_HOME ((predating the
+split to an external GEOSERVER\_DATA directory).\
 
+    class GeoserverDataDirectory {
+      File getGeoserverDataDirectory()
+      String findFeatureTypeDirName(SimpleFeatureType)
+      String findCoverageDirName(String)
+      File findConfigDir(File, String)
+      File findCreateConfigDir(String)
+      File findDataFile(URL)
+      File findStyleFile(String)
+      File findStyleFile(String, boolean)
+      File findDataFile(String)
+      File findConfigFile(String)
+    }
 
-h2. GeoServerSecurityManager
+GeoServerSecurityManager
+------------------------
 
-*GeoServerSecurityManager* makes use of *GeoServerDataDirectory* to locate a working directory.
+**GeoServerSecurityManager** makes use of **GeoServerDataDirectory** to
+locate a working directory.
 
-{code}
-public class GeoServerSecurityManager {
-    GeoServerDataDirectory dataDir;
+    public class GeoServerSecurityManager {
+        GeoServerDataDirectory dataDir;
 
-    public File getSecurityRoot();
-    public File getRoleRoot();
-    public File getPasswordPolicyRoot();
-    public File getUserGroupRoot();
-    public File getAuthRoot();
-    public File getFilterRoot();
-    public File getMasterPasswordProviderRoot();
-{code}
+        public File getSecurityRoot();
+        public File getRoleRoot();
+        public File getPasswordPolicyRoot();
+        public File getUserGroupRoot();
+        public File getAuthRoot();
+        public File getFilterRoot();
+        public File getMasterPasswordProviderRoot();
 
-Migrate from "directory access" to use of Resource.
+Migrate from “directory access” to use of Resource.
 
-{code}
-public class GeoServerSecurityManager {
-    GeoServerDataDirectory dataDir;
+    public class GeoServerSecurityManager {
+        GeoServerDataDirectory dataDir;
 
-    Resource security();
-    Resource passwordPolicy();
-    Resource userGroup();
-    Resource auth();
-    Resource filter();
-    Resource masterPasswordProvider();
+        Resource security();
+        Resource passwordPolicy();
+        Resource userGroup();
+        Resource auth();
+        Resource filter();
+        Resource masterPasswordProvider();
 
-    `deprecated public File getSecurityRoot ();\
- `deprecated public File getRoleRoot();
-    `deprecated public File getPasswordPolicyRoot ();\
- `deprecated public File getUserGroupRoot();
-    `deprecated public File getAuthRoot ();\
- `deprecated public File getFilterRoot();
-    `deprecated public File getMasterPasswordProviderRoot ();\
-{code}
+        @deprecated public File getSecurityRoot();
+        @deprecated public File getRoleRoot();
+        @deprecated public File getPasswordPolicyRoot();
+        @deprecated public File getUserGroupRoot();
+        @deprecated public File getAuthRoot();
+        @deprecated public File getFilterRoot();
+        @deprecated public File getMasterPasswordProviderRoot();
 
 GeoServerSecurity Manger methods used to construct file references:\
-{code}\
-File info = new File (getSecurityRoot (),MASTER*PASSWD*INFO\_FILENAME);\
-{code}
+
+    File info = new File(getSecurityRoot(),MASTER_PASSWD_INFO_FILENAME);
 
 Can be updated to use Resource:\
-{code}\
-File info = securityRoot ().get (MASTER*PASSWD*INFO\_FILENAME).file ();\
-{code}
+
+    File info = securityRoot().get(MASTER_PASSWD_INFO_FILENAME).file();
 
 {tip}\
 Note it may be worth just providing static constants for the above
 “root” paths.
 
-{code}\
-public interface Paths {\
- public static String SECURITY*DIR = “security”;\
- public static String SECURITY*ROLE*DIR = “security/role”;\
- public static String SECURITY*PASSWORD*POLICY*DIR =
-“security/pwpolicy”;\
- … \
-}\
-{code}\
+    public interface Paths {
+        public static String SECURITY_DIR = "security";
+        public static String SECURITY_ROLE_DIR = "security/role";
+        public static String SECURITY_PASSWORD_POLICY_DIR = "security/pwpolicy";
+        ...    
+    }
+
 {tip}
 
 Support Files

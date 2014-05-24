@@ -4,9 +4,9 @@ GSIP 114 - PathMapper extension point to control REST file upload locations
 Overview
 --------
 
-{excerpt}Rest file uploads put uploaded files in fixed locations inside
-the data directory. Roll an extension point to allow control of the
-target location{excerpt}
+Rest file uploads put uploaded files in fixed locations inside the data
+directory. Roll an extension point to allow control of the target
+location
 
 {toc:maxLevel=2}
 
@@ -23,8 +23,6 @@ Andrea Aime
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -33,9 +31,7 @@ mosaics via file uploads. \
 The uploads currently use a fixed directory structure following this
 rule:
 
-{code}\
-$GEOSERVER*DATA*DIR/data/<workspace>/<store>[/<file>]\
-{code}
+    $GEOSERVER_DATA_DIR/data/<workspace>/<store>[/<file>]
 
 In particular, all files end up in the data directory, and mosaics made
 of a large amount of files end up having a flat structure, which is
@@ -53,8 +49,6 @@ suggest a generic path mapping mechanism, inspired by how URLMangler can
 transform GeoServer backlinks, that can map a uploaded file to the
 desired path on the server.
 
-{anchor:proposal}
-
 Proposal
 --------
 
@@ -63,31 +57,26 @@ change the location of the files, without giving up a bit of control to
 ensure files associated to different workspaces are going to be located
 in separate directories.
 
-{code}\
-/**\*\
-** Plugin interface used to transform the position of files during rest
-uploads\
- **/\
-interface RESTUploadPathMapper {\
- /**\*\
- \* Remaps the position of a store path. The implementor is free \
- \* to append, modify or replace the store root directory, REST \
- \* upload will append workspace/store to it\
- \*/\
- void mapStorePath (StringBuilder rootDir, String workspace, String
-store, \
- Map<String, String> storeParams);
+    /**
+     * Plugin interface used to transform the position of files during rest uploads
+      */
+    interface RESTUploadPathMapper {
+        /**
+         * Remaps the position of a store path. The implementor is free 
+         * to append, modify or replace the store root directory, REST 
+         * upload will append workspace/store to it
+         */
+       void mapStorePath(StringBuilder rootDir, String workspace, String store, 
+                         Map<String, String> storeParams);
 
-/**\*\
-** Remaps the position of a file inside a store (e.g., a image \
- \* being harvested into a mosaic. The implementor is free to alter \
- \* both the root dir, and the item path\
- \*/\
- void mapItemPath (StringBuilder rootDir, String workspace, String
-store, \
- Map<String, String> storeParams, StringBuilder itemPath);\
-}\
-{code}
+        /**
+         * Remaps the position of a file inside a store (e.g., a image 
+         * being harvested into a mosaic. The implementor is free to alter 
+         * both the root dir, and the item path
+         */
+       void mapItemPath(StringBuilder rootDir, String workspace, String store, 
+                        Map<String, String> storeParams, StringBuilder itemPath);
+    }
 
 The interface uses StringBuilder like URLMangler to allow path
 customization, the caller is free to append, modify or overwrite some
@@ -110,9 +99,7 @@ or of the file being uploaded.
 In order to avoid cross workspace contamination, the final path will
 always be:
 
-{code}\
- ${rootDir}/workspace/store[/${itemPath}]\
-{code}
+      ${rootDir}/workspace/store[/${itemPath}]
 
 Where {{rootDir}} will be initially set to {{$GEOSERVER*DATA*DIR/data}}
 and itemPath, if present, to the file name.
@@ -136,8 +123,6 @@ A community module with regular expression based file position mapping
 will follow to exercise the API further and allow spreading the files in
 a mosaic in subdirectories based on their dimension values.
 
-{anchor:feedback}
-
 Feedback
 --------
 
@@ -147,14 +132,10 @@ have a problem with the proposal.
 -   [geoserver-devel
     discussion|[https://www.mail-archive.com/geoserver-devel@lists.sourceforge.net/msg24915.html](https://www.mail-archive.com/geoserver-devel@lists.sourceforge.net/msg24915.html)]
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 State here any backwards compatibility issues.
-
-{anchor:voting}
 
 Voting
 ------
@@ -169,8 +150,6 @@ Jukka Rahkonen: \
 Justin Deoliveira: +1\
 Phil Scadden: \
 Simone Giannecchini: +0
-
-{anchor:links}
 
 Links
 -----

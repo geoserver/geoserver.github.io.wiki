@@ -4,9 +4,8 @@ GSIP 100 - merge fast pure java PNG encoder as default PNG encoder
 Overview
 --------
 
-{excerpt}Merge the new, fast, pure java PNG encoder as the default PNG
-encoding option for trunk. Add options to choose the encoder from the
-GUI.{excerpt}
+Merge the new, fast, pure java PNG encoder as the default PNG encoding
+option for trunk. Add options to choose the encoder from the GUI.
 
 {toc:maxLevel=2}
 
@@ -23,15 +22,11 @@ Andrea Aime
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
 Have the best PNG encoding out of the box performance for GeoServer
 users of any platform
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -70,15 +65,11 @@ On upgrade the native PNG encoder field will be cleared, and the PNGJ
 option will be set as the initial one, still leaving the admin the
 option to use the other two, if they so desire.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -87,8 +78,6 @@ The code should not present backwards compatibility issues, besides
 eventual issues in the PNG encoder code itself. The code will be setup
 so that if the encoding fails for any reason, one of the old encoders
 will take over.
-
-{anchor:voting}
 
 Voting
 ------
@@ -103,8 +92,6 @@ Jukka Rahkonen: +1\
 Justin Deoliveira: +1\
 Phil Scadden: +1\
 Simone Giannecchini: +1
-
-{anchor:links}
 
 Links
 -----

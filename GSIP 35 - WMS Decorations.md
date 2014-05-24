@@ -4,10 +4,9 @@ GSIP 35 - WMS Decorations
 Overview
 --------
 
-{excerpt}WMS decorations provide a framework for visually annotating
-images from WMS with absolute (rather than spatial) positioning.&nbsp;
-Examples of decorations include compasses, scalebars, and
-watermarks.{excerpt}\
+WMS decorations provide a framework for visually annotating images from
+WMS with absolute (rather than spatial) positioning.&nbsp; Examples of
+decorations include compasses, scalebars, and watermarks.\
 [Motivation|\#motivation]\
 [Proposal|\#proposal]\
 [Backwards Compatability|\#backwardscompatibility]\
@@ -25,8 +24,6 @@ watermarks.{excerpt}\
 
 Under Discussion
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -35,8 +32,6 @@ would be useful for generating single-file, annotated maps.&nbsp; One
 use-case (the one that motivated the implementation of this module in
 the first place) is as a ‘Save current view’ button for a web mapping
 application which includes such annotations.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -77,15 +72,11 @@ directory (or rename it, if he wants to keep the layouts around for
 future use.)&nbsp; See the wiki page for details.\
 \\\\
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -93,19 +84,15 @@ Backwards Compatibility
 WMS decorations must be activated by a format option, so clients that
 are unaware of decorations will not be affected by them.
 
-{anchor:voting}
-
 Voting
 ------
 
 Andrea Aime:\
-Alessio Fabiani \\+1\
+Alessio Fabiani +1\
 Simone Giannecchini:+1\
-Justin Deoliveira: \\+1\
-Jody Garnett: \\+1\
+Justin Deoliveira: +1\
+Jody Garnett: +1\
 Rob Atkinson:
-
-{anchor:links}
 
 Links
 -----

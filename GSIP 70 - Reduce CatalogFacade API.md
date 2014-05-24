@@ -4,10 +4,10 @@ GSIP 70 - Reduce CatalogFacade API
 Overview
 --------
 
-{excerpt}Run a deprecation cycle to save about **63** superfluous
-methods from {{CatalogFacade}} by making it more generic, and optionally
-remove the **8** dettach methods from {{Catalog}}. Depends on [GSIP
-69|GSIP 69 - Catalog scalability enhancements].{excerpt}
+Run a deprecation cycle to save about **63** superfluous methods from
+{{CatalogFacade}} by making it more generic, and optionally remove the
+**8** dettach methods from {{Catalog}}. Depends on [GSIP 69|GSIP 69 -
+Catalog scalability enhancements].
 
 {toc:maxLevel=3}
 
@@ -25,14 +25,10 @@ that proposal arrives on trunk.
 
 **Under Discussion**, In Progress, Completed, Rejected, Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
 Explain in decent detail why you are putting forth the proposal.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -47,8 +43,6 @@ Method Math: total methods added: 7 (2 to CatalogInfo, 5 to
 CatalogFacade). Total methods removed: 71 (8 from CatalogInfo, 63 from
 CatalogFacade). Result: 64 less API methods for implementers to deal
 with.
-
-{anchor:reduce*crud*methods}
 
 ### API reduction by generifying CRUD methods:
 
@@ -81,184 +75,181 @@ methods.
 So, being a lower level API than {{Catalog}}, it would be good to
 *reduce* its API (i.e. going through a deprecation cycle) to the most
 basic and compact:\
-{code}\
-interface CatalogFacade{
 
-/\*\
- \* Minimal generic API\
- \*/
+    interface CatalogFacade{
 
-<T extends CatalogInfo> T add (T);\
- <T extends CatalogInfo> T remvoe (T);\
- <T extends CatalogInfo> T save (T);\
- /**\*\
-** `return the single object of type {`code T} that matches the given
-filter,\
- \* or {`code null} if no object matches the provided filter.
-     * `throws IllegalArgumentExeption if more than one object of type
-{`code T}
-     *         match the provided filter.
-     */
-    <T extends CatalogInfo> T get(Class<T> type, Predicate<T> filter) throws IllegalArgumentException;
-    <T extends CatalogInfo> int count(Class<T> of, Predicate<T> filter);
-    <T extends CatalogInfo> CloseableIterator<T> list(Class<T> of,
-                                                   Predicate<T> filter, 
-                                                   `Nullable Integer
-offset, \
- @Nullable Integer count);
+       /*
+        * Minimal generic API
+        */
 
-/\*\
- \* Additional non-generic methods\
- \*/\
- void dispose ();\
- Catalog getCatalog ();\
- void setCatalog (Catalog catalog);\
- void syncTo (CatalogFacade other);\
- DataStoreInfo getDefaultDataStore (WorkspaceInfo workspace);\
- void setDefaultDataStore (WorkspaceInfo workspace, DataStoreInfo
-store);\
- void setDefaultNamespace (NamespaceInfo defaultNamespace);\
- NamespaceInfo getDefaultNamespace ();\
- void setDefaultWorkspace (WorkspaceInfo workspace);\
- WorkspaceInfo getDefaultWorkspace ();\
-}\
-{code}
+        <T extends CatalogInfo> T add(T);
+        <T extends CatalogInfo> T remvoe(T);
+        <T extends CatalogInfo> T save(T);
+        /**
+         * @return the single object of type {@code T} that matches the given filter,
+         *         or {@code null} if no object matches the provided filter.
+         * @throws IllegalArgumentExeption if more than one object of type {@code T}
+         *         match the provided filter.
+         */
+        <T extends CatalogInfo> T get(Class<T> type, Predicate<T> filter) throws IllegalArgumentException;
+        <T extends CatalogInfo> int count(Class<T> of, Predicate<T> filter);
+        <T extends CatalogInfo> CloseableIterator<T> list(Class<T> of,
+                                                       Predicate<T> filter, 
+                                                       @Nullable Integer offset, 
+                                                       @Nullable Integer count);
+
+
+       /*
+        * Additional non-generic methods
+        */
+        void dispose();
+        Catalog getCatalog();
+        void setCatalog(Catalog catalog);
+        void syncTo(CatalogFacade other);
+        DataStoreInfo getDefaultDataStore(WorkspaceInfo workspace);
+        void setDefaultDataStore(WorkspaceInfo workspace, DataStoreInfo store);
+        void setDefaultNamespace(NamespaceInfo defaultNamespace);
+        NamespaceInfo getDefaultNamespace();
+        void setDefaultWorkspace(WorkspaceInfo workspace);
+        WorkspaceInfo getDefaultWorkspace();
+    }
 
 {{CatalogFacade}} client code would need to be updated as follows:
 
-{code}\
-import static org.geoserver.catalog.Predicates.\*;\
-class CatalogImpl{\
- //BEFORE\
- public void add (LayerInfo layer) {\
- …\
- facade.add (layer);//calls to CatalogFacade.add (LayerInfo)\
- }
+    import static org.geoserver.catalog.Predicates.*;
+    class CatalogImpl{
+        //BEFORE
+        public void add(LayerInfo layer) {
+            ...
+            facade.add(layer);//calls to CatalogFacade.add(LayerInfo)
+        }
 
-public void add (LayerGroupInfo layer) {\
- …\
- facade.add (layer);//calls to CatalogFacade.add (LayerGroupInfo)\
- }
+        public void add(LayerGroupInfo layer) {
+            ...
+            facade.add(layer);//calls to CatalogFacade.add(LayerGroupInfo)
+        }
 
-//AFTER\
- public void add (LayerInfo layer) {\
- …\
- facade.add (layer);//calls to CatalogFacade.add (T)\
- }
+        //AFTER
+        public void add(LayerInfo layer) {
+            ...
+            facade.add(layer);//calls to CatalogFacade.add(T)
+        }
 
-public void add (LayerGroupInfo layerGroup) {\
- …\
- facade.add (layerGroup);//calls to CatalogFacade.add (T)\
- }
+        public void add(LayerGroupInfo layerGroup) {
+            ...
+            facade.add(layerGroup);//calls to CatalogFacade.add(T)
+        }
 
-//BEFORE\
- public LayerInfo getLayer (String id) {\
- return facade.getLayer (id);\
- }
 
-public DataStoreInfo getDataStore (String id) {\
- return facade.getStore (id, DataStoreInfo.class);\
- }
+        //BEFORE
+        public LayerInfo getLayer(String id) {
+            return facade.getLayer(id);
+        }
 
-//AFTER\
- public LayerInfo getLayer (String id) {\
- return facade.get (LayerInfo.class, propertyEquals (“id”, id));\
- }
+        public DataStoreInfo getDataStore(String id) {
+            return facade.getStore(id, DataStoreInfo.class);
+        }
 
-public DataStoreInfo getDataStore (String id) {\
- return facade.get (DataStoreInfo.class, propertyEquals (“id”, id));\
- }
+        //AFTER
+        public LayerInfo getLayer(String id) {
+            return facade.get(LayerInfo.class, propertyEquals("id", id));
+        }
 
-//BEFORE\
- public StyleInfo getStyleByName (String name) {\
- return facade.getStyleByName (name);\
- }
+        public DataStoreInfo getDataStore(String id) {
+            return facade.get(DataStoreInfo.class, propertyEquals("id", id));
+        }
 
-public LayerInfo getLayerByName (String name) {\
- …\
- return facade.getLayerByName (name);\
- }
 
-//AFTER\
- public StyleInfo getStyleByName (String name) {\
- return facade.get (StyleInfo.class, propertyEquals (“name”, name));\
- }
+        //BEFORE
+        public StyleInfo getStyleByName(String name) {
+            return facade.getStyleByName(name);
+        }
 
-public LayerInfo getLayerByName (String name) {\
- …\
- return facade.get (LayerInfo.class, propertyEquals (“name”, name));\
- }
+        public LayerInfo getLayerByName(String name) {
+            ...
+            return facade.getLayerByName(name);
+        }
 
-//BEFORE\
- public List<LayerInfo> getLayers () {\
- return facade.getLayers ();\
- }
+        //AFTER
+        public StyleInfo getStyleByName(String name) {
+            return facade.get(StyleInfo.class, propertyEquals("name", name));
+        }
 
-public List<WorkspaceInfo> getWorkspaces () {\
- return facade.getWorkspaces (); \
- }
+        public LayerInfo getLayerByName(String name) {
+            ...
+            return facade.get(LayerInfo.class, propertyEquals("name", name));
+        }
 
-//AFTER\
- public List<LayerInfo> getLayers () {\
- CloseableIterator<LayerInfo> it = facade.list (\
- LayerInfo.class, acceptAll (), null, null);\
- try{\
- return Lists.newArrayList (it);\
- }finally{\
- it.close ();\
- }\
- }
 
-public List<WorkspaceInfo> getWorkspaces () {\
- CloseableIterator<WorkspaceInfo> it = facade.list (\
- WorkspaceInfo.class, acceptAll (), null, null);\
- try{\
- return Lists.newArrayList (it);\
- }finally{\
- it.close ();\
- }\
- }
+        //BEFORE
+        public List<LayerInfo> getLayers() {
+            return facade.getLayers();
+        }
 
-//BEFORE\
- public <T extends ResourceInfo> List<T> getResourcesByNamespace (\
- NamespaceInfo namespace, Class<T> clazz) {\
- return facade.getResourcesByNamespace (namespace, clazz);\
- }
+        public List<WorkspaceInfo> getWorkspaces() {
+            return facade.getWorkspaces(); 
+        }
 
-public <T extends ResourceInfo> List<T> getResourcesByStore (\
- StoreInfo store, Class<T> clazz) {\
- return facade.getResourcesByStore (store, clazz); \
- }
+        //AFTER
+        public List<LayerInfo> getLayers() {
+            CloseableIterator<LayerInfo> it = facade.list(
+                                         LayerInfo.class, acceptAll(), null, null);
+            try{
+                return Lists.newArrayList(it);
+            }finally{
+                it.close();
+            }
+        }
 
-//AFTER\
- public <T extends ResourceInfo> List<T> getResourcesByNamespace (\
- NamespaceInfo namespace, Class<T> clazz) {\
- Predicate<T> filter = propertyEquals (“namespace.id”, namespace.getId
-());\
- CloseableIterator<T> it = facade.list (clazz, filter, null, null);\
- try{\
- return Lists.newArrayList (it);\
- }finally{\
- it.close ();\
- }\
- }
+        public List<WorkspaceInfo> getWorkspaces() {
+            CloseableIterator<WorkspaceInfo> it = facade.list(
+                                      WorkspaceInfo.class, acceptAll(), null, null);
+            try{
+                return Lists.newArrayList(it);
+            }finally{
+                it.close();
+            }
+        }
 
-public <T extends ResourceInfo> List<T> getResourcesByStore (\
- StoreInfo store, Class<T> clazz) {\
- Predicate<T> filter = propertyEquals (“store.id”, store.getId ());\
- CloseableIterator<T> it = facade.list (clazz, filter, null, null);\
- try{\
- return Lists.newArrayList (it);\
- }finally{\
- it.close ();\
- }\
- }
 
-// and so forth\
-}\
-{code}
+        //BEFORE
+        public <T extends ResourceInfo> List<T> getResourcesByNamespace(
+                                           NamespaceInfo namespace, Class<T> clazz) {
+            return facade.getResourcesByNamespace(namespace, clazz);
+        }
 
-{anchor:dettach}
+
+        public <T extends ResourceInfo> List<T> getResourcesByStore(
+                StoreInfo store, Class<T> clazz) {
+            return facade.getResourcesByStore(store, clazz); 
+        }
+
+        //AFTER
+        public <T extends ResourceInfo> List<T> getResourcesByNamespace(
+                                           NamespaceInfo namespace, Class<T> clazz) {
+            Predicate<T> filter = propertyEquals("namespace.id", namespace.getId());
+            CloseableIterator<T> it = facade.list(clazz, filter, null, null);
+            try{
+                return Lists.newArrayList(it);
+            }finally{
+                it.close();
+            }
+        }
+
+
+        public <T extends ResourceInfo> List<T> getResourcesByStore(
+                StoreInfo store, Class<T> clazz) {
+            Predicate<T> filter = propertyEquals("store.id", store.getId());
+            CloseableIterator<T> it = facade.list(clazz, filter, null, null);
+            try{
+                return Lists.newArrayList(it);
+            }finally{
+                it.close();
+            }
+        }
+
+        // and so forth
+    }
 
 ### Get Rid of {{CatalogFacade.dettach (\*Info)}} methods:
 
@@ -290,22 +281,16 @@ the list.
 
 In any case, feedback welcomed.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 State here any backwards compatibility issues.
-
-{anchor:voting}
 
 Voting
 ------
@@ -320,8 +305,6 @@ Jukka Rahkonen: \
 Justin Deoliveira: \
 Phil Scadden: \
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

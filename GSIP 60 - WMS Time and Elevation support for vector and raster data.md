@@ -4,8 +4,7 @@ GSIP 60 - WMS Time and Elevation support for vector and raster data
 Overview
 --------
 
-{excerpt}Add support for Time and Elevation for vector and raster
-data{excerpt}
+Add support for Time and Elevation for vector and raster data
 
 {toc:maxLevel=2}
 
@@ -23,15 +22,11 @@ but should be possible to do with some effort.
 Choose one of: Under Discussion, In Progress, **Completed**, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
 Add explicit support for TIME, ELEVATION and other generic dimensions in
 WMS for both raster and vector data.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -118,22 +113,16 @@ The WMS capabilities (both 1.1 and 1.3) documents will be extended to
 advertise time/elevation support on the layers that have ND support
 enabled.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 State here any backwards compatibility issues.
-
-{anchor:voting}
 
 Voting
 ------
@@ -149,8 +138,6 @@ Jody Garnett: +1\
 Mark Leslie:\
 Rob Atkinson:\
 Simone Giannecchini: +1
-
-{anchor:links}
 
 Links
 -----

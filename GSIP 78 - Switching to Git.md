@@ -4,8 +4,7 @@ GSIP 78 - Switching to Git
 Overview
 --------
 
-{excerpt}Switching the version control system from Subversion to
-Git.{excerpt}
+Switching the version control system from Subversion to Git.
 
 {toc:maxLevel=2}
 
@@ -20,8 +19,6 @@ Justin Deoliveira
 #### State
 
 **Under Discussion**, In Progress, Completed, Rejected, Deferred
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -41,8 +38,6 @@ The list goes on. Essentially exactly the same motivation for the
 [GeoTools
 switch](http://docs.codehaus.org/display/GEOTOOLS/Transition+to+GitHub)
 .
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -79,19 +74,13 @@ Done.
 
 To be done.
 
-{anchor:feedback}
-
 Feedback
 --------
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
 
 State here any backwards compatibility issues.
-
-{anchor:voting}
 
 Voting
 ------
@@ -105,8 +94,6 @@ Jody Garnett: +1\
 Mark Leslie:\
 Rob Atkinson:\
 Simone Giannecchini: +1
-
-{anchor:links}
 
 Links
 -----

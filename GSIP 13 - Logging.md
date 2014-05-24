@@ -4,7 +4,7 @@ GSIP 13 - Logging
 Overview
 --------
 
-{excerpt}Improving GeoServer logging.{excerpt}
+Improving GeoServer logging.
 
 #### Proposed By
 
@@ -36,10 +36,10 @@ Other wiki discussions:
 
 #### Voting History
 
-Justin Deoliveira \\+1\
-Jody Garnett \\+1\
-Rob Hranac \\+1\
-Chris Holmes \\+1
+Justin Deoliveira +1\
+Jody Garnett +1\
+Rob Hranac +1\
+Chris Holmes +1
 
 Motivations
 -----------
@@ -102,26 +102,25 @@ Implementation
 In Geotools is a class called “CommonHandler” which can take a
 java.logging Logger and re-direct its output to an apache common-logging
 Logger. In this way all the code already written like this:\
-{code}\
-java.util.logger.Logger LOGGER = java.util.logger.Logger.getLogger
-(“org.geotools.data”);\
-LOGGER.fine (“Here’s a fine-level log message”);\
-LOGGER.info (“Here’s an info-level log message”);\
-{code}\
+
+    java.util.logger.Logger LOGGER = java.util.logger.Logger.getLogger("org.geotools.data");
+    LOGGER.fine("Here's a fine-level log message");
+    LOGGER.info("Here's an info-level log message");
+
 will be transparently re-directed to a commons-logging implementation,
 without any fore-knowledge by the programmer, or changes in the code.
 
 This CommonHandler class is configured by the Logging utility class (in
 the metadata module). To redirect a Logger to commons-logging, run the
 following code:\
-{code}\
-new Logging (“org.geotools.data”).redirectToCommonsLogging ();\
-{code}\
+
+    new Logging("org.geotools.data").redirectToCommonsLogging();
+
 There is a suggestion that instead of doing this on a package-by-package
 basis, we could do all loggers in one fell swoop:\
-{code}\
-new Logging (Logging.ALL).redirectToCommonsLogging ();\
-{code}\
+
+    new Logging(Logging.ALL).redirectToCommonsLogging();
+
 This seems undesirable because it would ‘hijack’ all loggers across the
 entire java logging spectrum. In a shared J2EE environment, there may be
 other loggers who we **don’t** want to apply our commons-logging
@@ -169,7 +168,8 @@ initialized ):\
  </listener>\
 …\
 </web-app>\
-{code}\
+
+<pre>
 A complete implementation of the {{LoggingStartupContextListener}} would
 also involve an implementation of {{contextDestroyed}} which would
 persist out the logging configuration.

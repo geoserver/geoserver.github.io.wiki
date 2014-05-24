@@ -4,7 +4,7 @@ GSIP 75 - Exception I18n
 Overview
 --------
 
-{excerpt}Adding ability to localize exception messages.{excerpt}
+Adding ability to localize exception messages.
 
 {info}\
 This proposal is actually implemented as part of [GSIP 71 - New Security
@@ -25,8 +25,6 @@ Justin Deoliveira
 
 Under Discussion, In Progress, **Completed**, Rejected, Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -39,8 +37,6 @@ What is not the goal of this proposal is to do a comprehensive
 localization of every exception message emitted by GeoServer. This is
 meant to be built-up over time, the same way translations of the wicket
 ui are.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -61,28 +57,25 @@ GeoServer extend from. These subclasses add two additional properties:
 
 The following is an excerpt from the {{GeoServerException}} class:
 
-{code}\
-public class GeoServerException extends Exception {
+    public class GeoServerException extends Exception {
 
-/**\* id for the exception, used to locate localized message for the
-exception**/\
- String id;
+        /** id for the exception, used to locate localized message for the exception */
+        String id;
 
-/**\* arguments to pass into the localized exception message**/\
- Object[] args;
+        /** arguments to pass into the localized exception message */
+        Object[] args;
 
-@Override\
- public String getMessage () {\
- if (id == null) {\
- return super.getMessage ();\
- }
+        @Override
+        public String getMessage() {
+            if (id == null) {
+                return super.getMessage();
+            }
 
-String localized = GeoServerExceptions.localize (this);\
- return localized != null ? localized : super.getMessage ();\
- }
+            String localized = GeoServerExceptions.localize(this);
+            return localized != null ? localized : super.getMessage();
+        }
 
-}\
-{code}
+    }
 
 The {{getMessage ()}} method is overridden and a utility method,
 {{GeoServerExceptions.localize}}, is delegated to. The {{localize}}
@@ -106,10 +99,7 @@ message bundles are key value pairs in which the keys consist of an
 exception class name and exception id pair, and the values being the
 translated messages. For example consider the following entry.
 
-{code}\
-XMLSecurityConfigException.FILENAME*CHANGE*INVALID=Cannot change file
-name from {0} to {1}\
-{code}
+    XMLSecurityConfigException.FILENAME_CHANGE_INVALID=Cannot change file name from {0} to {1}
 
 In the above “XMLSecurityConfigException” is the non-qualified exception
 class name, and “FILENAME*CHANGE*INVALID” is the exception identifier.
@@ -139,41 +129,31 @@ exception identifier.
 Let us consider a full example of creating a localized exception. First
 the exception class itself:
 
-{code}\
-public class FooException extends GeoServerException {
+    public class FooException extends GeoServerException {
 
-public static final String HELLO\_$1 = “HELLO”;
+       public static final String HELLO_$1 = "HELLO";
 
-public FooException (String id, Object[] args) {\
- super (id);\
- setArgs (args);\
- } \
-}\
-{code}
+       public FooException(String id, Object[] args) {
+         super(id);
+         setArgs(args);
+       } 
+    }
 
 We create public constants on the class for each of the exception
 identifiers to implement. Throwing this exception would look something
 like:
 
-{code}\
-throw new FooException (HELLO\_$1, new Object[]{“Bob”});\
-{code}
+    throw new FooException(HELLO_$1, new Object[]{"Bob"});
 
 In the root of the module we would then create a default message bundle
 named “GeoServerException.properites” with the following contents:
 
-{code}\
-FooException.HELLO=Hello {0}\
-{code}
+    FooException.HELLO=Hello {0}
 
 And additional bundles for each supported language, for example
 [GeoServerException\_fr.properties]()
 
-{code}\
-FooException.HELLO=Bounjour {0}\
-{code}
-
-{anchor:feedback}
+    FooException.HELLO=Bounjour {0}
 
 Feedback
 --------
@@ -181,14 +161,10 @@ Feedback
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 None.
-
-{anchor:voting}
 
 Voting
 ------
@@ -202,8 +178,6 @@ Jody Garnett:\
 Mark Leslie:\
 Rob Atkinson:\
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

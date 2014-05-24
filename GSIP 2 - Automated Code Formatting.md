@@ -4,8 +4,8 @@ GSIP 2 - Automated Code Formatting
 Overview
 --------
 
-{excerpt}**Adding automated code formatting to the maven build so that
-code formatting is always done.** {excerpt}\
+**Adding automated code formatting to the maven build so that code
+formatting is always done.** \
 **Proposed By:**\
 Justin Deoliveira\
 **Proposal Type:**\
@@ -15,11 +15,11 @@ Process\
 **State:**\
 Aproved, waiting on Jalopy bug (s)\
 **Voting history:**\
-Jody Garnett \\+1\
-Rob Atkinson \\+1\
+Jody Garnett +1\
+Rob Atkinson +1\
 Alessio Fabiani&nbsp;+1\
-Andrea Aime \\+1\
-Gabriel Roldán \\+1
+Andrea Aime +1\
+Gabriel Roldán +1
 
 #### Links
 
@@ -69,25 +69,25 @@ Implementation
 --------------
 
 The initial pom setup can go as follows:\
-{code}\
-<plugin>\
- <groupId>org.codehaus.mojo</groupId>\
- <artifactId>jalopy-maven-plugin</artifactId>\
- <configuration>\
- <convention>jalopy.xml</convention>\
- <failOnError>false</failOnError>\
- </configuration>\
-</plugin>\
-{code}\
+
+    <plugin>
+      <groupId>org.codehaus.mojo</groupId>
+      <artifactId>jalopy-maven-plugin</artifactId>
+      <configuration>
+         <convention>jalopy.xml</convention>
+         <failOnError>false</failOnError>
+       </configuration>
+    </plugin>
+
 Setting up the formatter to run on a compile :\
-{code}\
-<execution>\
- <phase>compile</phase>\
- <goals>\
- <goal>format</goal>\
- </goals>\
- </execution>\
-{code}\
+
+    <execution>
+        <phase>compile</phase>
+        <goals>
+          <goal>format</goal>
+        </goals>
+      </execution>
+
 The [jalopy geoserver convention|\^geoserverjalopy.xml] attached to this
 page is a plain java coding convention with 100 colums wrapping and a
 custom Geoserver header.\

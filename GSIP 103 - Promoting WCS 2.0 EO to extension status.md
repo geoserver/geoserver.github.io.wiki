@@ -4,8 +4,7 @@ GSIP 103 - Promoting WCS 2.0 EO to extension status
 Overview
 --------
 
-{excerpt}Promote the WCS 2.0 Earth Observation module to extension
-status{excerpt}
+Promote the WCS 2.0 Earth Observation module to extension status
 
 {toc:maxLevel=2}
 
@@ -22,8 +21,6 @@ Andrea Aime
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -35,8 +32,6 @@ sub-coverage of a set from GetCoverage, even if the coverage itself is
 not listed in the capabilities document (and a bunch of other
 requirements about WCS 2.0 abilities that we support for the core
 version already).
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -62,22 +57,16 @@ The module has a page in the user manual: not yet, it will be added in
 the pull request to complete this proposal\
 The maintainer has signed the GeoServer contributor Agreement: yes
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 No backwards compatibility issues should arise.
-
-{anchor:voting}
 
 Voting
 ------
@@ -92,8 +81,6 @@ Jukka Rahkonen: \
 Justin Deoliveira: +1\
 Phil Scadden: \
 Simone Giannecchini: +0
-
-{anchor:links}
 
 Links
 -----

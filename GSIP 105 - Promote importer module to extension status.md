@@ -4,8 +4,8 @@ GSIP 105 - Promote importer module to extension status
 Overview
 --------
 
-{excerpt}A quick summary of the proposal. Use a single sentence to sum
-up the proposal. Save the “why” for the Motivation section.{excerpt}
+A quick summary of the proposal. Use a single sentence to sum up the
+proposal. Save the “why” for the Motivation section.
 
 {toc:maxLevel=2}
 
@@ -22,8 +22,6 @@ Andrea Aime
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -31,8 +29,6 @@ The importer module eases in a significant way the configuration of
 large amounts of layer for those that are not interested in using REST
 config directly, and provides its own REST api to manage large data
 imports with ease.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -57,22 +53,16 @@ Graduation checklist:
     documentation page, more about REST API is incoming
 -   The maintainer has signed the GeoServer contributor Agreement: yes
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 State here any backwards compatibility issues.
-
-{anchor:voting}
 
 Voting
 ------
@@ -87,8 +77,6 @@ Jukka Rahkonen: \
 Justin Deoliveira: +1\
 Phil Scadden: \
 Simone Giannecchini: +0
-
-{anchor:links}
 
 Links
 -----

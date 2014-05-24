@@ -4,8 +4,8 @@ GSIP 49 - WMS module cleanup and refactoring
 Overview
 --------
 
-{excerpt}Clean up packages, javadocs and port the seven years old code
-to the current Dispatcher architecture{excerpt}
+Clean up packages, javadocs and port the seven years old code to the
+current Dispatcher architecture
 
 {toc:maxLevel=2}
 
@@ -22,8 +22,6 @@ Gabriel Roldan
 Choose one of: Under Discussion, In Progress, **Completed**, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -37,8 +35,6 @@ packages.
 
 The need to fix this situation has been known from a long time, so it
 should be time to finally do it.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -67,8 +63,6 @@ distributed among about 80 separate commits in a GitHub branch:
 
 The branch is being reviewed as part of the FOSS4G 2010 code sprint by
 Andrea, Gabriel and Justin.
-
-{anchor:feedback}
 
 Feedback
 --------
@@ -101,15 +95,11 @@ there is just one object looking for delegates in the Spring context)\
 \* (/) **done** Need to run the WMS 1.1 CITE tests against the new
 branch
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 Changes will break backwards compatibility with map producers that might
 have been developed outside of the GeoServer source code.
-
-{anchor:voting}
 
 Voting
 ------
@@ -126,8 +116,6 @@ Mark Leslie:
 
 Gabriel Roldan +1\
 Justin Deoliveira: +1
-
-{anchor:links}
 
 Links
 -----

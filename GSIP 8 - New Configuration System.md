@@ -4,8 +4,8 @@ GSIP 8 - New Configuration System
 Overview
 --------
 
-{excerpt}Adding a new configuration subsystem that is easier to maintain
-and more effective then the one currently in place.{excerpt}
+Adding a new configuration subsystem that is easier to maintain and more
+effective then the one currently in place.
 
 #### Proposed By
 
@@ -97,66 +97,62 @@ FeatureTypeInfo object.
 
 BEFORE:
 
-{code}\
-package org.vfny.geoserver.global;
+    package org.vfny.geoserver.global;
 
-class FeatureTypeInfo {
+    class FeatureTypeInfo {
 
-String name;\
- String abstract;\
- …
+      String name;
+      String abstract;
+      ...
 
-String getName () {\
- return name;\
- }
+      String getName() {
+         return name;
+      }
 
-void setName ( String name ) {
+      void setName( String name ) {
 
-}
+      }
 
-String getAbstract () {\
- return abstract;\
- }
+      String getAbstract() {
+         return abstract;
+      }
 
-void setAbstract ( String abstract) {\
- this.abstract = abstract;\
- }
+      void setAbstract( String abstract) {
+         this.abstract = abstract;
+      }
 
-…
+      ...   
 
-}\
-{code}
+    }
 
 AFTER:
 
-{code}\
-package org.vfny.geoserver.global;
+    package org.vfny.geoserver.global;
 
-`deprecated use {`link org.geoserver.catalog.FeatureTypeInfo}\
-class FeatureTypeInfo {
+    @deprecated use {@link org.geoserver.catalog.FeatureTypeInfo}
+    class FeatureTypeInfo {
 
-org.geoserver.catalog.FeatureTypeInfo delegate;
+      org.geoserver.catalog.FeatureTypeInfo delegate;
 
-String getName () {\
- return delegate.getName ();\
- }
+      String getName() {
+         return delegate.getName();
+      }
 
-void setName ( String name ) {\
- delegate.setName ( name );\
- }
+      void setName( String name ) {
+         delegate.setName( name );
+      }
 
-String getAbstract () {\
- return delegate.getAbstract ();\
- }
+      String getAbstract() {
+         return delegate.getAbstract();
+      }
 
-void setAbstract ( String abstract) {\
- delegate.setAbstract ( abstract );\
- }
+      void setAbstract( String abstract) {
+         delegate.setAbstract( abstract );
+      }
 
-…
+      ...   
 
-}\
-{code}
+    }
 
 This process is repeated for all config objects. The following mappings
 are made:
@@ -216,45 +212,42 @@ the configuration beans. Consider DataStoreInfo:
 
 BEFORE:
 
-{code}\
-class DataStoreInfo {
+    class DataStoreInfo {
 
-DataStore dataStore;
+      DataStore dataStore;
 
-…
+      ...
 
-DataStore getDataStore () {
+      DataStore getDataStore() {
 
-if ( dataStore != null ) {\
- return dataStore;\
- }
 
-//grab the datastore factory\
- DataStoreFactory factory = DataStoreFactory.aquire ( connectionParams
-);
+         if ( dataStore != null ) {
+            return dataStore;
+         }
 
-//create the datastore \
- dataStore = factory.createDataStore (connectionParams );
 
-return datastore;\
- }\
-}\
-{code}
+         //grab the datastore factory
+         DataStoreFactory factory = DataStoreFactory.aquire( connectionParams );
+
+         //create the datastore 
+         dataStore = factory.createDataStore(connectionParams );
+
+         return datastore;
+      }
+    }
 
 AFTER:
 
-{code}\
-class DataStoreInfo {
+    class DataStoreInfo {
 
-Catalog catalog;
+      Catalog catalog;
 
-…
+      ...
 
-DataStore getDataStore () {\
- return catalog.getResourcePool ().getDataStore ( this );\
- }\
-}\
-{code}
+      DataStore getDataStore() {
+         return catalog.getResourcePool().getDataStore( this );
+      }
+    }
 
 The {{ResourcePool}} object is a singleton, and stays around for the
 life of the GeoServer instance.

@@ -4,7 +4,7 @@ GSIP 33 - REST configuration module
 Overview
 --------
 
-{excerpt}REST configuration interface for GeoServer.{excerpt}
+REST configuration interface for GeoServer.
 
 [Motivation|\#motivation]\
 [Proposal|\#proposal]\
@@ -25,8 +25,6 @@ Justin Deoliveira
 
 Under Discussion In Progress, **Completed**, Rejected, Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -34,8 +32,6 @@ An interface for programatically configuring a geoserver instance is
 something that has been needed for quite some time. The trend toward
 RESTful services makes it an ideal candidate for implementing such an
 interface.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -57,19 +53,13 @@ review and major overhaul. Currently the module contains only interfaces
 to allow the configuration of data. Configuring services is something
 yet to be implemented.
 
-{anchor:feedback}
-
 Feedback
 --------
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
 
 This proposal is additive. No backwards compatibility issues involved.
-
-{anchor:voting}
 
 Voting
 ------
@@ -80,8 +70,6 @@ Justin Deoliveira: +1\
 Jody Garnett: +1\
 Saul Farber:\
 Rob Atkinson:
-
-{anchor:links}
 
 Links
 -----

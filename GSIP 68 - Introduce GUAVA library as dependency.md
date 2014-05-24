@@ -4,10 +4,9 @@ GSIP 68 - Introduce GUAVA library as dependency
 Overview
 --------
 
-{excerpt}Introduce
-[guava-libraries](http://code.google.com/p/guava-libraries/) as a
-GeoServer core dependency and provide some general guidelines on when,
-why, and how to use them{excerpt}
+Introduce [guava-libraries](http://code.google.com/p/guava-libraries/)
+as a GeoServer core dependency and provide some general guidelines on
+when, why, and how to use them
 
 {toc:maxLevel=2}
 
@@ -23,8 +22,6 @@ Gabriel Roldan
 
 **Completed**
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -32,8 +29,6 @@ I’ve been using some of the guava utilities for the most part of last
 year in other GeoServer related projects. At the mailing list we decided
 a GSIP would be worth it as an introduction to its benefits and as a
 reference for other GeoServer developers.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -79,13 +74,12 @@ JDK.
 ### How easy is to add it?
 
 It’s on maven central, so just:\
-{code}\
- <dependency>\
- <groupId>com.google.guava</groupId>\
- <artifactId>guava</artifactId>\
- <version>11.0.1</version>\
- </dependency>\
-{code}
+
+       <dependency>
+          <groupId>com.google.guava</groupId>
+          <artifactId>guava</artifactId>
+          <version>11.0.1</version>
+        </dependency>
 
 ### What about size/footprint
 
@@ -112,68 +106,66 @@ far.
 concurrent updates without thread contention.)\
  - For the cases where resource clean up needs to be done upon entry eviction, encapsulates the cache population logic and entry eviction hooks into a single object, so\
 related logic remains close.:\
-{code}
 
-….\
- CacheLoader<String, DataAccess> loader = new DataStoreLoader ();\
- Cache<String, DataAccess> dataStoreCache = CacheBuilder.newBuilder ()\
- .concurrencyLevel (10)\
- .expireAfterAccess (10, TimeUnit.MINUTES)\
- .initialCapacity (10);\
- .maximumSize (100)\
- .softValues ();\
- .removalListener (loader)\
- .build (loader);
 
-….\
- class DataStoreLoader \
- extends CacheLoader<String, DataAccess> \
- implements RemovalListener<String, DataAccess> {
+     ....
+     CacheLoader<String, DataAccess> loader = new DataStoreLoader();
+     Cache<String, DataAccess> dataStoreCache = CacheBuilder.newBuilder()
+       .concurrencyLevel(10)
+       .expireAfterAccess(10, TimeUnit.MINUTES)
+       .initialCapacity(10);
+       .maximumSize(100)
+       .softValues();
+       .removalListener(loader)
+       .build(loader);
 
-`Override
-     public DataAccess load(String id) throws Exception {
-       DataAccess dataStore = ....
-       return dataStore;
-     }
 
-     `Override\
- public void onRemoval (RemovalNotification<String, DataAccess>
-notification) { \
- String id = notification.getKey ();\
- DataAccess da = notification.getValue ();\
- try {\
- da.dispose ();\
- } catch (Exception e) {\
- LOGGER.log (Level.WARNING, e.getMessage (), e);\
- }\
- }\
- }\
-{code}\
+     ....
+     class DataStoreLoader 
+                extends CacheLoader<String, DataAccess> 
+                implements RemovalListener<String, DataAccess> {
+
+         @Override
+         public DataAccess load(String id) throws Exception {
+           DataAccess dataStore = ....
+           return dataStore;
+         }
+
+         @Override
+         public void onRemoval(RemovalNotification<String, DataAccess> notification) {       
+             String id = notification.getKey();
+             DataAccess da = notification.getValue();
+             try {
+                 da.dispose();
+              } catch (Exception e) {
+                 LOGGER.log(Level.WARNING, e.getMessage(), e);
+              }
+         }
+      }
+
 - Eliminates the need for the [“double checked logic
 anti-pattern”](http://en.wikipedia.org/wiki/Double-checked_locking) , so
 that every get method on cacheable contents becomes basically:\
-{code}\
- public void getFoo (someKey){\
- return fooCache.get (someKey);\
- }\
-{code}
+
+       public void getFoo(someKey){
+          return fooCache.get(someKey);
+       }
 
 instead of\
-{code}\
- public void getFoo (someKey){\
- Foo foo = fooCache.get (someKey);\
- if ( foo == null ){\
- synchronized (fooCache){\
- foo = fooCache.get (someKey);\
- if ( foo == null ){\
- foo = ….\
- fooCache.put (someKey, foo);\
- }\
- }\
- }\
- return foo;\
- }\
-{code}
+
+     public void getFoo(someKey){
+        Foo foo = fooCache.get(someKey);
+        if( foo == null ){
+           synchronized(fooCache){
+             foo = fooCache.get(someKey);
+             if( foo == null ){
+                foo = ....
+                fooCache.put(someKey, foo);
+             }
+           }
+        }
+        return foo;
+     }
 
 Here’s a [complete
 patch|[https://github.com/groldan/geoserver/commit/b66df1c84ffd43846c12432255617cbdb3d85816\#diff-1](https://github.com/groldan/geoserver/commit/b66df1c84ffd43846c12432255617cbdb3d85816#diff-1)]
@@ -186,245 +178,227 @@ good thing to have once/if this proposal is accepted.
 
 #### Collection utilities and functional style programming
 
-{code}\
-class GeoServerDataProvider<T>{\
-…\
- `Before
-  public Iterator<T> iterator(int first, int count) {
-      List<T> items = getFilteredItems();
+    class GeoServerDataProvider<T>{
+    ...
+      @Before
+      public Iterator<T> iterator(int first, int count) {
+          List<T> items = getFilteredItems();
 
-      // global sorting
-      Comparator<T> comparator = getComparator(getSort());
-      if (comparator != null) {
-          Collections.sort(items, comparator);
+          // global sorting
+          Comparator<T> comparator = getComparator(getSort());
+          if (comparator != null) {
+              Collections.sort(items, comparator);
+          }
+
+          // in memory paging
+          int last = first + count;
+          if (last > items.size())
+              last = items.size();
+          return items.subList(first, last).iterator();
       }
 
-      // in memory paging
-      int last = first + count;
-      if (last > items.size())
-          last = items.size();
-      return items.subList(first, last).iterator();
-  }
+      @After
+      public Iterator<T> iterator(int first, int count) {
+          Iterable<T> items = getFilteredItems();
 
-  `After\
- public Iterator<T> iterator (int first, int count) {\
- Iterable<T> items = getFilteredItems ();
+          // global sorting
+          Comparator<T> comparator = getComparator(getSort());
+          if (comparator != null) {
+              items = Ordering.from(comparator).sortedCopy(items);
+          }
 
-// global sorting\
- Comparator<T> comparator = getComparator (getSort ());\
- if (comparator != null) {\
- items = Ordering.from (comparator).sortedCopy (items);\
- }
+          // in memory paging
+          Iterator<T> iterator = items.iterator();
+          Iterators.skip(iterator, first);
+          return Iterators.limit(iterator, count);
+      }
 
-// in memory paging\
- Iterator<T> iterator = items.iterator ();\
- Iterators.skip (iterator, first);\
- return Iterators.limit (iterator, count);\
- }
+      @Before
+      protected List<T> getFilteredItems() {
+         List<T> items = getItems();
 
-`Before
-  protected List<T> getFilteredItems() {
-     List<T> items = getItems();
+         // if needed, filter
+         if (keywords != null && keywords.length > 0) {
+             return filterByKeywords(items);
+         } else {
+             // make a deep copy anyways, the catalog does not do that for us
+             return new ArrayList<T>(items);
+         }
+      }
 
-     // if needed, filter
-     if (keywords != null && keywords.length > 0) {
-         return filterByKeywords(items);
-     } else {
-         // make a deep copy anyways, the catalog does not do that for us
-         return new ArrayList<T>(items);
-     }
-  }
+      @After
+      protected Iterable<T> getFilteredItems() {
+          Iterable<T> items = getItems();
 
-  `After\
- protected Iterable<T> getFilteredItems () {\
- Iterable<T> items = getItems ();
-
-// if needed, filter\
- if (keywords != null && keywords.length \> 0) {\
- return filterByKeywords (items);\
- } else {\
- return items;\
- }\
- }
-
-`Before
-  private List<T> filterByKeywords(List<T> items) {
-      List<T> result = new ArrayList<T>();
-     final Matcher[] matchers = getMatchers();
-
-      List<Property<T>> properties = getProperties();
-      for (T item : items) {
-          ITEM:
-          // find any match of any pattern over any property
-          for (Property<T> property : properties) {
-              Object value = property.getPropertyValue(item);
-              // brute force check for keywords
-              for (Matcher matcher : matchers) {
-                  matcher.reset(String.valueOf(value));
-                  if (matcher.matches()) {
-                      result.add(item);
-                      break ITEM;
-                  }
-              }
+          // if needed, filter
+          if (keywords != null && keywords.length > 0) {
+              return filterByKeywords(items);
+          } else {
+              return items;
           }
       }
 
-      return result;
-  }
+      @Before
+      private List<T> filterByKeywords(List<T> items) {
+          List<T> result = new ArrayList<T>();
+         final Matcher[] matchers = getMatchers();
 
-  `After\
- private Iterable<T> filterByKeywords (Iterable<T> items) {\
- final Matcher[] matchers = getMatchers ();\
- final List<Property<T>\> properties = getProperties ();
-
-Predicate<T> filter = new Predicate<T>() {\
- `Override
-          public boolean apply(T item) {
+          List<Property<T>> properties = getProperties();
+          for (T item : items) {
+              ITEM:
+              // find any match of any pattern over any property
               for (Property<T> property : properties) {
                   Object value = property.getPropertyValue(item);
                   // brute force check for keywords
                   for (Matcher matcher : matchers) {
                       matcher.reset(String.valueOf(value));
                       if (matcher.matches()) {
-                          return true;
+                          result.add(item);
+                          break ITEM;
                       }
                   }
               }
-              return false;
           }
-      };
 
-      return Iterables.filter(items, filter);
-  }
+          return result;
+      }
 
-}
+      @After
+      private Iterable<T> filterByKeywords(Iterable<T> items) {
+          final Matcher[] matchers = getMatchers();
+          final List<Property<T>> properties = getProperties();
 
-{code}
+          Predicate<T> filter = new Predicate<T>() {
+              @Override
+              public boolean apply(T item) {
+                  for (Property<T> property : properties) {
+                      Object value = property.getPropertyValue(item);
+                      // brute force check for keywords
+                      for (Matcher matcher : matchers) {
+                          matcher.reset(String.valueOf(value));
+                          if (matcher.matches()) {
+                              return true;
+                          }
+                      }
+                  }
+                  return false;
+              }
+          };
 
-h4. More functional style programming with functors
+          return Iterables.filter(items, filter);
+      }
 
-h5. Before
+    }
 
-{code}
-class CatalogConfiguration implements org.geowebcache.config.Configuration{
-...
-    `Override\
- public Iterable<GeoServerTileLayer> getLayers () {\
- List<LayerGroupInfo> layerGroups = catalog.getLayerGroups ();\
- List<LayerInfo> layerInfos = catalog.getLayers ();\
- List[] sublists = { layerInfos, layerGroups };\
- CompositeList composite = new CompositeList (sublists);\
- LazyGeoServerTileLayerList tileLayers = new LazyGeoServerTileLayerList
-(composite, this);\
- return tileLayers;\
- }
+#### More functional style programming with functors
 
-private static class CompositeList extends AbstractList
+##### Before
 
-<Object>
-{
-
-private final List
-
-<Object>
-[] decorated;
-
-`SuppressWarnings("unchecked")
-        public CompositeList(List[] sublists) {
-            this.decorated = sublists;
+    class CatalogConfiguration implements org.geowebcache.config.Configuration{
+    ...
+        @Override
+        public Iterable<GeoServerTileLayer> getLayers() {
+            List<LayerGroupInfo> layerGroups = catalog.getLayerGroups();
+            List<LayerInfo> layerInfos = catalog.getLayers();
+            List[] sublists = { layerInfos, layerGroups };
+            CompositeList composite = new CompositeList(sublists);
+            LazyGeoServerTileLayerList tileLayers = new LazyGeoServerTileLayerList(composite, this);
+            return tileLayers;
         }
 
-        `Override\
- public Object get (final int index) {\
- int subIndex = index;\
- List
+        private static class CompositeList extends AbstractList<Object> {
 
-<Object>
-sublist;\
- for (int i = 0; i < decorated.length; i++) {\
- sublist = decorated[i];\
- if (subIndex < sublist.size ()) {\
- return sublist.get (subIndex);\
- }\
- subIndex -= sublist.size ();\
- }\
- throw new IndexOutOfBoundsException ();\
- }
+            private final List<Object>[] decorated;
 
-`Override
-        public int size() {
-            int size = 0;
-            List<Object> sublist;
-            for (int i = 0; i < decorated.length; i++) {
-                sublist = decorated[i];
-                size += sublist.size();
+            @SuppressWarnings("unchecked")
+            public CompositeList(List[] sublists) {
+                this.decorated = sublists;
             }
-            return size;
-        }
-    }
 
-    private static class LazyGeoServerTileLayerList extends AbstractList<GeoServerTileLayer> {
-
-        private final List<Object> infos;
-
-        private final CatalogConfiguration mediator;
-
-        public LazyGeoServerTileLayerList(final List<Object> infos,
-                final CatalogConfiguration catalogConfiguration) {
-            this.infos = infos;
-            this.mediator = catalogConfiguration;
-        }
-
-        `Override\
- public GeoServerTileLayer get (int index) {\
- Object object = infos.get (index);\
- if (object instanceof LayerInfo) {\
- return new GeoServerTileLayer (mediator, (LayerInfo) object);\
- } else if (object instanceof LayerGroupInfo) {\
- return new GeoServerTileLayer (mediator, (LayerGroupInfo) object);\
- }\
- throw new IllegalStateException ();\
- }
-
-`Override
-        public int size() {
-            return infos.size();
-        }
-    }
-}
-{code}
-
-h5. After
-
-{code}
-class CatalogConfiguration implements org.geowebcache.config.Configuration{
-...
-    `Override\
- public Iterable<GeoServerTileLayer> getLayers () {
-
-Iterable<GeoServerTileLayer> layers = Iterables.transform
-(catalog.getLayers (),\
- new Function<LayerInfo, GeoServerTileLayer>() {\
- `Override
-                    public GeoServerTileLayer apply(LayerInfo layer) {
-                        CatalogConfiguration mediator = CatalogConfiguration.this;
-                        return new GeoServerTileLayer(mediator, layer);
+            @Override
+            public Object get(final int index) {
+                int subIndex = index;
+                List<Object> sublist;
+                for (int i = 0; i < decorated.length; i++) {
+                    sublist = decorated[i];
+                    if (subIndex < sublist.size()) {
+                        return sublist.get(subIndex);
                     }
-                });
+                    subIndex -= sublist.size();
+                }
+                throw new IndexOutOfBoundsException();
+            }
 
-        Iterable<GeoServerTileLayer> layersGroups = Iterables.transform(catalog.getLayerGroups(),
-                new Function<LayerGroupInfo, GeoServerTileLayer>() {
-                    `Override\
- public GeoServerTileLayer apply (LayerGroupInfo layerGroup) {\
- CatalogConfiguration mediator = CatalogConfiguration.this;\
- return new GeoServerTileLayer (mediator, layerGroup);\
- }\
- });
+            @Override
+            public int size() {
+                int size = 0;
+                List<Object> sublist;
+                for (int i = 0; i < decorated.length; i++) {
+                    sublist = decorated[i];
+                    size += sublist.size();
+                }
+                return size;
+            }
+        }
 
-return Iterables.concat (layers, layersGroups);\
- }\
-}\
-{code}
+        private static class LazyGeoServerTileLayerList extends AbstractList<GeoServerTileLayer> {
+
+            private final List<Object> infos;
+
+            private final CatalogConfiguration mediator;
+
+            public LazyGeoServerTileLayerList(final List<Object> infos,
+                    final CatalogConfiguration catalogConfiguration) {
+                this.infos = infos;
+                this.mediator = catalogConfiguration;
+            }
+
+            @Override
+            public GeoServerTileLayer get(int index) {
+                Object object = infos.get(index);
+                if (object instanceof LayerInfo) {
+                    return new GeoServerTileLayer(mediator, (LayerInfo) object);
+                } else if (object instanceof LayerGroupInfo) {
+                    return new GeoServerTileLayer(mediator, (LayerGroupInfo) object);
+                }
+                throw new IllegalStateException();
+            }
+
+            @Override
+            public int size() {
+                return infos.size();
+            }
+        }
+    }
+
+##### After
+
+    class CatalogConfiguration implements org.geowebcache.config.Configuration{
+    ...
+        @Override
+        public Iterable<GeoServerTileLayer> getLayers() {
+
+            Iterable<GeoServerTileLayer> layers = Iterables.transform(catalog.getLayers(),
+                    new Function<LayerInfo, GeoServerTileLayer>() {
+                        @Override
+                        public GeoServerTileLayer apply(LayerInfo layer) {
+                            CatalogConfiguration mediator = CatalogConfiguration.this;
+                            return new GeoServerTileLayer(mediator, layer);
+                        }
+                    });
+
+            Iterable<GeoServerTileLayer> layersGroups = Iterables.transform(catalog.getLayerGroups(),
+                    new Function<LayerGroupInfo, GeoServerTileLayer>() {
+                        @Override
+                        public GeoServerTileLayer apply(LayerGroupInfo layerGroup) {
+                            CatalogConfiguration mediator = CatalogConfiguration.this;
+                            return new GeoServerTileLayer(mediator, layerGroup);
+                        }
+                    });
+
+            return Iterables.concat(layers, layersGroups);
+        }
+    }
 
 ### So that’s it? kind of a modern replacement for Apache commons?
 
@@ -477,8 +451,6 @@ parts“:[http://www.copperykeenclaws.com/googles-guava-java-the-easy-parts](htt
 -”Beautiful code with Google Collections, Guava and static
 imports":[http://codemunchies.com/2009/10/beautiful-code-with-google-collections-guava-and-static-imports-part-1](http://codemunchies.com/2009/10/beautiful-code-with-google-collections-guava-and-static-imports-part-1)/
 
-{anchor:feedback}
-
 Feedback
 --------
 
@@ -528,8 +500,6 @@ Of course once we adopt Guava we must make an effort to use it instead
 of commons wherever\
 possible/makes sense to get some uniformity back.{quote}
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
@@ -537,22 +507,18 @@ As the proposal aims to adding a new set of utilities to the class path
 for progressive adoption, there are no backwards compatibility issue
 foreseen.
 
-{anchor:voting}
-
 Voting
 ------
 
-Andrea Aime: \\+1\
-Alessio Fabiani: \\+1\
+Andrea Aime: +1\
+Alessio Fabiani: +1\
 Ben Caradoc Davies: +0\
-Gabriel Roldan: \\+1\
-Justin Deoliveira: \\+0\
-Jody Garnett: \\+1\
+Gabriel Roldan: +1\
+Justin Deoliveira: +0\
+Jody Garnett: +1\
 Mark Leslie:\
 Rob Atkinson:\
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

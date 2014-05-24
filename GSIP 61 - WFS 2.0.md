@@ -4,8 +4,7 @@ GSIP 61 - WFS 2.0
 Overview
 --------
 
-{excerpt}Addition of the 2.0 version of the of the Web Feature
-Service.{excerpt}
+Addition of the 2.0 version of the of the Web Feature Service.
 
 {toc:maxLevel=3}
 
@@ -20,8 +19,6 @@ Justin Deoliveira
 #### State
 
 Under Discussion, In Progress, **Completed**, Rejected, Deferred
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -49,8 +46,6 @@ final merged patch.
     output format extensions, etc… (patch)
 -   [merged](http://jira.codehaus.org/secure/attachment/57333/wfs2_merged.patch.gz)
     - The entire patch
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -86,30 +81,28 @@ independent) request object model. This model is actually a wrapper
 around the individual object models for the specific versions. As a
 simplified example:
 
-{code}\
-package org.geoserver.wfs;
+    package org.geoserver.wfs;
 
-class GetFeatureRequest {
+    class GetFeatureRequest {
 
-abstract String getVersion ();
+      abstract String getVersion();
 
-class WFS11 extends GetFeatureRequest {\
- net.opengis.wfs.GetFeatureType wrapped;
+      class WFS11 extends GetFeatureRequest {
+          net.opengis.wfs.GetFeatureType wrapped;
 
-String getVersion () {\
- return wrapped.getVersion ();\
- }\
- }
+          String getVersion() {
+             return wrapped.getVersion();
+          }
+      }
 
-class WFS20 extends GetFeatureRequest {\
- net.opengis.wfs20.GetFeatureType wrapped;
+      class WFS20 extends GetFeatureRequest {
+          net.opengis.wfs20.GetFeatureType wrapped;
 
-String getVersion () {\
- return wrapped.getVersion ();\
- }\
- }\
-}\
-{code}
+          String getVersion() {
+             return wrapped.getVersion();
+          }
+      }
+    }
 
 This decision is influenced in large part by the XML parsing/encoding
 architecture. A large part of the work of implementing a new service is
@@ -200,40 +193,36 @@ are 4 new operations that come to manage stored queries:
 4.  DropStoredQuery
 
 As an example, consider the following {{CreateStoredQuery}} request:\
-{code}\
-<wfs:CreateStoredQuery>\
- <wfs:StoredQueryDefinition id='myStoredBBOXQuery'>\
- <wfs:Parameter name='BBOX' type='gml:Envelope'/>
-<wfs:QueryExpressionText language='urn:ogc:def:queryLanguage:OGC-WFS::WFS_QueryExpression'>
-\
- <wfs:Query typeNames='sf:PrimitiveGeoFeature'>\
- <fes:Filter>\
- <fes:ValueReference>pointProperty</fes:ValueReference>\
- <fes:BBOX> \
- ${BBOX}\
- </fes:BBOX>\
- </fes:Filter>\
- </wfs:Query>\
- </wfs:QueryExpressionText>\
- </wfs:StoredQueryDefinition>\
-</wfs:CreateStoredQuery>\
-{code}
+
+    <wfs:CreateStoredQuery>
+     <wfs:StoredQueryDefinition id='myStoredBBOXQuery'>
+      <wfs:Parameter name='BBOX' type='gml:Envelope'/>  <wfs:QueryExpressionText language='urn:ogc:def:queryLanguage:OGC-WFS::WFS_QueryExpression'>           
+       <wfs:Query typeNames='sf:PrimitiveGeoFeature'>
+        <fes:Filter>
+         <fes:ValueReference>pointProperty</fes:ValueReference>
+         <fes:BBOX>      
+          ${BBOX}
+          </fes:BBOX>
+        </fes:Filter>
+       </wfs:Query>
+      </wfs:QueryExpressionText>
+     </wfs:StoredQueryDefinition>
+    </wfs:CreateStoredQuery>
 
 The above creates a stored query named “myStoredBBOXQuery” which is a
 simple BBOX query in which the bounding box is parameterized. Invoking
 this stored query would look like the following:\
-{code}\
-<wfs:GetFeature>\
- <wfs:StoredQuery id='myStoredBBOXQuery'>\
- <wfs:Parameter name='BBOX'>\
- <gml:Envelope srsName='EPSG:4326'>\
- <gml:lowerCorner>57.0 –4.5</gml:lowerCorner>\
- <gml:upperCorner>62.0 1.0</gml:upperCorner>\
- </gml:Envelope>\
- </wfs:Parameter>\
- </wfs:StoredQuery>\
-</wfs:GetFeature>\
-{code}
+
+    <wfs:GetFeature>
+     <wfs:StoredQuery id='myStoredBBOXQuery'>
+      <wfs:Parameter name='BBOX'>
+       <gml:Envelope srsName='EPSG:4326'>
+        <gml:lowerCorner>57.0 -4.5</gml:lowerCorner>
+        <gml:upperCorner>62.0 1.0</gml:upperCorner>
+       </gml:Envelope>
+      </wfs:Parameter>
+     </wfs:StoredQuery>
+    </wfs:GetFeature>
 
 Stored query definitions declare the “language” they are encoded in. The
 default and only mandatory language being
@@ -248,14 +237,14 @@ When a stored query is created it is naturally persisted in the data
 directory. The directory structure chosen is to persist them is under
 the "wfs/stored*queries" directory . With the above stored query this
 would result in:\
-\
+<pre\>\
 <GEOSERVER_DATA_DIR>\
  …\
  wfs/\
  stored*queries/\
  myStoredBBOXQuery.xml\
-{code}
 
+</pre>
 ### SOAP
 
 Many OGC services define optional SOAP bindings as an alternative to the
@@ -264,55 +253,53 @@ proposal with much of the work being done at the OWS dispatcher level.
 
 The dispatcher will now recognize when an OWS request is made wrapped in
 a SOAP envelope. An example request would be:\
-{code}\
-<soap:Envelope xmlns:soap='http://www.w3.org/2003/05/soap-envelope'>\
- <soap:Header/>\
- <soap:Body>\
- <wfs:GetFeature>\
- …\
- </wfs:GetFeature>\
- </soap:Body>\
-</soap:Envelope>\
-{code}
+
+    <soap:Envelope xmlns:soap='http://www.w3.org/2003/05/soap-envelope'>
+     <soap:Header/>
+     <soap:Body>
+      <wfs:GetFeature>
+       ...
+      </wfs:GetFeature>
+     </soap:Body>
+    </soap:Envelope>
 
 When the dispatcher recognizes the SOAP request it does the following
 
 \# Set a flag on the {{Request}} object:\
-{code}\
-class Request {\
- …\
- /**\*\
-** True if the request is a SOAP request.\
- \*/\
- public boolean isSOAP () {\
- return soap;\
- }\
- /**\*\
-** Flags/unflags the request as a SOAP request.\
- \*/\
- public void setSOAP (boolean soap) {\
- this.soap = soap;\
- }\
- …\
-}\
-{code}\
-\# Unwrap the “payload” of the SOAP envelope and pass the result into
-the normal OWS dispatching chain to be parsed/etc… by the regular xml
-readers.\
-\# Rewrap the encoded response in another SOAP envelope
+
+    class Request {
+        ...
+        /**
+         * True if the request is a SOAP request.
+         */
+        public boolean isSOAP() {
+            return soap;
+        }
+        /**
+         * Flags/unflags the request as a SOAP request.
+         */
+        public void setSOAP(boolean soap) {
+            this.soap = soap;
+        }
+        ...
+    }
+
+1.  Unwrap the “payload” of the SOAP envelope and pass the result into
+    the normal OWS dispatching chain to be parsed/etc… by the regular
+    xml readers.
+2.  Rewrap the encoded response in another SOAP envelope
 
 The above works in cases where the underlying service is returning XML.
 For instance a response to a GetFeature SOAP request would look like:\
-{code}\
-<soap:Envelope xmlns:soap='http://www.w3.org/2003/05/soap-envelope'>\
- <soap:Header/>\
- <soap:Body>\
- <wfs:FeatureCollection>\
- …\
- </wfs:FeatureCollection>\
- </soap:Body>\
-</soap:Envelope>\
-{code}
+
+    <soap:Envelope xmlns:soap='http://www.w3.org/2003/05/soap-envelope'>
+     <soap:Header/>
+     <soap:Body>
+      <wfs:FeatureCollection>
+       ...
+      </wfs:FeatureCollection>
+     </soap:Body>
+    </soap:Envelope>
 
 However if another content type such as an image is returned then the
 dispatcher needs more information to proceed. For example, WFS 2.0
@@ -321,32 +308,27 @@ schema for the feature type be encoded in base64. For cases such as
 these an additional interface named {{SOAPAwareResponse}} is implemented
 the Response object.
 
-{code}\
-public interface SOAPAwareResponse {
+    public interface SOAPAwareResponse {
 
-/**\*\
-** Returns the value of the attribute of the “type” attribute to be
-included on the “Body”\
- \* element of the SOAP response.\
- \*/\
- String getBodyType ();\
-}\
-{code}
+        /**
+         * Returns the value of the attribute of the "type" attribute to be included on the "Body"
+         * element of the SOAP response.
+         */
+        String getBodyType();
+    }
 
 Which essentially reports to the dispatcher how the body was encoded and
 included in the SOAP wrapping. For example:\
-{code}
 
-<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">\
- <soap:Header/>\
- <soap:Body type="xsd:base64">\
 
-<wfs:DescribeFeatureTypeResponse xmlns:wfs="http://www.opengis.net/wfs/2.0">\
- PD94bWwg…YT4K\
- </wfs:DescribeFeatureTypeResponse>\
- </soap:Body>\
-</soap:Envelope>\
-{code}
+    <soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+     <soap:Header/>
+     <soap:Body type="xsd:base64">
+      <wfs:DescribeFeatureTypeResponse xmlns:wfs="http://www.opengis.net/wfs/2.0">
+        PD94bWwg...YT4K
+      </wfs:DescribeFeatureTypeResponse>
+     </soap:Body>
+    </soap:Envelope>
 
 ### Extended Operators
 
@@ -357,45 +339,39 @@ have been implemented is to essentially make them syntactic sugar for
 filter functions.
 
 Consider the following WFS request with a filter containing a function:\
-{code}\
-<wfs:GetFeature>\
- <wfs:Query typeNames='sf:PrimitiveGeoFeature'>\
- <fes:Filter>\
- <fes:PropertyIsEqualTo>\
- <fes:Function name="strMatches">\
- <fes:ValueReference>name</fes:ValueReference>\
- <fes:Literal>name-f002</fes:Literal>\
- </fes:Function>\
- <fes:Literal>true</fes:Literal>\
- </PropertyIsEqualTo>\
- </fes:Filter>\
- </wfs:Query>\
-</wfs:GetFeature>\
-{code}
+
+    <wfs:GetFeature>
+     <wfs:Query typeNames='sf:PrimitiveGeoFeature'>
+      <fes:Filter>
+        <fes:PropertyIsEqualTo>
+           <fes:Function name="strMatches">
+              <fes:ValueReference>name</fes:ValueReference>
+              <fes:Literal>name-f002</fes:Literal>
+           </fes:Function>
+           <fes:Literal>true</fes:Literal>
+        </PropertyIsEqualTo>
+      </fes:Filter>
+     </wfs:Query>
+    </wfs:GetFeature>
 
 As an extended operator this request would look like:\
-{code}\
-<wfs:GetFeature>\
- <wfs:Query typeNames='sf:PrimitiveGeoFeature'>\
- <fes:Filter>\
- <foo:strMatches>\
- <fes:ValueReference>name</fes:ValueReference>\
- <fes:Literal>name-f002</fes:Literal>\
- </foo:strMatches>\
- </fes:Filter>\
- </wfs:Query>\
-</wfs:GetFeature>\
-{code}
+
+    <wfs:GetFeature>
+     <wfs:Query typeNames='sf:PrimitiveGeoFeature'>
+      <fes:Filter>
+       <foo:strMatches>
+        <fes:ValueReference>name</fes:ValueReference>
+        <fes:Literal>name-f002</fes:Literal>
+       </foo:strMatches>
+      </fes:Filter>
+     </wfs:Query>
+    </wfs:GetFeature>
 
 Since a filter at the top level must return true or false it requires
 that the function being invoked be one that returns a boolean.
 
-{anchor:feedback}
-
 Feedback
 --------
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -409,8 +385,6 @@ upgrade without specifying the 1.0 or 1.1 WFS version must be able to
 handle the new capabilities document, or new gml 3.2 based feature
 collection.
 
-{anchor:voting}
-
 Voting
 ------
 
@@ -423,8 +397,6 @@ Jody Garnett: +1\
 Mark Leslie:\
 Rob Atkinson:\
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

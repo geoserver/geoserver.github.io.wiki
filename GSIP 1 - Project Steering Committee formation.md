@@ -4,8 +4,8 @@ GSIP 1 - Project Steering Committee formation
 Overview
 --------
 
-{excerpt} The bootstrapping of the Project Steering Committee, to give
-it power in a formal motion{excerpt}\
+The bootstrapping of the Project Steering Committee, to give it power in
+a formal motion\
 **Proposed By:**\
 Chris Holmes\
 **Proposal Type:**\
@@ -15,13 +15,13 @@ N/A\
 **State:**\
 accepted\
 **Voting history:**\
-Jody Garnett \\+1\
-Rob Atkinson \\+1\
+Jody Garnett +1\
+Rob Atkinson +1\
 Alessio Fabiani&nbsp;+1\
-Gabriel Roldán \\+1\
-Chris Holmes \\+1\
-Andrea Aime \\+1\
-Justin Deoliveira \\+1
+Gabriel Roldán +1\
+Chris Holmes +1\
+Andrea Aime +1\
+Justin Deoliveira +1
 
 #### Links
 

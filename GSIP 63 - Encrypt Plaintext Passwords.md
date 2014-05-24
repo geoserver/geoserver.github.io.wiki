@@ -4,9 +4,9 @@ GSIP 63 - Encrypt Plaintext Passwords
 Overview
 --------
 
-{excerpt}Support digest and encrypted passwords for users and datastore
-credentials.\
-{excerpt}\
+Support digest and encrypted passwords for users and datastore
+credentials.
+
 {toc:maxLevel=2}
 
 {warning}\
@@ -27,15 +27,11 @@ TDB. 2.1.x or later.
 Choose one of: Under Discussion, In Progress, Completed, Rejected,
 **Deferred**
 
-{anchor:motivation}
-
 Motivation
 ----------
 
 User and datastore passwords are currently stored in plaintext. This is
 an obvious security hazard.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -73,15 +69,11 @@ modes - disabled and enabled. Support for this is in the current patch,
 but I don’t like the way it is implemented. Any other good approaches to
 acheiving this?
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -91,21 +83,17 @@ default. One enabled, the digestion of passwords is not reversable.
 Encypted datastore passwords are recoverable, but no support is provided
 to assist the end user in recovery (by design).
 
-{anchor:voting}
-
 Voting
 ------
 
-Andrea Aime: \\+1\
+Andrea Aime: +1\
 Alessio Fabiani:\
 Ben Caradoc Davies: +1\
 Gabriel Roldan:\
-Justin Deoliveira: \\+1\
-Jody Garnett: \\+1\
-Mark Leslie: \\+1\
+Justin Deoliveira: +1\
+Jody Garnett: +1\
+Mark Leslie: +1\
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

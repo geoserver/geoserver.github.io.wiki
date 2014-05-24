@@ -4,12 +4,11 @@ GSIP 45 - Moving GeoServer model in a standalone module
 Overview
 --------
 
-{excerpt}Moving the Geoserver catalog \\\*Info beans into a standalone
-module.\
+Moving the Geoserver catalog \\\*Info beans into a standalone module.\
 Removing methods and references from these beans referring to classes,
 data and logic that would be useless in external applications that could
-use the bean definitions but not share GeoServer internal data.\
-{excerpt}\
+use the bean definitions but not share GeoServer internal data.
+
 {toc:maxLevel=2}
 
 #### Proposed By
@@ -27,8 +26,6 @@ Under Writing, Under Discussion, In Progress, Completed, Rejected,
 
 This proposal never got off the ground, and internals have probably
 changed enough that it should be reworked if the sentiment is desired.
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -49,8 +46,6 @@ outside a complete GeoServer instance.
 All in all, this refactoring will make clear the boundaries of metadata
 objects, making the creation of modules for marshalling/umarshalling
 them much simpler.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -78,10 +73,10 @@ Most of the metadata objects keep a relation to the originating catalog.
 e.g.:
 
 &nbsp;&nbsp;&nbsp; in ResourceInfo:\
-{code}\
-void setCatalog ( Catalog catalog );\
-Catalog getCatalog ();\
-{code}\
+
+    void setCatalog( Catalog catalog );
+    Catalog getCatalog();
+
 Since a catalog object could not be properly handled outside a GS
 instance, it should not be referenced by a refactored bean.
 
@@ -95,47 +90,43 @@ these global instances.
 Metadata classes also expose methods to retrieve the related data:\
 e.g.:\
 &nbsp;&nbsp;&nbsp; in StyleInfo:\
-{code}\
-Style getStyle () throws IOException;\
-{code}\
-&nbsp;&nbsp;&nbsp; in FeatureTypeInfo:\
-{code}\
-FeatureType getFeatureType () throws IOException;\
-{code}\
-The default implementations:\
-{code}\
-public Style getStyle () throws IOException {\
- return catalog.getResourcePool ().getStyle ( this );   \
-}
 
-public FeatureType getFeatureType () throws IOException {\
-        return catalog.getResourcePool ().getFeatureType ( this );\
-}\
-{code}\
+    Style getStyle() throws IOException;
+
+&nbsp;&nbsp;&nbsp; in FeatureTypeInfo:\
+
+    FeatureType getFeatureType() throws IOException;
+
+The default implementations:\
+
+    public Style getStyle() throws IOException {
+            return catalog.getResourcePool().getStyle( this );   
+    }
+
+    public FeatureType getFeatureType() throws IOException {
+            return catalog.getResourcePool().getFeatureType( this );
+    }
+
 Here we should split the concept of a data loader from the metadata
 itself. This split helps our refactoring, and underlines a clean
 separation of concerns.
 
 Instead of having something of this kind:\
-{code}\
-FeatureTypeInfo fti = …\
-FeatureType ft = fti.getFeatureType ();\
-{code}\
+
+    FeatureTypeInfo fti = ...
+    FeatureType ft = fti.getFeatureType();
+
 we’ll end up having:\
-{code}\
-ResourceLoader resourceLoader = …\
-FeatureTypeInfo fti = …\
-FeatureType ft = resourceLoader.load (fti);\
-{code}\
+
+    ResourceLoader resourceLoader = ...
+    FeatureTypeInfo fti = ...
+    FeatureType ft = resourceLoader.load(fti);
+
 Once these steps are done, the \\**Info and \\**InfoImpl classes can be
 easily moved into another module.
 
-{anchor:feedback}
-
 Feedback
 --------
-
-{anchor:backwardscompatibility}
 
 [Thread in Geoserver-devel: GSIP 45 - Moving GeoServer model in a
 standalone
@@ -151,8 +142,6 @@ refactoring.
 However, a complete patch will be provided in order to make GeoServer
 and the extension modules build properly.
 
-{anchor:voting}
-
 Voting
 ------
 
@@ -162,8 +151,6 @@ Justin Deoliveira:\
 Jody Garnett:\
 Saul Farber:\
 Rob Atkinson:
-
-{anchor:links}
 
 Links
 -----

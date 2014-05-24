@@ -4,8 +4,7 @@ GSIP 112 - Upgrade master to Java 7
 Overview
 --------
 
-{excerpt}Transition master to Java 7{excerpt} as Java 6 has been
-retired.
+Transition master to Java 7 as Java 6 has been retired.
 
 {toc:maxLevel=2}
 
@@ -23,8 +22,6 @@ or 2.4.x development.
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -32,8 +29,6 @@ Upgrading to Java 7 is proposed to reflect out users migration plans.
 Java 6 security updates are no longer available for download.
 
 This would also enable the use of a newer version of Jetty.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -64,8 +59,6 @@ Since we will be maintaining the use of Java 6 on the stable and
 maintenance branch our build servers will need some care during
 configuration.
 
-{anchor:feedback}
-
 Feedback
 --------
 
@@ -75,8 +68,6 @@ operator (and looks forward to Java 8 features as well).
 This is balanced with concern for difficulty accepting patches for the
 stable branch.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
@@ -85,8 +76,6 @@ minimum until GeoServer 2.5.0 passes out of maintenance (i.e. end of
 2014).
 
 This will allow fixes to be more easily backported.
-
-{anchor:voting}
 
 Voting
 ------
@@ -101,8 +90,6 @@ Jukka Rahkonen: +1\
 Justin Deoliveira: +1\
 Phil Scadden: \
 Simone Giannecchini: +0
-
-{anchor:links}
 
 Links
 -----

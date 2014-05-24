@@ -10,8 +10,7 @@ completed, so we are marking it as ‘done’\
 Overview
 --------
 
-{excerpt}Porting wfs 1.1 implementation from ows4 branch to GeoServer
-trunk.{excerpt}
+Porting wfs 1.1 implementation from ows4 branch to GeoServer trunk.
 
 #### Proposed By
 

@@ -4,8 +4,8 @@ GSIP 62 - WMS animator
 Overview
 --------
 
-{excerpt}Add a flexible WMS tool to generate animations based on
-sequences of WMS maps{excerpt}
+Add a flexible WMS tool to generate animations based on sequences of WMS
+maps
 
 {toc:maxLevel=2}
 
@@ -21,8 +21,6 @@ Andrea Aime Alessio Fabiani
 
 Choose one of: Under Discussion, In Progress, **Completed**, Rejected,
 Deferred
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -40,8 +38,6 @@ of the box with time/elevation based requests, but also an “animator”
 endpoint, similar to the wms and kml reflectors, that would allow to
 template a request and replace in turn different parameters to get an
 animation.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -83,9 +79,7 @@ take.
 
 One example of animated request based on a changing bbox will be:
 
-{code}\
-wms/animate?layers=topp:states&aparam=bbox&avalues=~~90\\,40\\,~~60\\,70,~~80\\,40\\,~~60\\70,~~70\\,40\\,~~50\\70\
-{code}
+    wms/animate?layers=topp:states&aparam=bbox&avalues=-90\,40\,-60\,70,-80\,40\,-60\70,-70\,40\,-50\70
 
 which would generate an animation of the layer with the camera scrolling
 towards east.
@@ -93,9 +87,7 @@ towards east.
 An example of an animation changing colors based on SLD enviroment
 variable would be instead:
 
-{code}\
-wms/animate?layers=topp:states,topp:states&styles=polygon,selection&aparam=env:color&avalues=FF0000,00FF00,0000FF\
-{code}
+    wms/animate?layers=topp:states,topp:states&styles=polygon,selection&aparam=env:color&avalues=FF0000,00FF00,0000FF
 
 which would generate an animated map whose selection color (coming from
 the color parameter and used in the {{selection}} style) would iterate
@@ -109,9 +101,7 @@ ensure the request is valid.
 
 The animator modification is a core one, **}** would have a new method:
 
-{code}\
- WebMap animate (GetMapRequest request) \
-{code}
+      WebMap animate(GetMapRequest request) 
 
 and the {{GetMapRequest}} would have two additional optional fields,
 {{aparam}} and {{avalues}}.
@@ -125,37 +115,29 @@ would disable itself.
 The above would be added under the consideration that an animation can
 require significant resources to be generated, both memory and CPU wise.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 State here any backwards compatibility issues.
 
-{anchor:voting}
-
 Voting
 ------
 
-Andrea Aime: \\+1\
-Alessio Fabiani: \\+1\
+Andrea Aime: +1\
+Alessio Fabiani: +1\
 Ben Caradoc Davies: +1\
 Gabriel Roldan: +1\
-Justin Deoliveira: \\+1\
+Justin Deoliveira: +1\
 Jody Garnett: +1\
-Mark Leslie: \\+1\
-Rob Atkinson: \\+1\
+Mark Leslie: +1\
+Rob Atkinson: +1\
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

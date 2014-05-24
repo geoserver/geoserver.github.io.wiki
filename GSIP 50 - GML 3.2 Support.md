@@ -4,7 +4,7 @@ GSIP 50 - GML 3.2 Support
 Overview
 --------
 
-{excerpt}Initial GML 3.2 support.{excerpt}
+Initial GML 3.2 support.
 
 {toc:maxLevel=2}
 
@@ -20,14 +20,10 @@ GeoServer 2.1.
 
 Under Discussion, In Progress, **Completed**, Rejected, Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
 To support GML 3.2 output and GML 3.2 application schemas.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -50,22 +46,16 @@ Implementation has already begun and is available here:
 
 [http://github.com/jdeolive/geoserver/tree/gml32](http://github.com/jdeolive/geoserver/tree/gml32)
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 None, all the functionality is new and does not affect existing code.
-
-{anchor:voting}
 
 Voting
 ------
@@ -78,8 +68,6 @@ Chris Holmes:\
 Rob Atkinson: +1\
 Ben Caradoc Davies: +1\
 Mark Leslie:
-
-{anchor:links}
 
 Links
 -----

@@ -4,8 +4,7 @@ GSIP 28 - Subversion Reorganization
 Overview
 --------
 
-{excerpt}Reorganizing the top level structure of branches in the svn
-repository.{excerpt}
+Reorganizing the top level structure of branches in the svn repository.
 
 [Motivation|\#motivation]\
 [Proposal|\#proposal]\
@@ -26,8 +25,6 @@ Justin Deoliveira
 
 Completed.
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -38,11 +35,10 @@ repository.
 
 The first issue is that some of the directory names are misleading.
 Examine the current structure:\
-{code}\
- geoserver/\
- configuration/\
- geoserver/\
-{code}
+
+      geoserver/
+         configuration/
+         geoserver/
 
 The {{configuration}} directory is the directory that contains all the
 well-known geoserver data directory configurations. The issues with this
@@ -56,8 +52,6 @@ renamed to something that reflects that it contains source code.
 
 The title days it all. A place to store documentation that is versioned
 is needed.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -81,35 +75,27 @@ subdirectories named “user” and “developer”.
 
 ##### End Result
 
-{code}\
-geoserver/\
- data/\
- release/\
- citewfs–1.0/\
- …\
- doc/\
- developer/\
- user/\
- src/\
- main/\
- platform/\
- ows/\
- …\
-{code}
-
-{anchor:feedback}
+    geoserver/
+       data/
+          release/
+          citewfs-1.0/
+          ...
+       doc/
+          developer/
+          user/
+       src/
+          main/
+          platform/
+          ows/
+          ...
 
 Feedback
 --------
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
 
 Not applicable.
-
-{anchor:voting}
 
 Voting
 ------
@@ -120,8 +106,6 @@ Justin Deoliveira: +1\
 Jody Garnett:\
 Saul Farber:\
 Rob Atkinson:
-
-{anchor:links}
 
 Links
 -----

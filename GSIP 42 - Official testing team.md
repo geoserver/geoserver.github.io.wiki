@@ -4,8 +4,8 @@ GSIP 42 - Official testing team
 Overview
 --------
 
-{excerpt}Extend participation of the user base in the GeoServer
-evolution by setting up an official testing team.{excerpt}\
+Extend participation of the user base in the GeoServer evolution by
+setting up an official testing team.\
 {toc:maxLevel=2}
 
 #### Proposed By
@@ -21,8 +21,6 @@ Hopefully, but not necessarily, in time for GeoServer 2.0.
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -36,8 +34,6 @@ The proposal tries to formalize the existence of a testing team and a
 pre-release testing period in which users can check and contribute bug
 reports so that regressions and critical issues can be fixed before
 reaching a wider user base.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -99,34 +95,26 @@ a random tester as a premium for the extra involvement).
 
 Other issues will be scheduled as normal
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 There are no backwards compatibility issues
 
-{anchor:voting}
-
 Voting
 ------
 
-Andrea Aime: \\+1\
-Alessio Fabiani: \\+1\
+Andrea Aime: +1\
+Alessio Fabiani: +1\
 Chris Holmes\
-Jody Garnett: \\+1\
-Rob Atkinson: \\+1\
+Jody Garnett: +1\
+Rob Atkinson: +1\
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

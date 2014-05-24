@@ -68,30 +68,25 @@ from the client. This module will communicate with each of the modules
 that implement the Status interface (see below) and will forward the
 responses back to the querying client.
 
-{code}\
-/**\* To be implemented by each module taking part of startup**/\
-interface Status {\
- getStatus (): enum { OK, WARNING, ERROR }\
- getError (): Throwable\
-}
+    /** To be implemented by each module taking part of startup */
+    interface Status {
+        getStatus(): enum { OK, WARNING, ERROR }
+        getError(): Throwable
+    }
 
-/**\*\
-** Interface used to interact with GeoServer module system from a remote
-client.\
- **/\
-interface Modules {\
- /**\* Status of each module in start up order. \*/\
- List<Status> getStatusList ();
+    /**
+     * Interface used to interact with GeoServer module system from a remote client.
+     */
+    interface Modules {
+        /** Status of each module in start up order. */
+        List<Status> getStatusList();
 
-/**\*\
-** Reset GeoServer modules, called change to configuration and/or
-preferences.\
- \* Modules with handles to real resources should be implemented in a
-smart manner, so as not to recreate connection pools etc.\
- \*/\
- reset ();\
-}\
-{code}
+       /**
+        * Reset GeoServer modules, called change to configuration and/or preferences.
+        * Modules with handles to real resources should be implemented in a smart manner, so as not to recreate connection pools etc.
+        */
+       reset();
+    }
 
 #### Backwards compatibility issues
 

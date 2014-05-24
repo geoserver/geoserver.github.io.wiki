@@ -4,9 +4,8 @@ GSIP 44 - Virtual services with workspaces
 Overview
 --------
 
-{excerpt}Providing the ability to provide multiple virtual W\*S services
-by extending the existing namespace/workspace filtering
-concept.{excerpt}
+Providing the ability to provide multiple virtual W\*S services by
+extending the existing namespace/workspace filtering concept.
 
 {toc:maxLevel=2}
 
@@ -21,8 +20,6 @@ Justin Deoliveira
 #### State
 
 Under Discussion, In Progress, **Completed**, Rejected, Deferred
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -41,8 +38,6 @@ instances in a single container can often lead to problems.
 A **virtual service** is a way to provide the appearance of multiple
 instances of a particular W\*S service within a single installation.
 
-{anchor:proposal}
-
 Proposal
 --------
 
@@ -51,9 +46,8 @@ implemented as described
 [here](http://jira.codehaus.org/browse/GEOS-2471) . The current
 functionality allows you to append a parameter to a capabilities request
 like:\
-{code}\
-[http://.../geoserver/wfs?request=getcapabilities&workspace=](http://.../geoserver/wfs?request=getcapabilities&workspace=)<myWorkspace>\
-{code}
+
+    http://.../geoserver/wfs?request=getcapabilities&workspace=<myWorkspace>
 
 When specified the workspace filter will limit the capabilities document
 to only those layers which are contained by the specified workspace.
@@ -64,9 +58,7 @@ W\*S services.
 The first step of this proposal will be to provide the ability specify
 the workspace filter directly in the URL path:
 
-{code}\
-[http://.../geoserver/](http://.../geoserver/)<myWorkspace>/wfs?request=getcapabilities\
-{code}
+    http://.../geoserver/<myWorkspace>/wfs?request=getcapabilities
 
 The result of which will have the following consequences:
 
@@ -79,59 +71,56 @@ The result of which will have the following consequences:
 ### Example
 
 As an example consider the following WFS capabilities request:\
-{code}\
-GET
-[http://localhost:8080/geoserver/topp/wfs?request=getcapabilities](http://localhost:8080/geoserver/topp/wfs?request=getcapabilities)\
-{code}
+
+    GET http://localhost:8080/geoserver/topp/wfs?request=getcapabilities
 
 This would return the following (simplified) capabilities document:\
-{code}\
-<?xml version="1.0" encoding="UTF-8"?>\
-<wfs:WFS_Capabilities>\
- <ows:OperationsMetadata>\
- <ows:Operation name="GetCapabilities">\
- <ows:DCP>\
- <ows:HTTP>\
- <ows:Get xlink:href="http://localhost:8080/geoserver/topp/wfs"/>\
- <ows:Post xlink:href="http://localhost:8080/geoserver/topp/wfs"/>\
- </ows:HTTP>\
- </ows:DCP>\
- </ows:Operation>\
- <ows:Operation name="DescribeFeatureType">\
- <ows:DCP>\
- <ows:HTTP>\
- <ows:Get xlink:href="http://localhost:8080/geoserver/topp/wfs"/>\
- <ows:Post xlink:href="http://localhost:8080/geoserver/topp/wfs"/>\
- </ows:HTTP>\
- </ows:DCP>\
- </ows:Operation>\
- …\
- </ows:OperationsMetadata>\
- <FeatureTypeList>\
- <FeatureType xmlns:topp="http://www.openplans.org/topp">\
- <Name>topp:tasmania*roads</Name>\
- …\
- </FeatureType>\
- <FeatureType xmlns:topp="http://www.openplans.org/topp">\
- <Name>topp:tasmania*state*boundaries</Name>\
- …\
- </FeatureType>\
- <FeatureType xmlns:topp="http://www.openplans.org/topp">\
- <Name>topp:tasmania*water*bodies</Name>\
- …\
- </FeatureType>\
- <FeatureType xmlns:topp="http://www.openplans.org/topp">\
- <Name>topp:states</Name>\
- …\
- </FeatureType>\
- <FeatureType xmlns:tiger="http://www.census.gov">\
- <Name>tiger:giant*polygon</Name>\
- …\
- </FeatureType>\
- </FeatureTypeList>\
- …\
-</wfs:WFS_Capabilities>\
-{code}
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <wfs:WFS_Capabilities>
+     <ows:OperationsMetadata>
+      <ows:Operation name="GetCapabilities">
+       <ows:DCP>
+        <ows:HTTP>
+         <ows:Get xlink:href="http://localhost:8080/geoserver/topp/wfs"/>
+         <ows:Post xlink:href="http://localhost:8080/geoserver/topp/wfs"/>
+        </ows:HTTP>
+       </ows:DCP>
+      </ows:Operation>
+      <ows:Operation name="DescribeFeatureType">
+       <ows:DCP>
+        <ows:HTTP>
+         <ows:Get xlink:href="http://localhost:8080/geoserver/topp/wfs"/>
+         <ows:Post xlink:href="http://localhost:8080/geoserver/topp/wfs"/>
+        </ows:HTTP>
+       </ows:DCP>
+      </ows:Operation>
+      ...
+     </ows:OperationsMetadata>
+     <FeatureTypeList>
+      <FeatureType xmlns:topp="http://www.openplans.org/topp">
+       <Name>topp:tasmania_roads</Name>
+       ...
+      </FeatureType>
+      <FeatureType xmlns:topp="http://www.openplans.org/topp">
+       <Name>topp:tasmania_state_boundaries</Name>
+       ...
+      </FeatureType>
+      <FeatureType xmlns:topp="http://www.openplans.org/topp">
+       <Name>topp:tasmania_water_bodies</Name>
+       ...
+      </FeatureType>
+      <FeatureType xmlns:topp="http://www.openplans.org/topp">
+       <Name>topp:states</Name>
+       ...
+      </FeatureType>
+      <FeatureType xmlns:tiger="http://www.census.gov">
+       <Name>tiger:giant_polygon</Name>
+       ...
+      </FeatureType>
+     </FeatureTypeList>
+     ...
+    </wfs:WFS_Capabilities>
 
 Important things to note about the above capabilities document:
 
@@ -140,10 +129,7 @@ Important things to note about the above capabilities document:
 
 Now consider the following GetFeature request:
 
-{code}\
-GET
-[http://localhost:8080/geoserver/topp/wfs?request=getfeature&typename=states](http://localhost:8080/geoserver/topp/wfs?request=getfeature&typename=states)\
-{code}
+    GET http://localhost:8080/geoserver/topp/wfs?request=getfeature&typename=states
 
 The result of the above request would be the regular output of a
 GetFeature against topp:states. The only interesting aspect is that
@@ -153,10 +139,7 @@ qualify the {{typename}} with “topp”, and it can simply be specified as
 
 However now consider the following request:
 
-{code}\
-GET
-[http://localhost:8080/geoserver/topp/wfs?request=getfeature&typename=sf:streams](http://localhost:8080/geoserver/topp/wfs?request=getfeature&typename=sf:streams)\
-{code}
+    GET http://localhost:8080/geoserver/topp/wfs?request=getfeature&typename=sf:streams
 
 The above request specifies the topp workspace filter but requests a
 feature type that is a different namespace (sf:streams). The result of
@@ -193,9 +176,7 @@ workspace is. So the idea is to add the notion of “context” to an ows
 request. Which would basically make the structure of an ows url look
 like:
 
-{code}\
-[http://](http://)<host>[:<port>]/geoserver/[<context>]/<service>\
-{code}
+    http://<host>[:<port>]/geoserver/[<context>]/<service>
 
 The context is essentially any additional path components that appear
 before the service. This context will be stored as an attribute on the
@@ -228,12 +209,8 @@ resource being accessed and deny access when the resource is not in the
 specified workspace. In all other cases it will simply delegate to the
 current default access manager.
 
-{anchor:feedback}
-
 Feedback
 --------
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -241,9 +218,8 @@ Backwards Compatibility
 One potential backwards compatibility issue could be with how to
 interpret the workspace parameter in a request. Currently a client can
 do this:\
-{code}\
-[http://localhost:8080/geoserver/wfs?request=getfeature&typename=sf:streams&namespace=topp](http://localhost:8080/geoserver/wfs?request=getfeature&typename=sf:streams&namespace=topp)\
-{code}
+
+    http://localhost:8080/geoserver/wfs?request=getfeature&typename=sf:streams&namespace=topp
 
 And happily get back the sf:streams features. However with this system
 they would be greeted with an exception.
@@ -264,8 +240,6 @@ similar to how the upgrade from 1.7.x to 2.0 is handled. Basically when
 each workspace. So the upgrade path will be clean and there should be no
 conflict.
 
-{anchor:voting}
-
 Voting
 ------
 
@@ -274,8 +248,6 @@ Alessio Fabiani: +1\
 Jody Garnett: +1\
 Simone Giannecchini: +1\
 Rob Atkinson: +1
-
-{anchor:links}
 
 Links
 -----

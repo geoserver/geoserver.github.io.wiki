@@ -4,7 +4,7 @@ GSIP 40 - Review Process
 Overview
 --------
 
-{excerpt}Formalizing the GeoServer review processed.{excerpt}
+Formalizing the GeoServer review processed.
 
 This never really got started. Review process has evolved, would be good
 for someone to raise a GSIP to formalize what we do, but that should be
@@ -24,21 +24,13 @@ n/a
 
 Under Discussion, In Progress, Completed, Rejected, **Deferred**
 
-{anchor:motivation}
-
-{anchor:feedback}
-
 Feedback
 --------
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
 
 n/a
-
-{anchor:voting}
 
 Voting
 ------
@@ -49,8 +41,6 @@ Justin Deoliveira:\
 Jody Garnett:\
 Saul Farber:\
 Rob Atkinson:
-
-{anchor:links}
 
 Links
 -----

@@ -4,9 +4,9 @@ GSIP 96 - Machinery to pass thread locals down in thread pools
 Overview
 --------
 
-{excerpt}Allow code running in thread pools to have the same context
-variables as the one running in the main request threads (e.g.,
-authentication information){excerpt}
+Allow code running in thread pools to have the same context variables as
+the one running in the main request threads (e.g., authentication
+information)
 
 {toc:maxLevel=2}
 
@@ -23,8 +23,6 @@ Andrea Aime
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -39,8 +37,6 @@ available inside thread pools, like request workspace/layer context,
 ‘env’ function context, the very own Dispatcher.REQUEST that some low
 level code uses to reach directly to the originating raw request.
 
-{anchor:proposal}
-
 Proposal
 --------
 
@@ -52,123 +48,93 @@ Thread locals might be public static fields, can be reachable via static
 methods, but also be local and only allow package private access. Given
 the variety, a new extension point to collect thread locals ìs proposed:
 
-{code}\
-/**\*\
-** Implementors of this interface allow to transfer thread locals from
-the current thread to another\
- \* one. They are used to make sure important thread local values are
-transferred into thread\
- \* pools/scheduled tasks/delayed actions executing portions of the
-GeoServer work\
- \* \
- \* `author Andrea Aime - GeoSolutions
- * 
- */
-public interface ThreadLocalTransfer {
+    /**
+     * Implementors of this interface allow to transfer thread locals from the current thread to another
+     * one. They are used to make sure important thread local values are transferred into thread
+     * pools/scheduled tasks/delayed actions executing portions of the GeoServer work
+     * 
+     * @author Andrea Aime - GeoSolutions
+     * 
+     */
+    public interface ThreadLocalTransfer {
+
+        /**
+         * Collects the current thread locals values into the storage. The implementation must try hard
+         * to use a unique name for each key (a good choice is
+         * fullyQualifiedClassName#thredLocalFieldName), the caller utility will make sure there are no
+         * conflicts (in case of conflict an exception will be thrown)
+         */
+        void collect(Map<String, Object> storage);
+
+        /**
+         * Set the thread local values in the current thread
+         */
+        void apply(Map<String, Object> storage);
+
+        /**
+         * Clean up the thread locals in the current thread
+         */
+        void cleanup();
+    }
+
+Objects implementing the interface will then be registered in the Spring
+context, and used via a utility class can then be coded and used to
+transfer the thread locals:
 
     /**
-     * Collects the current thread locals values into the storage. The implementation must try hard
-     * to use a unique name for each key (a good choice is
-     * fullyQualifiedClassName#thredLocalFieldName), the caller utility will make sure there are no
-     * conflicts (in case of conflict an exception will be thrown)
+     * Collects all {@link ThreadLocalTransfer} found in the application context and applies them on
+     * request. This object is not thread safe, it's meant to be instantiated when a transfer is
+     * required To use it:
+     * <ul>
+     * <li>Create a {@link ThreadLocalsTransfer}</li>
+     * <li>Call {@link #collect()}</li>
+     * <li>Pass the object as state to the {@link Runnable}/{@link Callable} being run in a thread pool</li>
+     * <li>As the {@link Runnable}/{@link Callable} starts its activity, invoke {@link #apply()}</li>
+     * <li>In a finally block wrapping the whole activity of the {@link Runnable}/{@link Callable} call
+     * {@link #cleanup()} to clean the current Thread {@link ThreadLocal} variables</li>
+     * </ul>
+     * 
+     * @author Andrea Aime - GeoSolutions
+     * 
      */
-    void collect(Map<String, Object> storage);
+    public class ThreadLocalsTransfer {
 
-    /**
-     * Set the thread local values in the current thread
-     */
-    void apply(Map<String, Object> storage);
+        Map<String, Object> storage = new HashMap<String, Object>();
 
-    /**
-     * Clean up the thread locals in the current thread
-     */
-    void cleanup();
-}
-{code}
+        private List<ThreadLocalTransfer> transfers;
 
-Objects implementing the interface will then be registered in the Spring context, and used via a utility class can then be coded and used to transfer the thread locals:
+        public ThreadLocalsTransfer() {
+            transfers = GeoServerExtensions.extensions(ThreadLocalTransfer.class);
+        }
 
-{code}
-/**
- * Collects all {`link ThreadLocalTransfer} found in the application
-context and applies them on\
- \* request. This object is not thread safe, it’s meant to be
-instantiated when a transfer is\
- \* required To use it:\
- \*
+        /**
+         * Runs all registered {@link ThreadLocalsTransfer} objects and collects the associated thread
+         * locals in the storage object
+         */
+        void collect() {
+            for (ThreadLocalTransfer transfer : transfers) {
+                transfer.collect(storage);
+            }
+        }
 
-<ul>
-\*
+        /**
+         * Set the thread local values in the current thread
+         */
+        void apply() {
+            for (ThreadLocalTransfer transfer : transfers) {
+                transfer.apply(storage);
+            }
+        }
 
-<li>
-Create a {`link ThreadLocalsTransfer}</li>
- * <li>Call {`link \#collect ()}
-
-</li>
-\*
-
-<li>
-Pass the object as state to the {`link Runnable}/{`link Callable} being
-run in a thread pool
-
-</li>
-\*
-
-<li>
-As the {`link Runnable}/{`link Callable} starts its activity, invoke
-{`link #apply()}</li>
- * <li>In a finally block wrapping the whole activity of the {`link
-Runnable}/{`link Callable} call
- * {`link \#cleanup ()} to clean the current Thread
-{`link ThreadLocal} variables</li>
- * </ul>
- * 
- * `author Andrea Aime - GeoSolutions\
- \* \
- \*/\
-public class ThreadLocalsTransfer {
-
-Map<String, Object> storage = new HashMap<String, Object>();
-
-private List<ThreadLocalTransfer> transfers;
-
-public ThreadLocalsTransfer () {\
- transfers = GeoServerExtensions.extensions
-(ThreadLocalTransfer.class);\
- }
-
-/**\*\
-** Runs all registered {@link ThreadLocalsTransfer} objects and collects
-the associated thread\
- \* locals in the storage object\
- \*/\
- void collect () {\
- for (ThreadLocalTransfer transfer : transfers) {\
- transfer.collect (storage);\
- }\
- }
-
-/**\*\
-** Set the thread local values in the current thread\
- \*/\
- void apply () {\
- for (ThreadLocalTransfer transfer : transfers) {\
- transfer.apply (storage);\
- }\
- }
-
-/**\*\
-** Clean up the thread locals in the current thread\
- \*/\
- void cleanup () {\
- for (ThreadLocalTransfer transfer : transfers) {\
- transfer.cleanup ();\
- }\
- }\
-}\
-{code}
-
-{anchor:feedback}
+        /**
+         * Clean up the thread locals in the current thread
+         */
+        void cleanup() {
+            for (ThreadLocalTransfer transfer : transfers) {
+                transfer.cleanup();
+            }
+        }
+    }
 
 Feedback
 --------
@@ -176,14 +142,10 @@ Feedback
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 No backwards compatibility issue, the new interface is purely additive.
-
-{anchor:voting}
 
 Voting
 ------
@@ -198,8 +160,6 @@ Jukka Rahkonen: \
 Justin Deoliveira: +1\
 Phil Scadden: +0\
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

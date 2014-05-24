@@ -4,8 +4,8 @@ GSIP 7 - OWS Dispatching System
 Overview
 --------
 
-{excerpt}Creating a dispatch system that can dynamically dispatch to an
-open web service.{excerpt}
+Creating a dispatch system that can dynamically dispatch to an open web
+service.
 
 #### Proposed By
 

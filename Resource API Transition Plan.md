@@ -105,18 +105,16 @@ web.xml regression
 ------------------
 
 GeoServerJ2eeRoleService makes use of the following:\
-{code}\
-File webXML = loader.find ( “web.xml” );\
-{code}
+
+    File webXML = loader.find( "web.xml" );
 
 This is the only example of using search locations to find content
 outside of the data directory.
 
 Functionality moved to GeoServerExtensions in order to use servlet
 context:\
-{code}\
-File webXML = GeoServerExtensions.file ( “WEB\_INF/web.xml” );\
-{code}
+
+    File webXML = GeoServerExtensions.file( "WEB_INF/web.xml" );
 
 GeoServerDataDirectory
 ======================
@@ -155,14 +153,12 @@ The following regressions were found, often due to code taking
 advantageous of gaps in the implementation of GeoServerDataDirectory.
 
 GWCIntegrationTest:\
-{code}\
-File h2DefaultStore = dd.findDataFile (“gwc/diskquota*page*store\_h2”);\
-{code}
+
+    File h2DefaultStore = dd.findDataFile("gwc/diskquota_page_store_h2");
 
 GetCoverageTest.onSetUp has the following:\
-{code}\
-File data = getDataDirectory ().findDataDir (“watertemp”);\
-{code}
+
+    File data = getDataDirectory().findDataDir("watertemp");
 
 In these cases I am fixing the test case, but will be more concerned if
 production code is effected by the dataRoot (false) implementation
@@ -172,18 +168,18 @@ issues as shown below.
 The code is asking to “data/watertemp” but manages to find “watertemp”
 due to a strange turn of events:\
 \# findDataDir (“watertemp”) is implemented as:\
-{code}\
-return dataDir ( false, “watertemp” );\
-{code}\
+
+    return dataDir( false, "watertemp" );
+
 \# Where dataDir ends up with:\
-{code}\
-return resourceLoader.find ( dataRoot (false), “watertemp”);\
-{code}\
+
+    return resourceLoader.find( dataRoot(false), "watertemp");
+
 \# Which is where things go wrong, dataRoot (false) fails to find the
 data directory, resulting in null\
-{code}\
-return resourceLoader.find ( null, “watertemp”);\
-{code}\
+
+    return resourceLoader.find( null, "watertemp");
+
 \# Allowing resourceLoader.find to locate “watertemp” (rather than
 “data/watertemp”).\
 {warning}
@@ -194,10 +190,8 @@ findStyleFile / findOrCreateStyleFile / findStyleSldFile / findStyleSldFile regr
 These methods determine a file location based on a StyleInfo and a
 filename. A few test cases such as **DynamicDimensionsTest** made use of
 a relative path when unpacking class path resources:\
-{code}\
-testData.addStyle (styleName, “../temperature.sld”, getClass (),
-getCatalog ());\
-{code}
+
+    testData.addStyle(styleName, "../temperature.sld", getClass(), getCatalog());
 
 This resulted in temperature.sld being unpacked outside the styles
 directory:\
@@ -207,9 +201,8 @@ temperature.sld\
 {noformat}
 
 And a relative path coming out of StyleInfo:\
-{code}\
-String path = Paths.path (“styles”,style.getFilename ());\
-{code}
+
+    String path = Paths.path("styles",style.getFilename());
 
 1.  (/) Changed testData add style to ignore relative paths when
     determining the target filename.
@@ -222,19 +215,16 @@ org.vfny.geoserver.global.GeoserverDataDirectory
 Action: refactor this one out of existence!
 
 It is mostly used to access the data directory:\
-{code}\
-File dataDir = GeoserverDataDirectory.getGeoserverDataDirectory ();\
-File storeDir = new File (dataDir, “data/wcs/mosaicfordelete”); \
-{code}
+
+    File dataDir = GeoserverDataDirectory.getGeoserverDataDirectory();
+    File storeDir = new File(dataDir, "data/wcs/mosaicfordelete");        
 
 It is also used to resolve file references:\
-{code}\
-if (path.startsWith (“file:”)) {\
- File fixedPath = GeoserverDataDirectory.findDataFile (path);\
- entry.setValue (DataUtilities.fileToURL (fixedPath).toExternalForm
-());\
-}\
-{code}
+
+    if (path.startsWith("file:")) {
+       File fixedPath = GeoserverDataDirectory.findDataFile(path);
+       entry.setValue(DataUtilities.fileToURL(fixedPath).toExternalForm());
+    }
 
 \# (/) Replace each reference to GeoserverDataDirectory with
 GeoServerResoruceLoader\

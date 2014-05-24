@@ -4,8 +4,8 @@ GSIP 110 - Promoting the Printing community module to extension
 Overview
 --------
 
-{excerpt}Promote the printing community module to an extension and
-update MapFish print-lib dependency to 2.0.0.{excerpt}
+Promote the printing community module to an extension and update MapFish
+print-lib dependency to 2.0.0.
 
 {toc:maxLevel=2}
 
@@ -20,8 +20,6 @@ Mauro Bartolomeoli
 #### State
 
 Under Discussion
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -38,8 +36,6 @@ active development.
 
 Promoting this module to extension would allow users to add printing
 support to GeoServer more simply.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -68,22 +64,16 @@ There is, and I am going to improve it in the process.\
 7. The maintainer has signed the GeoServer Contributor Agreement\
 If the PSC accepts me as a mantainer, I have signed the Agreement.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 Config.yaml templates will need some changes to get a correct layout.
-
-{anchor:voting}
 
 Voting
 ------
@@ -98,8 +88,6 @@ Jukka Rahkonen: \
 Justin Deoliveira: +1\
 Phil Scadden: +0\
 Simone Giannecchini: +0
-
-{anchor:links}
 
 Links
 -----

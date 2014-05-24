@@ -4,9 +4,9 @@ GSIP 90 - Upgrading to GWC 1.4.x
 Overview
 --------
 
-{excerpt}Upgrade GeoServer to GeoWebCache 1.4.x, remove dependencies on
-Berkely DB Java edition, allow for GeoServer clustering with full
-functionality of embedded GWC available.{excerpt}
+Upgrade GeoServer to GeoWebCache 1.4.x, remove dependencies on Berkely
+DB Java edition, allow for GeoServer clustering with full functionality
+of embedded GWC available.
 
 {toc:maxLevel=2}
 
@@ -23,8 +23,6 @@ Andrea Aime
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -39,8 +37,6 @@ In GeoWebCache 1.4.x the metastore database has been replaced by using
 file attributes, and the disk quota subsystem can run off a relational
 database (H2, PostgreSQL, Oracle) making it also possible to drop the
 Berkeley DB dependency.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -99,15 +95,11 @@ opening:
 
 ![image](diskQuotaError.png)
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -115,8 +107,6 @@ Backwards Compatibility
 No particular backwards compatibility issues, the metastore will be
 automatically migrated on the first startup, and the new quota store
 will automatically populate itself upon creation.
-
-{anchor:voting}
 
 Voting
 ------
@@ -130,8 +120,6 @@ Chris Holmes: +1\
 Jody Garnett:\
 Simone Giannecchini: +1\
 Jukka Rahkonen: +1
-
-{anchor:links}
 
 Links
 -----

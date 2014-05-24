@@ -4,9 +4,8 @@ GSIP 84 - Control how layer groups are exposed in the WMS capabilities document
 Overview
 --------
 
-{excerpt}Expand the layer group from being just a tool to create base
-maps to a tool to handle layer trees in the GetCapabilities
-document.{excerpt}
+Expand the layer group from being just a tool to create base maps to a
+tool to handle layer trees in the GetCapabilities document.
 
 {toc:maxLevel=2}
 
@@ -22,8 +21,6 @@ Andrea Aime
 
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -47,8 +44,6 @@ whilst a layer \
  can actually be published multiple times in different positions of the
 tree \
  according to the WMS standard
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -103,23 +98,17 @@ as calling “getLayers ()”\
 group is not meant to be called directly\
 \* in **Earth Observation tree** mode it will return the root layer
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 If the mode is not set the layer group will behave in “single” mode,
 preserving backwards compatibility for people upgrading GeoServer.
-
-{anchor:voting}
 
 Voting
 ------
@@ -136,8 +125,6 @@ Phil Scadden: +1\
 Simone Giannecchini: +1
 
 Chair: Chris Holmes: +1
-
-{anchor:links}
 
 Links
 -----

@@ -4,8 +4,7 @@ GSIP 23 - Wicket UI
 Overview
 --------
 
-{excerpt}A new web administration tool based on the Apache Wicket
-framework.{excerpt}
+A new web administration tool based on the Apache Wicket framework.
 
 [Motivation|\#motivation]\
 [Proposal|\#proposal]\
@@ -25,8 +24,6 @@ Justin Deoliveira
 #### State
 
 Accepted
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -69,8 +66,6 @@ for programmers. Much of the terminology used (DataStore, FeatureType,
 etc…) is foreign to the casual GIS user. The hierarchical nature of the
 user interface concepts also leads to a poor work flow.
 
-{anchor:proposal}
-
 Proposal
 --------
 
@@ -84,7 +79,7 @@ proposal is written with 1.3 as the target.
 [Application Structure|#applicationStructure]
 [Extensibility|#extensibility]
 
-{anchor:applicationStructure}
+
 
 h3. Application Structure
 
@@ -105,39 +100,37 @@ designed specifically for Spring applications. It provides access to the
 Spring {{ApplicationContext}} making it available for all the components
 in the web application.
 
-{code}\
-class GeoServerApplication extends SpringWebApplication {
+    class GeoServerApplication extends SpringWebApplication {
 
-/**\*\
-** Returns the home page of the application.\
- \*/\
- public Class getHomePage () { \
- return GeoServerHomePage.class;\
- }
+        /**
+         * Returns the home page of the application.
+         */
+        public Class getHomePage() { 
+            return GeoServerHomePage.class;
+        }
 
-/**\*\
-** Returns the spring application context.\
- \*/\
- public ApplicationContext getApplicationContext () {\
- return internalGetApplicationContext ();\
- }
+        /**
+         * Returns the spring application context.
+         */
+        public ApplicationContext getApplicationContext() {
+            return internalGetApplicationContext();
+        }
 
-/**\*\
-** Returns the GeoServer configuration.\
- \*/\
- public GeoServer getGeoServer ();
+        /**
+         * Returns the GeoServer configuration.
+         */
+        public GeoServer getGeoServer();
 
-/**\*\
-** Returns the GeoServer catalog.\
- \*/\
- public Catalog getCatalog ();
+        /**
+         * Returns the GeoServer catalog.
+         */
+        public Catalog getCatalog();
 
-/**\*\
-** Returns the GeoServer resource loader.\
- \*/\
- public GeoServerResourceLoader getResourceLoader ();\
-}\
-{code}
+        /**
+         * Returns the GeoServer resource loader.
+         */
+        public GeoServerResourceLoader getResourceLoader();
+    }
 
 The class is quite basic. It provides the home page for the application,
 {{GeoServerHomePage}}, and a few of the major GeoServer components like
@@ -154,11 +147,9 @@ The home page of the application which contains:
 
 ![image](http://img.skitch.com/20080613-j36y53hdt61yp8mqa1rrrsmabk.jpg)
 
-{code}\
-class GeoServerHomePage extends WebPage {\
- …\
-}\
-{code}
+    class GeoServerHomePage extends WebPage {
+      ...
+    }
 
 \(i) Note that this page does not extend from {{GeoServerBasePage}}.
 
@@ -211,8 +202,6 @@ All maps and layers are managed on this page. This page is all about "publishing
 All server administration options are managed on this page, like
 logging, proxy setup, etc..
 
-{anchor:extensibility}
-
 ### Extensibility
 
 One of the major requirements for the GeoServer webapp was
@@ -229,86 +218,81 @@ Consider the home page of the application, {{GeoServerHomePage}}. This
 page provides a list of links to the main pages of the application.
 Producing a static list of these pages would look like the following:
 
-{code}\
-//constructor\
-public GeoServerHomePage () {
+    //constructor
+    public GeoServerHomePage() {
 
-//add links\
- add ( new BookmarkablePageLink ( “data”, DataPage.class ) );\
- add ( new BookmarkablePageLink ( “services”, ServicesPage.class ) );\
- add ( new BookmarkablePageLink ( “maps”, MapsPage.class ) );\
- add ( new BookmarkablePageLink ( “admin”, AdminPage.class ) );\
-}\
-{code}
+       //add links
+     add( new BookmarkablePageLink( "data", DataPage.class ) );
+     add( new BookmarkablePageLink( "services", ServicesPage.class ) );
+     add( new BookmarkablePageLink( "maps", MapsPage.class ) );
+     add( new BookmarkablePageLink( "admin", AdminPage.class ) );
+    }
 
 Now lets assume for the moment that instead of hard coding this list of
 links we want to instead make it extensible. To do this we first come up
 with an interface called {{MainPageInfo}} which will contain information
 or metadata about a main page in the application:
 
-{code}\
-class MainPageInfo {
+    class MainPageInfo {
 
-String title;\
- Class pageClass;
+      String title;
+      Class pageClass;
 
-/**\*\
-** The title of the link.\
- \*/\
- String getTitle () {\
- return title;\
- }
+      /**
+       * The title of the link.
+       */
+      String getTitle() {
+         return title;
+      }
 
-void setTitle ( String title ) {\
- this.title = title;\
- }
+      void setTitle( String title ) {
+         this.title = title;
+      }
 
-/**\*\
-** The class of the page to link to.\
- \*/\
- Class getPageClass () {\
- return pageClass;\
- }
+      /**
+       * The class of the page to link to.
+       */
+      Class getPageClass() {
+         return pageClass;
+      }
 
-void setPageClass ( Class pageClass ) {\
- this.pageClass = pageClass;\
- }
+      void setPageClass( Class pageClass ) {
+         this.pageClass = pageClass;
+      }
 
-}\
-{code}
+    }
 
 Now instead of manually creating each link we delegate to the
 {{MapPageInfo}} extension point:\
-{code}\
-//constructor\
-public GeoServerHomePage () {
 
-//get application context\
- GeoServerApplication app = (GeoServerApplication) getApplication ();\
- ApplicationContext ac = app.getApplicationContext ();
+    //constructor
+    public GeoServerHomePage() {
 
-//look up extensions\
- List<MainPageInfo> pages = ac.getBeansOfType ( MainPageInfo.class );
+     //get application context
+     GeoServerApplication app = (GeoServerApplication) getApplication();
+     ApplicationContext ac = app.getApplicationContext();
 
-//add links\
- for (MainPageInfo page : pages ) {\
- add ( new BookmarkablePageLink ( page.getTitle (), page.getPageClass ()
-) );\
- }
+     //look up extensions
+     List<MainPageInfo> pages = ac.getBeansOfType( MainPageInfo.class );
 
-}\
-{code}
+     //add links
+     for (MainPageInfo page : pages ) {
+        add( new BookmarkablePageLink( page.getTitle(), page.getPageClass() ) );
+     }
+
+    }
 
 (![image]() This code example is not 100% correct but gets the point across
 
 Each extension must be registered in a spring context as follows:
 
-{code}
+<pre>
 <bean id="dataPageLink" class="org.geoserver.web.MainPageInfo">
   <property name="title" value="data"/>
   <property name="pageClass" value="org.geoserver.web.data.DataPage"/>
 <bean>
-{code}
+</pre>
+
 
 This strategy extends to other components as well. Instead of plugging in pages, one may wish to plug in tabs to a tabbed panel. The same strategy above holds:
 
@@ -322,23 +306,17 @@ Consider the following class diagram:
 
 To define a page extension point we create a subclass of
 {{WebPageInfo}}:\
-{code}\
-class MainPageInfo extends WebPageInfo<GeoServerBasePage> {
 
-}\
-{code}
+    class MainPageInfo extends WebPageInfo<GeoServerBasePage> {
+
+    }
 
 And loading extensions becomes:\
-{code}\
-GeoServerExtensions.extensions ( MainPageInfo.class );\
-{code}
 
-{anchor:feedback}
+    GeoServerExtensions.extensions( MainPageInfo.class );
 
 Feedback
 --------
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -347,8 +325,6 @@ The Wicket based interface will be entirely new code, leaving the
 current interface untouched. The only backwards compatibility issues
 will be with the script hacks people have come up with to apply changes
 to GeoServer programatically.
-
-{anchor:voting}
 
 Voting
 ------
@@ -359,8 +335,6 @@ Justin Deoliveira: +1\
 Jody Garnett: +1\
 Saul Farber: +1\
 Rob Atkinson: +1
-
-{anchor:links}
 
 Links
 -----

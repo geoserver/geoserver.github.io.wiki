@@ -4,7 +4,7 @@ GSIP 56 - WMS 1.3 Support
 Overview
 --------
 
-{excerpt}The addition of WMS 1.3.{excerpt}
+The addition of WMS 1.3.
 
 {toc:maxLevel=3}
 
@@ -20,8 +20,6 @@ TBD
 
 Under Discussion, In Progress, **Completed**, Rejected, Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -33,8 +31,6 @@ Current Implementation
 ----------------------
 
 Available on [github|https://github.com/jdeolive/geoserver/tree/wms13].
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -133,16 +129,14 @@ The current StyleInfo configuration object also assumes the underlying
 style is encoded as SLD 1.0. In order to support multiple SLD versions a
 new property, {{sldVersion}} must be added to the interface.
 
-{code}\
-interface StyleInfo {
+    interface StyleInfo {
 
-…\
- Version getSLDVersion ();
+       ...
+       Version getSLDVersion();
 
-void setSLDVersion (Version version);\
- …\
-}\
-{code}
+       void setSLDVersion(Version version);
+       ...
+    }
 
 This attribute will be used by all code (currently living the
 {{ResourcePool}} class) do determine which SLD parser/encoder to invoke
@@ -186,8 +180,6 @@ GetFeatureINfo operation will support X/Y when I/J parameters are not
 present **only** when not running in strict cite compliance mode. In
 that case the client will receive a service exception.
 
-{anchor:scope}
-
 Scope
 -----
 
@@ -201,15 +193,11 @@ document. These do not need to get in to core, though may advance to
 extension at some point. But they are outside of the scope of this
 proposal.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -218,8 +206,6 @@ The only compatibility issues are those of the change of axis order with
 the wms protocol. So clients accessing geoserver through wms 1.3 will
 need to be aware of the axis reordering for geographic coordinate
 systems.
-
-{anchor:voting}
 
 Voting
 ------
@@ -233,8 +219,6 @@ Mark Leslie:\
 Rob Atkinson:\
 Justin Deoliveira: +1\
 Gabriel Roldan: +1
-
-{anchor:links}
 
 Links
 -----

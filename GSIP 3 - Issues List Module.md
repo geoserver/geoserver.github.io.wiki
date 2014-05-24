@@ -77,18 +77,16 @@ The interface is subject to change; the initial cut is:
 This interface forms the API used by other GeoServer modules, and will
 be made available to client applications\
 via spring remoting.\
-{code}\
-interface IssueList \
- Set<String> getGroups ()
 
-/**\* Shallow Issues, ie name, id, bounds, but not details like
-feature**/\
- List<Issue> getIssues (String groupId)
+    interface IssueList 
+      Set<String> getGroups()
 
-/**\* Complete Issue, suitable for editing**/\
- Issue getIssue (String issueId) \
-}\
-{code}
+      /** Shallow Issues, ie name, id, bounds, but not details like feature */
+      List<Issue> getIssues(String groupId)
+
+      /** Complete Issue, suitable for editing */
+      Issue getIssue(String issueId)  
+    }
 
 The uDig
 [IIssuesList](http://udig.refractions.net/docs/api-udig/net/refractions/udig/project/ui/issues/IIssuesList.html)
@@ -102,26 +100,23 @@ make use of a JBoss workflow implementation. At the very least a memento
 construct should be available for both the client and\
 server side processes to store state associated with the issue (in an
 opaque fashion).\
-{code}\
-interface Issue {\
- String getId ()\
- String getDescription ()\
- void setDescription ()\
- String getProperty (String key)\
- void setProperty (String key, String value)\
- Resolution getResolution ()\
- void setResolution (Resolution resolution)\
- ? getBounds ()\
- ? getFeature ()\
- …\
-{code}
+
+    interface Issue {
+      String getId()
+      String getDescription()
+      void setDescription()
+      String getProperty(String key)
+      void setProperty(String key, String value)
+      Resolution getResolution()
+      void setResolution(Resolution resolution)
+      ? getBounds()
+      ? getFeature()
+      ...
 
 ### Resolution
 
-{code}\
-interface Resolution {\
-}\
-{code}
+    interface Resolution {
+    }
 
 Participants
 ------------

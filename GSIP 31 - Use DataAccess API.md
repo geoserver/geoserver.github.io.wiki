@@ -7,10 +7,10 @@ Update codebase to use DataAccess API\
 Overview
 ========
 
-{excerpt}\\“”GEOS–2568":[http://jira.codehaus.org/browse/GEOS-2568](http://jira.codehaus.org/browse/GEOS-2568)
+\\“”GEOS–2568":[http://jira.codehaus.org/browse/GEOS-2568](http://jira.codehaus.org/browse/GEOS-2568)
 Update codebase to use DataAccess API, which the previous assumption
 that all features are a very limited subset of GML Simple Features
-Profile 0 (the simplest available official GML profile).{excerpt}
+Profile 0 (the simplest available official GML profile).
 
 #### Proposed By
 
@@ -114,12 +114,11 @@ Changes to org.geoserver.catalog.ResourceInfo interface
 DAFFT makes use of qualified names throughout, so the {{ResourceInfo}}
 interface will be extended to include qualified {{Name}} forms of the
 published and native names:\
-{code}\
-interface ResourceInfo {\
- Name getQualifiedName ();\
- Name getQualifiedNativeName ();\
- …\
-{code}
+
+    interface ResourceInfo {
+        Name getQualifiedName();
+        Name getQualifiedNativeName();
+        ...
 
 Changes to org.geoserver.catalog.FeatureTypeInfo interface
 ----------------------------------------------------------
@@ -129,22 +128,18 @@ Note that all implementations in the GeoServer codebase will also be
 updated.
 
 BEFORE:\
-{code}\
-interface FeatureTypeInfo extends ResourceInfo {\
- SimpleFeatureType getFeatureType () throws IOException;\
- FeatureSource getFeatureSource ( ProgressListener listener, Hints hints
-) throws IOException;\
- …\
-{code}\
+
+    interface FeatureTypeInfo extends ResourceInfo {
+        SimpleFeatureType getFeatureType() throws IOException;
+        FeatureSource getFeatureSource( ProgressListener listener, Hints hints ) throws IOException;
+        ...
+
 AFTER:\
-{code}\
-interface FeatureTypeInfo extends ResourceInfo {\
- FeatureType getFeatureType () throws IOException;\
- FeatureSource<? extends FeatureType, ? extends Feature\>
-getFeatureSource ( ProgressListener listener, Hints hints ) throws
-IOException;\
- …\
-{code}
+
+    interface FeatureTypeInfo extends ResourceInfo {
+        FeatureType getFeatureType() throws IOException;
+        FeatureSource<? extends FeatureType, ? extends Feature> getFeatureSource( ProgressListener listener, Hints hints ) throws IOException;
+        ...
 
 Changes to org.geoserver.catalog.DataStoreInfo interface
 --------------------------------------------------------
@@ -154,18 +149,16 @@ subset, this interface must be widened. All implementations in the
 GeoServer codebase will likewise be modified.
 
 BEFORE:\
-{code}\
-interface DataStoreInfo extends StoreInfo {\
- DataStore getDataStore (ProgressListener listener) throws IOException;\
- …\
-{code}\
+
+    interface DataStoreInfo extends StoreInfo {
+        DataStore getDataStore(ProgressListener listener) throws IOException;
+        ...
+
 AFTER:\
-{code}\
-interface DataStoreInfo extends StoreInfo {\
- DataAccess<? extends FeatureType, ? extends Feature\> getDataStore
-(ProgressListener listener) throws IOException;\
- …\
-{code}
+
+    interface DataStoreInfo extends StoreInfo {
+        DataAccess<? extends FeatureType, ? extends Feature> getDataStore(ProgressListener listener) throws IOException;
+        ...
 
 Changes to org.geoserver.catalog.ResourcePool interface
 -------------------------------------------------------
@@ -173,31 +166,23 @@ Changes to org.geoserver.catalog.ResourcePool interface
 We also widen the {{ResourcePool}} interface:
 
 BEFORE:\
-{code}\
-class ResourcePool {\
- public DataStore getDataStore ( DataStoreInfo info ) throws IOException
-{\
- …\
- public SimpleFeatureType getFeatureType ( FeatureTypeInfo info ) throws
-IOException {\
- …\
- public FeatureSource getFeatureSource ( FeatureTypeInfo info, Hints
-hints ) throws IOException {\
- …\
-{code}\
+
+    class ResourcePool {
+        public DataStore getDataStore( DataStoreInfo info ) throws IOException {
+        ...
+        public SimpleFeatureType getFeatureType( FeatureTypeInfo info ) throws IOException {
+        ...
+        public FeatureSource getFeatureSource( FeatureTypeInfo info, Hints hints ) throws IOException {
+        ...
+
 AFTER:\
-{code}\
-class ResourcePool {\
- public DataAccess<? extends FeatureType, ? extends Feature\>
-getDataStore ( DataStoreInfo info ) throws IOException {\
- …\
- public FeatureType getFeatureType ( FeatureTypeInfo info ) throws
-IOException {\
- …\
- public FeatureSource<? extends FeatureType, ? extends Feature\>
-getFeatureSource ( FeatureTypeInfo info, Hints hints ) throws
-IOException {\
-{code}
+
+    class ResourcePool {
+        public DataAccess<? extends FeatureType, ? extends Feature> getDataStore( DataStoreInfo info ) throws IOException {
+        ...
+        public FeatureType getFeatureType( FeatureTypeInfo info ) throws IOException {
+        ...
+        public FeatureSource<? extends FeatureType, ? extends Feature> getFeatureSource( FeatureTypeInfo info, Hints hints ) throws IOException {
 
 Changes to org.geoserver.catalog.ResourcePool implementation
 ------------------------------------------------------------
@@ -219,22 +204,21 @@ use of {{instanceof}} will be made to preserve existing functionality.\
 style of iteration of descriptors. Code may be updated from the
 {{SimpleFeature}} API (often found with pre-foreach \\[i.e. Java 4\\]
 iteration):\
-{code}\
-SimpleFeatureType sft = …\
-List<AttributeDescriptor> descriptors = sft.getAttributeDescriptors ();\
-for (int i = 0; i < descriptors.size (); i++) {\
- AttributeDescriptor ad = descriptors.get (i);\
- … do something with ad …\
-{code}\
+
+    SimpleFeatureType sft = ...
+    List<AttributeDescriptor> descriptors = sft.getAttributeDescriptors();
+    for (int i = 0; i < descriptors.size(); i++) {
+          AttributeDescriptor ad = descriptors.get(i);
+          ... do something with ad ...
+
 to use the {{Feature}} API:\
-{code}\
-FeatureType ft = …\
-Collection<PropertyDescriptor> descriptors = ft.getDescriptors ();\
-for (PropertyDescriptor pd : descriptors) {\
- if (pd instanceof AttributeDescriptor) {\
- AttributeDescriptor ad = (AttributeDescriptor) pd;\
- … do something with ad …\
-{code}
+
+    FeatureType ft = ...
+    Collection<PropertyDescriptor> descriptors = ft.getDescriptors();
+    for (PropertyDescriptor pd : descriptors) {
+        if (pd instanceof AttributeDescriptor) {
+            AttributeDescriptor ad = (AttributeDescriptor) pd;
+            ... do something with ad ...
 
 Tasks
 =====
@@ -308,11 +292,11 @@ Voting
 ======
 
 Alessio Fabiani:\
-Andrea Aime: \\+1\
+Andrea Aime: +1\
 Chris Holmes:\
-Jody Garnett: \\+1\
-Justin Deoliveira: \\+1\
-Rob Atkinson: \\+1\
+Jody Garnett: +1\
+Justin Deoliveira: +1\
+Rob Atkinson: +1\
 Simone Giannecchini:
 
 Links

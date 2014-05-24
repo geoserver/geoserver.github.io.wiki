@@ -4,8 +4,8 @@ GSIP 85 - Nested layer groups
 Overview
 --------
 
-{excerpt}Add nested layer groups support, allowing a layer group to be a
-child of another layer group.{excerpt}
+Add nested layer groups support, allowing a layer group to be a child of
+another layer group.
 
 {toc:maxLevel=2}
 
@@ -21,8 +21,6 @@ Davide Savazzi
 
 **Under Discussion**, In Progress, Completed, Rejected, Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -33,8 +31,6 @@ Motivation is the same as [GSIP
 that exposes its nested layers. To manage a layer tree with more than
 one level, layer groups must be able to contain other layer groups as
 children.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -72,23 +68,17 @@ styles () will continue to return a list of StyleInfo with a 1–1
 correspondence to layers (), so the LayerGroup will expand nested
 LayerGroups styles.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 WMS Path feature will be deprecated and we will create documentation on
 how replace its usage using nested layer groups.
-
-{anchor:voting}
 
 Voting
 ------
@@ -103,8 +93,6 @@ Jukka Rahkonen: +0\
 Justin Deoliveira: +1\
 Phil Scadden: +0\
 Simone Giannecchini: +0
-
-{anchor:links}
 
 Links
 -----

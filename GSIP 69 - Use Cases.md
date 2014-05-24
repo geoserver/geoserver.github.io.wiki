@@ -6,7 +6,6 @@ GSIP 69 - Use Cases
 Overview
 --------
 
-{excerpt}\
 The following are identified use cases in the GeoServer code base that
 should cover most situations where the main scalability and/or
 performance bottle neck is in the Catalog’s client code and not in the
@@ -34,12 +33,10 @@ on the request’s {{NAMESPACE}} parameter, b)calculate the layer list’s
 aggregated bounds, c) figure out a common CRS to all the layers, and d)
 build an in-memory layer tree in order to nest layers based on the
 {{LayerInfo}}’s wms “path” attribute;\
-{excerpt}.
+.
 
 Use Cases
 ---------
-
-{anchor:SecureCatalogImpl}
 
 ### SecureCatalogImpl
 
@@ -79,8 +76,6 @@ In turn, the {{Catalog}} backend, besides returning only the list of
 matching objects, could be able of transforming the query predicate,or
 part of it, to the native backend’s query language.
 
-{anchor:wicket}
-
 ### Wicket User Interface
 
 - The GeoServer **Home Page** presents a list of number of available
@@ -108,79 +103,80 @@ In order to do so, the GeoServer wicket “framework”, through
 behavior, while being a “template method” class provides the hooks to
 optimize and avoid loading everything into memory:
 
-{code}\
-abstract class GeoServerDataProvider<T> extends
-org.apache.wicket.extensions.markup.html.repeater.util.SortableDataProvider{
+    abstract class GeoServerDataProvider<T> extends org.apache.wicket.extensions.markup.html.repeater.util.SortableDataProvider{
 
-/\*\* `return iterator capable of iterating 
-     *   over {first, first+count} items */
-    `Override\
- public Iterator<T> iterator (int first, int count) {\
- List<T> items = getFilteredItems ();
+        /** @return iterator capable of iterating 
+         *   over {first, first+count} items */
+        @Override
+        public Iterator<T> iterator(int first, int count) {
+            List<T> items = getFilteredItems();
 
-// global sorting\
- Comparator<T> comparator = getComparator (getSort ());\
- if (comparator != null) {\
- Collections.sort (items, comparator);\
- }
+            // global sorting
+            Comparator<T> comparator = getComparator(getSort());
+            if (comparator != null) {
+                Collections.sort(items, comparator);
+            }
 
-// in memory paging\
- int last = first + count;\
- if (last \> items.size ())\
- last = items.size ();\
- return items.subList (first, last).iterator ();\
- }
-
-/\*\* `return the size of the filtered item collection */
-    `Override\
- public int size () {\
- return getFilteredItems ().size ();\
- }
-
-/**\* `return a non filtered list of all
-     *  the items the provider must return 
-     */
-    protected abstract List<T> getItems();
-
-    /** `eturn the global size of the collection, \
-** without filtering it \
- \*/\
- public int fullSize () {\
- return getItems ().size ();\
- }
-
-/\*\* `return a filtered list of items. Subclasses can 
-     *   override if they have a more efficient way of filtering
-     *   than in memory keyword comparison 
-     */
-    protected List<T> getFilteredItems() {
-        List<T> items = getItems();
-
-        // if needed, filter
-        if (keywords != null && keywords.length > 0) {
-            return filterByKeywords(items);
-        } else {
-            // make a deep copy anyways, the catalog 
-            // does not do that for us
-            return new ArrayList<T>(items);
+            // in memory paging
+            int last = first + count;
+            if (last > items.size())
+                last = items.size();
+            return items.subList(first, last).iterator();
         }
+
+        /** @return the size of the filtered item collection */
+        @Override
+        public int size() {
+            return getFilteredItems().size();
+        }
+
+        /** @return a non filtered list of all
+         *  the items the provider must return 
+         */
+        protected abstract List<T> getItems();
+
+        /** @eturn the global size of the collection, 
+         *  without filtering it 
+         */
+        public int fullSize() {
+            return getItems().size();
+        }
+
+        /** @return a filtered list of items. Subclasses can 
+         *   override if they have a more efficient way of filtering
+         *   than in memory keyword comparison 
+         */
+        protected List<T> getFilteredItems() {
+            List<T> items = getItems();
+
+            // if needed, filter
+            if (keywords != null && keywords.length > 0) {
+                return filterByKeywords(items);
+            } else {
+                // make a deep copy anyways, the catalog 
+                // does not do that for us
+                return new ArrayList<T>(items);
+            }
+        }
+        .....
     }
-    .....
-}
-{code}
 
-Then, concrete resource list pages (e.g. {{LayerPage}}), use specializations of {{GeoServerDataProvider}} to fill in a {{GeoServerTablePanel}}, which in turn cares about the {{GeoServerDataProvider}}'s public API ({{size():int}}, {{fullSize():int}}, iterator(int, int):Iterator<T>}}.
+Then, concrete resource list pages (e.g. {{LayerPage}}), use
+specializations of {{GeoServerDataProvider}} to fill in a
+{{GeoServerTablePanel}}, which in turn cares about the
+{{GeoServerDataProvider}}’s public API ({{size ():int}}, {{fullSize
+():int}}, iterator (int, int):Iterator<T>}}.
 
-The protected {{List<T> getItems()}} method is implemented by concrete data providers such as:
-{code}
-class LayerProvider extends GeoServerDataProvider<LayerInfo>{
-    `Override\
- protected List<LayerInfo> getItems () {\
- return getCatalog ().getLayers ();\
- } \
- ….\
-}\
-{code}
+The protected {{List<T> getItems ()}} method is implemented by concrete
+data providers such as:\
+
+    class LayerProvider extends GeoServerDataProvider<LayerInfo>{
+        @Override
+        protected List<LayerInfo> getItems() {
+            return getCatalog().getLayers();
+        }   
+        ....
+    }
 
 So in this case, a full scan and defensive copy of catalog resources is
 being built for each of:\
@@ -199,8 +195,6 @@ results\
 - Obtaining an iterator directly from the {{Catalog}} for the objects
 that match a query predicate.\
 - Allows to specify and get the results sorted directly from the catalog
-
-{anchor:wms\_capabilities}
 
 ### WMS GetCapabilities
 

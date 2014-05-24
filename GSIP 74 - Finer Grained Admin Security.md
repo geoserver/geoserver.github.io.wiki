@@ -4,8 +4,8 @@ GSIP 74 - Finer Grained Admin Security
 Overview
 --------
 
-{excerpt}The ability to provide limited administrative access to non
-administrator accounts.{excerpt}
+The ability to provide limited administrative access to non
+administrator accounts.
 
 {toc:maxLevel=2}
 
@@ -21,8 +21,6 @@ Justin Deoliveira
 
 Under Discussion, In Progress, **Completed**, Rejected, Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -30,8 +28,6 @@ The current model of administration in GeoServer is that admin users can
 do everything, and non-admin users can do nothing. This proposal adds
 the ability to have semi-administrative accounts that allow for a
 limited set of administrative functionality.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -53,9 +49,7 @@ The “admin” access mode is the highest level of access, and implies
 read/write, the same way write access implies read access. Admin access
 rules are specified in {{layers.properties}}. For example:
 
-{code}\
-topp.\*.a=ROLE*TOPP*ADMIN,ROLE\_ADMINISTRATOR\
-{code}
+    topp.*.a=ROLE_TOPP_ADMIN,ROLE_ADMINISTRATOR
 
 The above would grant administrative access to the {{topp}} workspace to
 any user granted the {{ROLE*TOPP*ADMIN}} role, and to the full
@@ -79,90 +73,74 @@ flag the current request as an administrative one.
 
 The class is a simple one:
 
-{code}\
-/**\*\
-** Thread local that maintains the state of an administrative request. \
- \*
+    /**
+     * Thread local that maintains the state of an administrative request. 
+     * <p>
+     * Such requests are typically used to configure the server, be it via the web ui, restconfig,
+     *  etc...
+     * </p>
+     */
+    public class AdminRequest {
 
-<p>
-\* Such requests are typically used to configure the server, be it via
-the web ui, restconfig,\
- \* etc…\
- \*
+        static ThreadLocal<Object> REQUEST = new ThreadLocal<Object>();
 
-</p>
-\*/\
-public class AdminRequest {
+        public static void start(Object request) {
+            REQUEST.set(request);
+        }
 
-static ThreadLocal
+        public static Object get() {
+            return REQUEST.get();
+        }
 
-<Object>
-REQUEST = new ThreadLocal
-
-<Object>
-();
-
-public static void start (Object request) {\
- REQUEST.set (request);\
- }
-
-public static Object get () {\
- return REQUEST.get ();\
- }
-
-public static void finish () {\
- REQUEST.remove ();\
- }\
-}\
-{code}
+        public static void finish() {
+            REQUEST.remove();
+        }
+    }
 
 The thread local must be set by any application that provides
 administrative access to GeoServer. Currently this is only the web ui,
 and the restconfig api. Achieving this via the web admin ui is a
 straight forward wicket callback:
 
-{code}\
-/**\*\
-** Wicket callback that sets the {`link AdminRequest} thread local.
- *
- */
-public class AdminRequestWicketCallback implements WicketCallback {
+    /**
+     * Wicket callback that sets the {@link AdminRequest} thread local.
+     *
+     */
+    public class AdminRequestWicketCallback implements WicketCallback {
 
-    `Override\
- public void onBeginRequest () {\
- AdminRequest.start (this);\
- }
-
-`Override
-    public void onEndRequest() {
-        AdminRequest.finish();
-    }
-}
-{code}
-
-A similar callback for the rest api is employed, although in that case we must explicitly check for access via restconfig.
-
-{code}
-/**
- * Rest callback that sets the {`link AdminRequest} thread local.\
- \*/\
-public class AdminRequestCallback implements DispatcherCallback {
-
-`Override
-    public void dispatched(Request request, Response response, Restlet restlet) {
-        if (restlet instanceof AbstractCatalogFinder) {
-            //restconfig request
+        @Override
+        public void onBeginRequest() {
             AdminRequest.start(this);
+        }
+
+        @Override
+        public void onEndRequest() {
+            AdminRequest.finish();
         }
     }
 
-    `Override\
- public void finished (Request request, Response response) {\
- AdminRequest.finish ();\
- }
+A similar callback for the rest api is employed, although in that case
+we must explicitly check for access via restconfig.
 
-}\
-{code}
+    /**
+     * Rest callback that sets the {@link AdminRequest} thread local.
+     */
+    public class AdminRequestCallback implements DispatcherCallback {
+
+        @Override
+        public void dispatched(Request request, Response response, Restlet restlet) {
+            if (restlet instanceof AbstractCatalogFinder) {
+                //restconfig request
+                AdminRequest.start(this);
+            }
+        }
+
+        @Override
+        public void finished(Request request, Response response) {
+            AdminRequest.finish();
+        }
+
+    }
 
 ### Web UI
 
@@ -175,75 +153,67 @@ to a user with the role {{ROLE\_ADMINISTRATOR}}.
 A new type of {{ComponentAuthorizer}} is added that simply checks if the
 user authenticated.
 
-{code}\
-/**\*\
-** Authorizer that allows access if the user has authenticated.\
- \*/\
-public class AuthenticatedComponentAuthorizer implements
-ComponentAuthorizer {
-
-`Override
-    public boolean isAccessAllowed(Class componentClass, Authentication authentication) {
-        return authentication != null && authentication.isAuthenticated();
-    }
-}
-{code}
-
-For convenience an instance of the authorizer is made available as a static constant on the {{ComponentAuthorizer}} itself.
-
-{code}
-public interface ComponentAuthorizer extends Serializable {
-
-    ...
-
     /**
-     * authorizer that grants access if the user has authenticated
+     * Authorizer that allows access if the user has authenticated.
      */
-    static ComponentAuthorizer AUTHENTICATED = new AuthenticatedComponentAuthorizer(); 
+    public class AuthenticatedComponentAuthorizer implements ComponentAuthorizer {
 
-}
-{code}
+        @Override
+        public boolean isAccessAllowed(Class componentClass, Authentication authentication) {
+            return authentication != null && authentication.isAuthenticated();
+        }
+    }
 
-With the menu items in the spring context and the pages themselves for all the data pages (workspaces, stores, etc...) are then modified to use the authenticated component authorizer. For example:
+For convenience an instance of the authorizer is made available as a
+static constant on the {{ComponentAuthorizer}} itself.
 
-{code}
-  <!-- the authorizer itself -->
-  <bean id="authenticatedAuthorizer" 
-     class="org.springframework.beans.factory.config.FieldRetrievingFactoryBean">
-     <property name="staticField" value="org.geoserver.web.ComponentAuthorizer.AUTHENTICATED"/>
-  </bean>
+    public interface ComponentAuthorizer extends Serializable {
 
-  <!-- workspace page menu item -->
-  <bean id="workspaceMenuPage" class="org.geoserver.web.MenuPageInfo">
-    <property name="id" value="workspaces" />
-    <property name="titleKey" value="WorkspacePage.title" />
-    <property name="descriptionKey" value="WorkspacePage.description" />
-    <property name="componentClass"
-      value="org.geoserver.web.data.workspace.WorkspacePage" />
-    <property name="category" ref="dataCategory" />
-    <property name="icon" value="../../img/icons/silk/folder.png" />
-    <property name="order" value="10" />
+        ...
 
-    <!-- user the authenticated authorizer -->
-    <property name="authorizer" ref="authenticatedAuthorizer"/>
-  </bean>
-{code}
+        /**
+         * authorizer that grants access if the user has authenticated
+         */
+        static ComponentAuthorizer AUTHENTICATED = new AuthenticatedComponentAuthorizer(); 
 
-{code}
-public class WorkspacePage extends GeoServerSecuredPage {
-    ...
-    `Override\
- protected ComponentAuthorizer getPageAuthorizer () {\
- return ComponentAuthorizer.AUTHENTICATED;\
- }\
-}\
-{code}
+    }
+
+With the menu items in the spring context and the pages themselves for
+all the data pages (workspaces, stores, etc…) are then modified to use
+the authenticated component authorizer. For example:
+
+      <!-- the authorizer itself -->
+      <bean id="authenticatedAuthorizer" 
+         class="org.springframework.beans.factory.config.FieldRetrievingFactoryBean">
+         <property name="staticField" value="org.geoserver.web.ComponentAuthorizer.AUTHENTICATED"/>
+      </bean>
+
+      <!-- workspace page menu item -->
+      <bean id="workspaceMenuPage" class="org.geoserver.web.MenuPageInfo">
+        <property name="id" value="workspaces" />
+        <property name="titleKey" value="WorkspacePage.title" />
+        <property name="descriptionKey" value="WorkspacePage.description" />
+        <property name="componentClass"
+          value="org.geoserver.web.data.workspace.WorkspacePage" />
+        <property name="category" ref="dataCategory" />
+        <property name="icon" value="../../img/icons/silk/folder.png" />
+        <property name="order" value="10" />
+
+        <!-- user the authenticated authorizer -->
+        <property name="authorizer" ref="authenticatedAuthorizer"/>
+      </bean>
+
+    public class WorkspacePage extends GeoServerSecuredPage {
+        ...
+        @Override
+        protected ComponentAuthorizer getPageAuthorizer() {
+            return ComponentAuthorizer.AUTHENTICATED;
+        }
+    }
 
 With that a non administrative user sees a limited view of the catalog
 based on the rules allowing/disallowing admin accesss in
 {{layers.properties}}.
-
-{anchor:feedback}
 
 Feedback
 --------
@@ -259,8 +229,6 @@ breaking ResourceAccessManager| |\
 actually have admin rights to any workspace, and disable any links to
 add new workspaces| Added |
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
@@ -268,8 +236,6 @@ In terms of configuration format work is backward compatible but changes
 the format of {{layers.properties}}. However going back to an older data
 directory those rules that use an admin access mode should simply be
 ignored, so this should be forward compatible as well.
-
-{anchor:voting}
 
 Voting
 ------
@@ -283,8 +249,6 @@ Jody Garnett: +1\
 Mark Leslie:\
 Rob Atkinson:\
 Simone Giannecchini:+0
-
-{anchor:links}
 
 Links
 -----

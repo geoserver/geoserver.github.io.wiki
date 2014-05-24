@@ -4,7 +4,7 @@ GSIP 47 - WMS cascading
 Overview
 --------
 
-{excerpt}Add WMS cascading abilities to GeoServer{excerpt}\
+Add WMS cascading abilities to GeoServer\
 {toc:maxLevel=2}
 
 #### Proposed By
@@ -21,8 +21,6 @@ be affected.
 Choose one of: Under Discussion, In Progress, **Completed**, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -32,8 +30,6 @@ reasons:\
 - printing\
 - watermarking and decoration in general\
 - proxying a secured remote WMS into an intranet available server
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -81,62 +77,53 @@ Example XML file contents for WMS stores:
 
 <capabilitiesURL>[http://atlas.gc.ca/cgi-bin/atlaswms\_en?VERSION=1.1.0&amp;request=GetCapabilities](http://atlas.gc.ca/cgi-bin/atlaswms_en?VERSION=1.1.0&amp;request=GetCapabilities)</capabilitiesURL>\
 </wmsStore>\
-{code}\
-and for a WMS layer:
 
-{code:xml}<wmsLayer>\
- <id>WMSLayerInfoImpl~~4d27aabd:1285e50e612:~~7fd3</id>\
- <name>cirpolar*bound</name>\
- <nativeName>cirpolar*bound</nativeName>\
- <namespace>\
- <id>NamespaceInfoImpl—570ae188:124761b8d78:–7ff4</id>\
- </namespace>
+    and for a WMS layer:
 
-<title>
-Boundaries
+    {code:xml}<wmsLayer>
+      <id>WMSLayerInfoImpl-4d27aabd:1285e50e612:-7fd3</id>
+      <name>cirpolar_bound</name>
+      <nativeName>cirpolar_bound</nativeName>
+      <namespace>
+        <id>NamespaceInfoImpl--570ae188:124761b8d78:-7ff4</id>
+      </namespace>
 
-</title>
-<description>Boundaries in the North circumpolar region. The
-representation of political features on this map may not necessarily
-represent the position of the Government of Canada on international
-issues of recognition, sovereignty or jurisdiction.</description>\
- <abstract>Boundaries in the North circumpolar region. The
-representation of political features on this map may not necessarily
-represent the position of the Government of Canada on international
-issues of recognition, sovereignty or jurisdiction.</abstract>\
- <nativeCRS>GEOGCS[“WGS84 (DD)”,\
- DATUM[“WGS84”,\
- SPHEROID[“WGS84”, 6378137.0, 298.257223563]] ,\
- PRIMEM[“Greenwich”, 0.0],\
- UNIT[“degree”, 0.017453292519943295],\
- AXIS[“Geodetic longitude”, EAST],\
- AXIS[“Geodetic latitude”, NORTH]] </nativeCRS>
+      <title>Boundaries</title>
+      <description>Boundaries in the North circumpolar region.  The representation of political features on this map may not necessarily represent the position of the Government of Canada on international issues of recognition, sovereignty or jurisdiction.</description>
+      <abstract>Boundaries in the North circumpolar region.  The representation of political features on this map may not necessarily represent the position of the Government of Canada on international issues of recognition, sovereignty or jurisdiction.</abstract>
+      <nativeCRS>GEOGCS[&quot;WGS84(DD)&quot;,
+      DATUM[&quot;WGS84&quot;,
+        SPHEROID[&quot;WGS84&quot;, 6378137.0, 298.257223563]] ,
+      PRIMEM[&quot;Greenwich&quot;, 0.0],
+      UNIT[&quot;degree&quot;, 0.017453292519943295],
+      AXIS[&quot;Geodetic longitude&quot;, EAST],
+      AXIS[&quot;Geodetic latitude&quot;, NORTH]] </nativeCRS>
 
-<srs>EPSG:4326</srs>\
- <nativeBoundingBox>\
- <minx>–179.667</minx>\
- <maxx>179.062</maxx>\
- <miny>40.739</miny>\
- <maxy>59.105</maxy>
+      <srs>EPSG:4326</srs>
+      <nativeBoundingBox>
+        <minx>-179.667</minx>
+        <maxx>179.062</maxx>
+        <miny>40.739</miny>
+        <maxy>59.105</maxy>
 
-<crs>EPSG:4326</crs>\
- </nativeBoundingBox>\
- <latLonBoundingBox>\
- <minx>–179.667</minx>\
- <maxx>179.062</maxx>\
- <miny>40.739</miny>\
- <maxy>59.105</maxy>
+        <crs>EPSG:4326</crs>
+      </nativeBoundingBox>
+      <latLonBoundingBox>
+        <minx>-179.667</minx>
+        <maxx>179.062</maxx>
+        <miny>40.739</miny>
+        <maxy>59.105</maxy>
 
-<crs>EPSG:4326</crs>\
- </latLonBoundingBox>\
- <projectionPolicy>FORCE\_DECLARED</projectionPolicy>\
- <enabled>true</enabled>\
- <store class="wmsStore">\
- <id>WMSStoreInfoImpl~~4d27aabd:1285e50e612:~~7fd4</id>\
- </store>
+        <crs>EPSG:4326</crs>
+      </latLonBoundingBox>
+      <projectionPolicy>FORCE_DECLARED</projectionPolicy>
+      <enabled>true</enabled>
+      <store class="wmsStore">
+        <id>WMSStoreInfoImpl-4d27aabd:1285e50e612:-7fd4</id>
+      </store>
 
-</wmsLayer>\
-{code}\
+    </wmsLayer>
+
 The {{CatalogBuilder}} has been extended to deal with the new objects,
 as a bonus the builder feeds all metadata coming from the WMS server
 capabilities document into the {{WMSLayerInfo}} ones.
@@ -192,20 +179,19 @@ The patch adds new resources to represent a WMS store and a WMS layer.
 The follow the same patters as data stores and feature types, but use
 different locations:
 
-{code}\
-/workspaces/{workspace}/wmsstores/{wmsstore}.{format}\
-/workspaces/{workspace}/wmsstores/{wmsstore}\
-/workspaces/{workspace}/wmsstores.{format}\
-/workspaces/{workspace}/wmsstores\
-/workspaces/{workspace}/wmsstores/{wmsstore}/wmslayers/{wmslayer}.{format}\
-/workspaces/{workspace}/wmsstores/{wmsstore}/wmslayers/{wmslayer}\
-/workspaces/{workspace}/wmsstores/{wmsstore}/wmslayers.{format}\
-/workspaces/{workspace}/wmsstores/{wmsstore}/wmslayers\
-/workspaces/{workspace}/wmslayers/{wmslayer}.{format}\
-/workspaces/{workspace}/wmslayers/{wmslayer}\
-/workspaces/{workspace}/wmslayers.{format}\
-/workspaces/{workspace}/wmslayers\
-{code}\
+    /workspaces/{workspace}/wmsstores/{wmsstore}.{format}
+    /workspaces/{workspace}/wmsstores/{wmsstore}
+    /workspaces/{workspace}/wmsstores.{format}
+    /workspaces/{workspace}/wmsstores
+    /workspaces/{workspace}/wmsstores/{wmsstore}/wmslayers/{wmslayer}.{format}
+    /workspaces/{workspace}/wmsstores/{wmsstore}/wmslayers/{wmslayer}
+    /workspaces/{workspace}/wmsstores/{wmsstore}/wmslayers.{format}
+    /workspaces/{workspace}/wmsstores/{wmsstore}/wmslayers
+    /workspaces/{workspace}/wmslayers/{wmslayer}.{format}
+    /workspaces/{workspace}/wmslayers/{wmslayer}
+    /workspaces/{workspace}/wmslayers.{format}
+    /workspaces/{workspace}/wmslayers
+
 Besides the path the behavior to the various kind of HTTP methods is
 exactly the same as with data stores and resources, meaning they both
 can be listed, shown, created by POST, updated by PUT, removed by
@@ -232,36 +218,28 @@ avoid decoding the image to just re-encode it afterwards\
 - add support for WMS with access restrictions\
 - support cascaded layers in GetMap requests that use &SLD and &SLD*BODY
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 There are no backwards compatibility issues.
 
-{anchor:voting}
-
 Voting
 ------
 
 - Alessio Fabiani\
-- Andrea Aime \\+1\
+- Andrea Aime +1\
 - Chris Holmes (Chair)\
-- Jody Garnett \\+1\
+- Jody Garnett +1\
 - Rob Atkinson\
-- Simone Giannecchini \\+1\
-- Ben Caradoc-Davies \\+1\
-- Mark Leslie \\+1
-
-{anchor:links}
+- Simone Giannecchini +1\
+- Ben Caradoc-Davies +1\
+- Mark Leslie +1
 
 Links
 -----

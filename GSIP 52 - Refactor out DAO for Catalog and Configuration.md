@@ -4,8 +4,7 @@ GSIP 52 - Refactor out DAO for Catalog and Configuration
 Overview
 --------
 
-{excerpt}Creating a DAO interface for Catalog and Configuration
-interfaces.{excerpt}
+Creating a DAO interface for Catalog and Configuration interfaces.
 
 {toc:maxLevel=2}
 
@@ -21,8 +20,6 @@ Justin Deoliveira
 
 Under Discussion, In Progress, **Completed**, Rejected, Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -36,8 +33,6 @@ from data access, events, and validation. Factoring out dao interfaces
 for only data access make it easier for new implementations to come
 forth, and reduce logic and duplication between different backend
 implementations.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -73,20 +68,14 @@ dao implementations.
 The entire patch can be found on
 [github](http://github.com/jdeolive/geoserver/tree/catalog_dao) .
 
-{anchor:feedback}
-
 Feedback
 --------
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
 
 The existing Catalog and GeoServer will remain the same. The refactor
 will be 100% backwards compatible.
-
-{anchor:voting}
 
 Voting
 ------
@@ -98,8 +87,6 @@ Ben Caradoc Davies:\
 Jody Garnett: +1\
 Mark Leslie: +1\
 Rob Atkinson: +0
-
-{anchor:links}
 
 Links
 -----

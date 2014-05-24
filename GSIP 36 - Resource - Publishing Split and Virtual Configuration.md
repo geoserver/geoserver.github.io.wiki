@@ -4,8 +4,8 @@ GSIP 36 - Resource - Publishing Split and Virtual Configuration
 Overview
 --------
 
-{excerpt}This proposal is deferred, as it is being done more
-incrementally, starting in gsips 66 and 67{excerpt}
+This proposal is deferred, as it is being done more incrementally,
+starting in gsips 66 and 67
 
 [Motivation|\#motivation]\
 [Proposal|\#proposal]\
@@ -26,8 +26,6 @@ The release that this proposal will be implemented for.
 
 Under Writing, Under Discussion, In Progress, Completed, Rejected,
 **Deferred**
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -84,8 +82,6 @@ terminology.
 -   *map* - A container for published layers
 -   *profile* - A virtual GeoServer configuration.
 
-{anchor:proposal}
-
 Proposal
 --------
 
@@ -107,44 +103,41 @@ there but does nothing. There are two major bits of work in this phase:
 2.  Adding appropriate methods to Catalog
 
 Currently MapInfo looks like:\
-{code}\
-interface MapInfo {
 
-/**\*\
-** Id of the map.\
- \*/\
- String getId ();
+    interface MapInfo {
 
-/**\*\
-** The name of the map.\
- \*/\
- String getName ();
+        /**
+         * Id of the map.
+         */
+        String getId();
 
-/**\*\
-** Flag indicating if the map is enabled.\
- \*/\
- boolean isEnabled ();
+        /**
+         * The name of the map.
+         */
+        String getName();
 
-/**\*\
-** The layers that compose the map.\
- \*/\
- List<LayerInfo> getLayers ();\
-}\
-{code}
+        /**
+         * Flag indicating if the map is enabled.
+         */
+        boolean isEnabled();
+
+        /**
+         * The layers that compose the map.
+         */
+        List<LayerInfo> getLayers();
+    }
 
 The following methods needs to be added:
 
-{code}\
-/**\*\
-** List of SRS’s available for this map.\
- \*/\
-List<String> getSRS ();
+    /**
+     * List of SRS's available for this map.
+     */
+    List<String> getSRS();
 
-/**\*\
-** List of styles available for this map.\
- \*/\
-List<StyleInfo> getStyles ();\
-{code}
+    /**
+     * List of styles available for this map.
+     */
+    List<StyleInfo> getStyles();
 
 {note}\
 Wether these methods are actually needed is still under a bit of
@@ -165,30 +158,25 @@ well.\
 Furthermore, the idea of a default map (similar to default workspace)
 must be added as well.
 
-{code}\
-interface Catalog {
+    interface Catalog {
 
-/**\*\
-** Default map\
- \*/\
- MapInfo getDefaultMap ();\
- void setDefaultMap ( MapInfo map );
+      /**
+       * Default map
+       */
+      MapInfo getDefaultMap();
+      void setDefaultMap( MapInfo map );
 
-/**\*\
-** Layer lookup by map methods\
- \*/\
- LayerInfo getLayerByName ( String mapName, String name );\
- LayerInfo getLayerByName ( MapInfo map, String name );\
- List<LayerInfo> getLayersByMap ( String mapName );\
- List<LayerInfo> getLayersByMap ( MapInfo map);\
- List<LayerInfo> getLayersByResource ( String mapName, ResourceInfo
-resource );\
- List<LayerInfo> getLayersByResource ( MapInfo map, ResourceInfo
-resource );\
- List<LayerInfo> getLayersByStyle ( String mapName, StyleInfo style );\
-}\
-{code}\
-{anchor:feedback}
+      /**
+       * Layer lookup by map methods
+       */
+      LayerInfo getLayerByName( String mapName, String name );
+      LayerInfo getLayerByName( MapInfo map, String name );
+      List<LayerInfo> getLayersByMap( String mapName );
+      List<LayerInfo> getLayersByMap( MapInfo map);
+      List<LayerInfo> getLayersByResource( String mapName, ResourceInfo resource );
+      List<LayerInfo> getLayersByResource( MapInfo map, ResourceInfo resource );
+      List<LayerInfo> getLayersByStyle( String mapName, StyleInfo style );
+    }
 
 Note that all the unqualified lookup methods for layer will stay in
 tact. They will be qualified by the default map.
@@ -196,39 +184,45 @@ tact. They will be qualified by the default map.
 ### Add GeoServerProfile
 
 Current the GeoServer interface looks like:\
-{code}\
-interface GeoServer {\
- /**\*\
-** The global geoserver configuration.\
- \*/\
- GeoServerInfo getGlobal ();
 
-/**\*\
-** The logging configuration.\
- \*/\
- LoggingInfo getLogging ();
+    interface GeoServer {
+      /**
+       * The global geoserver configuration.
+       */
+      GeoServerInfo getGlobal();
 
-/**\*\
-** GeoServer services.\
- \*/\
- Collection<? extends ServiceInfo\> getServices ();
+      /**
+       * The logging configuration.
+       */
+      LoggingInfo getLogging();
 
-/**\*\
-** The factory used to create configuration object.\
- \*/\
- GeoServerFactory getFactory ();
+      /**
+       * GeoServer services.
+       */
+      Collection<? extends ServiceInfo> getServices();
 
-/**\*\
-** The catalog.\
- \*/\
- Catalog getCatalog ();
+      /**
+       * The factory used to create configuration object.
+       */
+      GeoServerFactory getFactory();
 
-/**\*\
-** Returns all configuration listeners.\
- **/\
- Collection<ConfigurationListener> getListeners \
-** getLogging ()\
-\* getServices ()
+      /**
+       * The catalog.
+       */
+      Catalog getCatalog();
+
+      /**
+       * Returns all configuration listeners.
+       */
+      Collection<ConfigurationListener> getListeners();
+    }
+
+This step involves coming up with a new interface {{GeoServerProfile}}
+and copying many of the methods from GeoServer to it, namely:
+
+-   getGlobal ()
+-   getLogging ()
+-   getServices ()
 
 In addition, a profile will also contain a list of maps. This allows a
 user to specify which maps should be available when a particular profile
@@ -236,61 +230,58 @@ is active.
 
 -   getMaps ()
 
-{code}\
-interface GeoServerProfile {\
- /**\*\
-** The global geoserver configuration.\
- \*/\
- GeoServerInfo getGlobal ();
+<!-- -->
 
-/**\*\
-** The logging configuration.\
- \*/\
- LoggingInfo getLogging ();
+    interface GeoServerProfile {
+     /**
+       * The global geoserver configuration.
+       */
+      GeoServerInfo getGlobal();
 
-/**\*\
-** GeoServer services.\
- \*/\
- Collection<? extends ServiceInfo\> getServices ();
+      /**
+       * The logging configuration.
+       */
+      LoggingInfo getLogging();
 
-/**\*\
-** The maps for this profile.\
- \*/\
- List<MapInfo> getMaps ();
+      /**
+       * GeoServer services.
+       */
+      Collection<? extends ServiceInfo> getServices();
 
-}\
-{code}
+      /**
+       * The maps for this profile.
+       */
+      List<MapInfo> getMaps();
+
+    }
 
 GeoServer will then contain a list of profiles, and two “special”
 profiles. The *default* profile will be the fallback or global profile.
 The local profile will be a thread/context specific profile (see … for
 details).
 
-{code}\
-interface GeoServer {\
- /**\*\
-** list of profiles\
- \*/\
- List<GeoServerProfile> getProfiles ();
+    interface GeoServer {
+      /**
+       * list of profiles
+       */
+      List<GeoServerProfile> getProfiles();
 
-GeoServerProfile getDefaultProfile ();\
- GeoServerProfile getLocalProfile ();
+      GeoServerProfile getDefaultProfile();
+      GeoServerProfile getLocalProfile();
 
-GeoServerProfile getActiveProfile ();\
-}\
-{code}
+
+      GeoServerProfile getActiveProfile();
+    }
 
 The method {{getActiveProfile ()}} is defined as follows:
 
-{code}\
-public GeoServerProfile getActiveProfile () {\
- if ( getLocalProfile () != null ) {\
- return getLocalProfile ();\
- }
+    public GeoServerProfile getActiveProfile() {
+      if ( getLocalProfile() != null ) {
+         return getLocalProfile();
+      }
 
-return getDefaultProfile ();\
-}\
-{code}
+      return getDefaultProfile();
+    }
 
 Basically any client code (service code, ui code, etc…) should always
 call {{getActiveProfile ()}}.
@@ -342,42 +333,36 @@ Some examples:
 #### WCS
 
 Before:\
-{code}\
-CoverageInfo info = catalog.getCoverageByName (name);\
-String title = info.getTitle ();\
-{code}
+
+    CoverageInfo info = catalog.getCoverageByName(name);
+    String title = info.getTitle();
 
 After:\
-{code}\
-LayerInfo info = catalog.getLayerByName (name);\
-String title = info.getTitle ();\
-{code}
+
+    LayerInfo info = catalog.getLayerByName(name);
+    String title = info.getTitle();
 
 #### WMS
 
 Before:\
-{code}\
-CoordinateReferenceSystem crs = layer.getResource ().getCRS ();\
-{code}
+
+    CoordinateReferenceSystem crs = layer.getResource().getCRS();
 
 After:\
-{code}\
-CoordinateReferenceSystem crs = layer.getCRS ();\
-{code}
+
+    CoordinateReferenceSystem crs = layer.getCRS();
 
 #### WFS
 
 Before:\
-{code}\
-FeatureTypeInfo info = catalog.getFeatureTypeByName (name);\
-NamespaceInfo ns = info.getNamespace ();\
-{code}
+
+    FeatureTypeInfo info = catalog.getFeatureTypeByName(name);
+    NamespaceInfo ns = info.getNamespace();
 
 After:\
-{code}\
-LayerInfo info = catalog.getLayerByName (name);\
-NamespaceInfo ns = layer.getNamespace ();\
-{code}
+
+    LayerInfo info = catalog.getLayerByName(name);
+    NamespaceInfo ns = layer.getNamespace();
 
 ### Implement thread-local Catalog View
 
@@ -395,32 +380,30 @@ single map.
 
 Both views will be wrappers around the real catalog, much like how the
 secure catalog works.\
-{code}\
-class MapCatalogView extends AbstractDecorator<Catalog> implements
-Catalog {
 
-MapInfo map;
+    class MapCatalogView extends AbstractDecorator<Catalog> implements Catalog {
 
-public MapVatalogView (MapInfo map, Catalog catalog) {\
- super (catalog);\
- this.map = map;\
- }
+        MapInfo map;
 
-…\
- public List<LayerInfo> getLayers () {\
- //filter out only layers which are contained by the map\
- return map.getLayers ();\
- }
+        public MapVatalogView(MapInfo map, Catalog catalog) {
+            super(catalog);
+            this.map = map;
+        }
 
-public List<LayerInfo> getLayerByName (String name) {\
- //qualify the name with the map\
- return catalog.getLayerByName ( map, name );
+        ...
+        public List<LayerInfo> getLayers() {
+           //filter out only layers which are contained by the map
+           return map.getLayers();
+        }
 
-}
+        public List<LayerInfo> getLayerByName(String name) {
+           //qualify the name with the map
+           return catalog.getLayerByName( map, name );
 
-…\
-}\
-{code}
+        }
+
+        ...
+    }
 
 The class {{ProfileCatalogView}} will be similar in nature. The two may
 share a common super class, but that is left as an implementation
@@ -431,9 +414,7 @@ up. In the case of a map, which map is used will be driven by the client
 making the request. For example a client may wish to specify a
 particular map in a capabilities request such as:
 
-{code}\
-[http://.../geoserver/wms?map=foo&request=getcapabilities](http://.../geoserver/wms?map=foo&request=getcapabilities)\
-{code}
+    http://.../geoserver/wms?map=foo&request=getcapabilities
 
 Which makes a WMS GetCapabilities request against a single map.
 
@@ -442,16 +423,15 @@ ways:
 
 \# As a request parameter, similar to the map example given above.
 Example:\
-{code}\
-[http://.../geoserver/wms?profile=bar&request=getcapabilities](http://.../geoserver/wms?profile=bar&request=getcapabilities)\
-{code}\
-\# As a session variable, via the user interface
+
+    http://.../geoserver/wms?profile=bar&request=getcapabilities
+
+1.  As a session variable, via the user interface
 
 It has also been suggested that the profile be specified as part of the
 context path, for instance:\
-{code}\
-[http://.../geoserver/bar/wms?request=getcapabilities](http://.../geoserver/bar/wms?request=getcapabilities)\
-{code}
+
+    http://.../geoserver/bar/wms?request=getcapabilities
 
 However to support this will require some modifications to the ows
 dispatcher.
@@ -459,65 +439,60 @@ dispatcher.
 To support these use cases the thread local catalog view must be set on
 the org.geoserver.config.GeoServer singleton instance:
 
-{code}\
-class GeoServerImpl {
+    class GeoServerImpl {
 
-ThreadLocal<Catalog> localCatalog = new ThreadLocal ();\
- Catalog catalog;
+      ThreadLocal<Catalog> localCatalog = new ThreadLocal();
+      Catalog catalog;
 
-public void setLocalCatalog (Catalog catalog) {\
- localCatalog.set ( catalog );\
- }
+      public void setLocalCatalog(Catalog catalog) {
+          localCatalog.set( catalog );
+      }
 
-public void clearLocalCatalog () {\
- localCatalog.remove ();\
- }
+      public void clearLocalCatalog() {
+          localCatalog.remove();
+      }
 
-public Catalog getCatalog () {\
- if ( localCatalog.get () != null ) {\
- return localCatalog.get ();\
- }\
- return catalog;\
- }\
-}\
-{code}
+      public Catalog getCatalog() {
+          if ( localCatalog.get() != null ) {
+              return localCatalog.get();
+          }
+          return catalog;
+      }
+    }
 
 Setting the local catalog for a request can be achieved a number of
 ways. The most direct would be \
 via a servlet {{Filter}}. The following is a simplified example:
 
-{code}\
-class CatalogViewFilter implements Filter {
+    class CatalogViewFilter implements Filter {
 
-public init (FilterConfig config) {
+      public init(FilterConfig config) {
 
-}
+      }
 
-public void doFilter (ServletRequest request, ServletResponse response,
-FilterChain chain) {\
- GeoServer gs = GeoServerExtensions.bean ( GeoServer.class ); \
- Catalog catalog = gs.getCatalog (); //the raw catalog
+      public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) {
+         GeoServer gs = GeoServerExtensions.bean( GeoServer.class );     
+         Catalog catalog = gs.getCatalog(); //the raw catalog
 
-String mapName = request.getParameter ( “map” );\
- if ( mapName != null ) {\
- MapInfo map = catalog.getMap ( mapName );\
- gs.setCatalog ( new MapCatalogView ( map, catalog ) );\
- }\
- else {\
- String profileName = request.getParameter ( “profile” );\
- GeoServerProfile profile = gs.getProfile ( profileName );\
- gs.setCatalog ( new ProfileCatalogView ( profile, catalog ) );\
- }
+         String mapName = request.getParameter( "map" );
+         if ( mapName != null ) {
+            MapInfo map = catalog.getMap( mapName );
+            gs.setCatalog( new MapCatalogView( map, catalog ) );
+         }
+         else {
+           String profileName = request.getParameter( "profile" );
+           GeoServerProfile profile = gs.getProfile( profileName );
+           gs.setCatalog( new ProfileCatalogView( profile, catalog ) );
+         } 
 
-chain.doFilter ( request, response );\
- }
+         chain.doFilter( request, response );
+      }
 
-void destroy () {\
- GeoServer gs = GeoServerExtensions.bean ( GeoServer.class );\
- gs.clearLocalCatalog ();\
- }\
-}\
-{code}
+      void destroy() {
+          GeoServer gs = GeoServerExtensions.bean( GeoServer.class );
+          gs.clearLocalCatalog();
+      }
+    }
 
 The above could also be implemented as a spring {{HandlerInterceptor}}.
 The benefit of which would be access to dependency injection like a
@@ -528,36 +503,28 @@ approach. Basically a session will have the notion of a current profile.
 Any time the GeoServer singleton is accessed the session must be checked
 for a profile, and the thread local view must be set accordingly.
 
-{code}\
-class GeoServerApplication {\
- …\
- GeoServer getGeoServer () {\
- GeoServer gs = getBeanByType ( GeoServer.class );\
- GeoServerSession session = (GeoServerSession) Session.get ();\
- GeoServerProfile profile = session.getProfile ();\
- if ( profile != null ) {\
- gs.setLocalProfile ( profile );\
- gs.setLocalCatalog ( new CatalogProfileView ( profile, gs.getCatalog ()
-);\
- }
+    class GeoServerApplication {
+      ...
+      GeoServer getGeoServer() {
+         GeoServer gs = getBeanByType( GeoServer.class );
+         GeoServerSession session = (GeoServerSession) Session.get();
+         GeoServerProfile profile = session.getProfile();
+         if ( profile != null ) {
+            gs.setLocalProfile( profile );
+            gs.setLocalCatalog( new CatalogProfileView( profile, gs.getCatalog() );
+         }
 
-return gs;\
- }\
-}
-
-{code}
+         return gs;
+      }
+    }
 
 Feedback
 --------
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
 
 State here any backwards compatibility issues.
-
-{anchor:voting}
 
 Voting
 ------
@@ -568,8 +535,6 @@ Jody Garnett:\
 Jody Garnett:\
 Saul Farber:\
 Rob Atkinson:
-
-{anchor:links}
 
 Links
 -----

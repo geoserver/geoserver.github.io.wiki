@@ -4,8 +4,8 @@ GSIP 9 - New Catalog
 Overview
 --------
 
-{excerpt}Replacing the existing GeoServer catalog with one which can
-provide more functionality and better scale.{excerpt}
+Replacing the existing GeoServer catalog with one which can provide more
+functionality and better scale.
 
 #### Proposed By
 
@@ -101,78 +101,71 @@ would look implemented with a geotools catalog.
 
 ### Adding a New Service
 
-{code}\
-//get a reference to the catalog\
-Catalog catalog = …
+    //get a reference to the catalog
+    Catalog catalog = ... 
 
-//create a service finder\
-ServiceFinder serviceFinder = new ServiceFinder ();
+    //create a service finder
+    ServiceFinder serviceFinder = new ServiceFinder();
 
-//build up connection parameters\
-HashMap params = new HashMap ();\
-params.put ( “server”, “[http://...](http://...)” );\
-params.put ( “port”, 5432 );\
-…
+    //build up connection parameters
+    HashMap params = new HashMap();
+    params.put( "server", "http://..." );
+    params.put( "port", 5432 );
+    ...
 
-//aquire the service handle\
-Service handle = serviceFinder.aquire ( params );
+    //aquire the service handle
+    Service handle = serviceFinder.aquire( params );
 
-//add the new service to the catalog\
-catalog.add ( handle );\
-{code}
+    //add the new service to the catalog
+    catalog.add( handle );
 
 ### Looking Up All DataStores ( Connecting to a Service )
 
-{code}\
-//get a reference to the catalog\
-Catalog catalog = …
+    //get a reference to the catalog
+    Catalog catalog = ...
 
-//loop through services\
-for ( Service service : catalog.services () ) {\
- //ask if service can produce a DataStore\
- if ( service.canResolve ( DataStore.class ) ) {\
- //connect to service / aquire DataStore\
- DataStore dataStore = service.resolve ( DataStore.class );
+    //loop through services
+    for ( Service service : catalog.services() ) {
+         //ask if service can produce a DataStore
+         if ( service.canResolve( DataStore.class ) ) {
+             //connect to service / aquire DataStore
+             DataStore dataStore = service.resolve( DataStore.class );
 
-//do something with dataStore\
- …\
- }\
-}\
-{code}
+             //do something with dataStore
+             ...
+         }
+    }
 
 ### Looking Up A Feature Type
 
-{code}\
-//get a reference to the catalog\
-Catalog catalog = …
+    //get a reference to the catalog
+    Catalog catalog = ...
 
-//the qualified name of the feature type\
-String namespaceURI = “http://….”;\
-String typeName = “…”;
+    //the qualified name of the feature type
+    String namespaceURI = "http://....";
+    String typeName = "...";
 
-//loop through services\
-for ( Service service : catalog.services () ) {\
- //ask if service can produce a DataStore\
- if ( service.canResolve ( DataStore.class ) ) {\
- //loop through the members of a service\
- for ( GeoResource resource : service.members (); ) {\
- //ask the resource if it can produce a feature type\
- if ( resource.canResolve ( FeatureType.class ) ) {\
- //match the metadata of hte type we are looking for\
- if ( namespaceURI.equals ( reosurce.getSchema () ) && \
- typeName.equals ( resource.getName () ) ) {
+    //loop through services
+    for ( Service service : catalog.services() ) {
+         //ask if service can produce a DataStore
+         if ( service.canResolve( DataStore.class ) ) {
+             //loop through the members of a service
+             for ( GeoResource resource : service.members(); ) {
+                 //ask the resource if it can produce a feature type
+                 if ( resource.canResolve( FeatureType.class ) ) {
+                     //match the metadata of hte type we are looking for
+                     if ( namespaceURI.equals( reosurce.getSchema() ) && 
+                             typeName.equals( resource.getName() ) ) {
 
-//connect and load the feature type\
- FeatureType featureType = resource.resolve ( FeatureType.class );
+                         //connect and load the feature type
+                         FeatureType featureType = resource.resolve( FeatureType.class );
 
-//do something with the feature type\
- …\
- }\
- }\
- }\
- }
-
-{code}
+                         //do something with the feature type
+                         ...
+                     }
+                  }
+             }
+         }
 
 #### Backwards compatibility issues
 

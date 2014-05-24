@@ -4,7 +4,7 @@ GSIP 38 - Join Open Source Geospatial Foundation
 Overview
 --------
 
-{excerpt}Join the Open Source Geospatial Foundation.{excerpt}
+Join the Open Source Geospatial Foundation.
 
 {toc:maxLevel=2}
 
@@ -148,8 +148,6 @@ Justin Deoliveira: +1\
 Jody Garnett: +1\
 Simone Giannecchini: +1\
 Rob Atkinson: +1
-
-{anchor:links}
 
 Links
 -----

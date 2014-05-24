@@ -4,7 +4,6 @@ GSIP 24 - TIME-ELEVATION-BAND parameters parsing for WMS 1.1.1 WCS 1.X
 Overview
 --------
 
-{excerpt}\
 The goal of this work is the introduction of initial capabilities to
 coherently parse TIME - ELEVATION - BAND parameters for WMS&nbsp; 1.1.1
 and WCS 1.x modules.\
@@ -17,7 +16,7 @@ correctly parse time requests.
 Notice that this proposal is only for the updating of actual GeoServer
 services in order to make them able to parse time/band/elevation
 parameters, a necessary preliminary work to prepare GeoServer handling
-real N-D entities.&nbsp;{excerpt}\
+real N-D entities.&nbsp;\
 [Motivation|\#motivation]\
 [Proposal|\#proposal]\
 [Backwards Compatability|\#backwardscompatibility]\
@@ -39,8 +38,6 @@ real N-D entities.&nbsp;{excerpt}\
 
 Under Discussion (voting started)
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -53,8 +50,6 @@ t/z/b params coming from requests.\
 \* The WCS 1.0.0 module on GeoServer needs to be aligned with the
 structure of others GeoServer services\
 \* WCS 1.0.0 and WCS 1.1.1 should be merged into a single WCS module
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -106,15 +101,11 @@ Finally we will come back to the mailing list and PMC proposing to port
 the changes on the official GeoServer 1.7.x and GeoServer trunk.\
 \\\\
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -124,22 +115,18 @@ view no changes should be visible; on the other side from the developers
 point of view the WCS 1.0.0 architecture will be aligned with the others
 GeoServer services.
 
-{anchor:voting}
-
 Voting
 ------
 
-Andrea Aime: \\+1\
-Alessio Fabiani: \\+1\
-Justin Deoliveira: \\+1
+Andrea Aime: +1\
+Alessio Fabiani: +1\
+Justin Deoliveira: +1
 
-\\Jody Garnett: \\+1\
+\\Jody Garnett: +1\
 Saul Farber:\
-Rob Atkinson: \\+1
+Rob Atkinson: +1
 
-Francesco Izzi: \\+1
-
-{anchor:links}
+Francesco Izzi: +1
 
 Links
 -----

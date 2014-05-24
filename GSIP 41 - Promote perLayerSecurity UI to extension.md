@@ -4,8 +4,7 @@ GSIP 41 - Promote perLayerSecurity UI to extension
 Overview
 --------
 
-{excerpt}Promote the web-security community module to an
-extension.{excerpt}\
+Promote the web-security community module to an extension.\
 {toc:maxLevel=2}
 
 #### Proposed By
@@ -20,8 +19,6 @@ extension.{excerpt}\
 
 **Under Discussion**, In Progress, Completed, Rejected, Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -34,8 +31,6 @@ The idea is to configure the files through the user interface.
 Promoting this module to extension would allow configure the GeoServer
 security through the user interface for release as a GeoServer
 extension.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -64,22 +59,16 @@ Below you will find screenshots for all possible actions.
 
 At this time all the security can be managed through the user interface.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 This is consistent with GeoServer 2.0 trunk.
-
-{anchor:voting}
 
 Voting
 ------
@@ -90,8 +79,6 @@ Justin Deoliveira:\
 Jody Garnett:\
 Saul Farber:\
 Rob Atkinson:
-
-{anchor:links}
 
 Links
 -----

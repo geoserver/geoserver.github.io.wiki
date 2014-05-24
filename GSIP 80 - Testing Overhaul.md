@@ -4,8 +4,8 @@ GSIP 80 - Testing Overhaul
 Overview
 --------
 
-{excerpt}A retrofit of the GeoServer testing infrastructure mean to make
-tests more efficient.{excerpt}\
+A retrofit of the GeoServer testing infrastructure mean to make tests
+more efficient.\
 {toc:maxLevel=3}
 
 #### Proposed By
@@ -19,8 +19,6 @@ TBD
 #### State
 
 Under Discussion, In Progress, **Completed**, Rejected, Deferred
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -60,8 +58,6 @@ of tasks/techniques.
 1.  Making the system test setup more efficient
 2.  Making better use of mock testing
 3.  Looking at newer test frameworks and tools
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -388,17 +384,16 @@ modifications during its life. In particular:
 The approach with this class is to add pre test method setup that erases
 all state changes:
 
-{code}\
- `Before
-    public void removePdsStore() {
-        removeStore("gs", "pds");
-    }
+        @Before
+        public void removePdsStore() {
+            removeStore("gs", "pds");
+        }
 
-    `Before\
- public void revertPrimitiveGeoFeature () throws IOException {\
- revertLayer (SystemTestData.PRIMITIVEGEOFEATURE);\
- }\
-{code}\
+        @Before
+        public void revertPrimitiveGeoFeature() throws IOException {
+            revertLayer(SystemTestData.PRIMITIVEGEOFEATURE);
+        }
+
 The {{removePdsStore}} method makes use of a utility method for deleting
 a store if it exists. This method is defined in
 {{GeoServerSystemTestSupport}}. Similar methods exists to remove
@@ -419,48 +414,46 @@ mock tests by default setup once there is no need to define the static
 suite method.
 
 Before:\
-{code}\
-public class CatalogBuilderTest extends GeoServerTestSupport {\
- /**\*\
-** This is a READ ONLY TEST so we can use one time setup\
- \*/\
- public static Test suite () {\
- return new OneTimeTestSetup (new CatalogBuilderTest ());\
- }
 
-…\
-}\
-{code}\
+    public class CatalogBuilderTest extends GeoServerTestSupport {
+        /**
+         * This is a READ ONLY TEST so we can use one time setup
+         */
+        public static Test suite() {
+            return new OneTimeTestSetup(new CatalogBuilderTest());
+        }
+
+        ...
+    }
+
 After:\
-{code}\
-public class CatalogBuilderTest extends GeoServerMockTestSupport {
 
-…\
-}\
-{code}\
+    public class CatalogBuilderTest extends GeoServerMockTestSupport {
+
+       ...
+    }
+
 This test requires that raster layers be included in the test setup. The
 {{MockTestData}} provides api similar to the existing {{MockData}} class
 for this.
 
 Before:\
-{code}\
- `Override
-    protected void populateDataDirectory(MockData dataDirectory) throws Exception {
-        super.populateDataDirectory(dataDirectory);
-        dataDirectory.addWellKnownCoverageTypes();
-    }
 
-{code}
-After:
-{code}
-    `Override\
- protected MockTestData createTestData () throws Exception {\
- MockTestData testData = new MockTestData ();\
- testData.setIncludeRaster (true);\
- return testData;\
- }
+        @Override
+        protected void populateDataDirectory(MockData dataDirectory) throws Exception {
+            super.populateDataDirectory(dataDirectory);
+            dataDirectory.addWellKnownCoverageTypes();
+        }
 
-{code}\
+After:\
+
+        @Override
+        protected MockTestData createTestData() throws Exception {
+            MockTestData testData = new MockTestData();
+            testData.setIncludeRaster(true);
+            return testData;
+        }
+
 **Note**: Ideally since mock objects are cheap to create we could just
 include the raster data layer by default. However the current
 implementation creates the mocked coverages by actually copying over the
@@ -481,93 +474,89 @@ default with this base class a repeated test setup must be explicitly
 set via annotation.
 
 Before:\
-{code}\
-public class CascadeDeleteVisitorTest extends GeoServerTestSupport {\
- …\
-}\
-{code}\
+
+    public class CascadeDeleteVisitorTest extends GeoServerTestSupport {
+      ...
+    }
+
 After:\
-{code}\
-`TestSetup(run=TestSetupFrequency.REPEAT)
-public class CascadeDeleteVisitorTest extends GeoServerMockTestSupport {
-  ...
-}
-{code}
-The approach with this test class is create a different mock specific to each test case. For example taking the {{testCascadeStore}} method as an example.
 
-Before:
-{code}
-     public void testCascadeStore() {
-        String citeStore = MockData.CITE_PREFIX;
-        StoreInfo store = catalog.getStoreByName(citeStore, StoreInfo.class);
-        String buildings = getLayerId(MockData.BUILDINGS);
-        String lakes = getLayerId(MockData.LAKES);
-        assertNotNull(store);
-        assertNotNull(catalog.getLayerByName(buildings));
-        assertNotNull(catalog.getResourceByName(buildings, ResourceInfo.class))
-        assertNotNull(catalog.getLayerByName(lakes));
-        assertNotNull(catalog.getResourceByName(lakes, ResourceInfo.class));
-        assertNotNull(catalog.getLayerGroupByName(LAKES_GROUP));
+    @TestSetup(run=TestSetupFrequency.REPEAT)
+    public class CascadeDeleteVisitorTest extends GeoServerMockTestSupport {
+      ...
+    }
 
-        store.accept(visitor);
+The approach with this test class is create a different mock specific to
+each test case. For example taking the {{testCascadeStore}} method as an
+example.
 
-        assertNull(catalog.getStoreByName(citeStore, StoreInfo.class));
-        assertNull(catalog.getLayerByName(buildings));
-        assertNull(catalog.getResourceByName(buildings, ResourceInfo.class));
-        assertNull(catalog.getLayerByName(lakes));
-        assertNull(catalog.getResourceByName(lakes, ResourceInfo.class));
-        assertNull(catalog.getLayerGroupByName(LAKES_GROUP));
-}
-{code}
-After:
-{code}
-     public void testCascadeStore() {
-        setMockCreator(new MockCreator() {
-            `Override\
- public Catalog createCatalog (MockTestData testData) {\
- Catalog cat = createMock (Catalog.class);
+Before:\
 
-DataStoreInfo ds = createMock (DataStoreInfo.class);\
- expect (cat.getStoreByName (CITE\_PREFIX, DataStoreInfo.class)).an
+         public void testCascadeStore() {
+            String citeStore = MockData.CITE_PREFIX;
+            StoreInfo store = catalog.getStoreByName(citeStore, StoreInfo.class);
+            String buildings = getLayerId(MockData.BUILDINGS);
+            String lakes = getLayerId(MockData.LAKES);
+            assertNotNull(store);
+            assertNotNull(catalog.getLayerByName(buildings));
+            assertNotNull(catalog.getResourceByName(buildings, ResourceInfo.class))
+            assertNotNull(catalog.getLayerByName(lakes));
+            assertNotNull(catalog.getResourceByName(lakes, ResourceInfo.class));
+            assertNotNull(catalog.getLayerGroupByName(LAKES_GROUP));
 
-ResourceInfo r1 = createMock (ResourceInfo.class);\
- LayerInfo l1 = createMock (LayerInfo.class);\
- l1.accept ((CatalogVisitor)anyObject ());\
- expectLastCall ();
+            store.accept(visitor);
 
-expect (cat.getResourcesByStore (ds, ResourceInfo.class)).andReturn
-(Arrays.asList (r1));\
- expect (cat.getLayers (r1)).andReturn (Arrays.asList (l1));\
- expect (cat.getLayer (null)).andReturn (l1);
+            assertNull(catalog.getStoreByName(citeStore, StoreInfo.class));
+            assertNull(catalog.getLayerByName(buildings));
+            assertNull(catalog.getResourceByName(buildings, ResourceInfo.class));
+            assertNull(catalog.getLayerByName(lakes));
+            assertNull(catalog.getResourceByName(lakes, ResourceInfo.class));
+            assertNull(catalog.getLayerGroupByName(LAKES_GROUP));
+    }
 
-cat.remove (ds);\
- expectLastCall ();
+After:\
 
-replay (ds, r1, l1, cat);\
- return cat;\
- }\
- });
+         public void testCascadeStore() {
+            setMockCreator(new MockCreator() {
+                @Override
+                public Catalog createCatalog(MockTestData testData) {
+                    Catalog cat = createMock(Catalog.class);
 
-Catalog catalog = getCatalog ();\
- DataStoreInfo ds = catalog.getStoreByName (CITE\_PREFIX,
-DataStoreInfo.class);\
- new CascadeDeleteVisitor (catalog).visit (ds);
+                    DataStoreInfo ds = createMock(DataStoreInfo.class);
+                    expect(cat.getStoreByName(CITE_PREFIX, DataStoreInfo.class)).an
 
-LayerInfo l = catalog.getLayer (null);\
- verify (catalog, l);\
- }\
-{code}\
+                    ResourceInfo r1 = createMock(ResourceInfo.class);
+                    LayerInfo l1 = createMock(LayerInfo.class);
+                    l1.accept((CatalogVisitor)anyObject());
+                    expectLastCall();
+
+                    expect(cat.getResourcesByStore(ds, ResourceInfo.class)).andReturn(Arrays.asList(r1));
+                    expect(cat.getLayers(r1)).andReturn(Arrays.asList(l1));
+                    expect(cat.getLayer(null)).andReturn(l1);
+
+                    cat.remove(ds);
+                    expectLastCall();
+
+                    replay(ds, r1, l1, cat);
+                    return cat;
+                }
+            });
+
+            Catalog catalog = getCatalog();
+            DataStoreInfo ds = catalog.getStoreByName(CITE_PREFIX, DataStoreInfo.class);
+            new CascadeDeleteVisitor(catalog).visit(ds);
+
+            LayerInfo l = catalog.getLayer(null);
+            verify(catalog, l);
+         }
+
 The {{setMockCreator}} method is used to supply the mock setup with a
 customize object for creating the mock catalog, one specific to the test
 case. The remaining test classes make a similar call as the first line
 of the test.
 
-{anchor:feedback}
-
 Feedback
 --------
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -577,21 +566,17 @@ typical backwards compatibility concerns. As described in the proposal
 this is not a drop in replacement type proposal and there is a large
 migration task involved.
 
-{anchor:voting}
-
 Voting
 ------
 
 Andrea Aime: +1\
 Alessio Fabiani: +1\
-Ben Caradoc Davies: \\+1\
+Ben Caradoc Davies: +1\
 Christian Mueller: +1\
 Gabriel Roldan: +1\
 Justin Deoliveira: +1 \
 Jody Garnett: +1\
 Simone Giannecchini: +1
-
-{anchor:links}
 
 Links
 -----

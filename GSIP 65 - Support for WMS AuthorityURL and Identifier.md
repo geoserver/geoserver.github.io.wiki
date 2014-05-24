@@ -4,8 +4,8 @@ GSIP 65 - Support for WMS AuthorityURL and Identifier
 Overview
 --------
 
-{excerpt}Supporting publication of AuthorityURL and Identifier elements
-in WMS GetCapbilities documents.{excerpt}
+Supporting publication of AuthorityURL and Identifier elements in WMS
+GetCapbilities documents.
 
 {toc:maxLevel=2}
 
@@ -22,8 +22,6 @@ Gabriel Roldan
 **Completed** on 2011~~10~~20. Work committed at r16457 on trunk and
 r16458 on 2.1.x
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -36,8 +34,6 @@ a per-layer basis as well as for the root WMS Layer element, as it is a
 must have for INSPIRE compliant “View Services”, although it is not
 INSPIRE specific.
 
-{anchor:proposal}
-
 Proposal
 --------
 
@@ -47,187 +43,249 @@ For the quick version see the current
 A WMS GetCapabilities document may contain multiple {{AuthorityURL}} and
 {{Identifier}} elements at either the root {{Layer}} element or a
 specific {{Layer}}.\
-{code}\
-<Layer>\
 
-<Title>
-GeoServer Web Map Service
-
-</Title>
-…\
- <BoundingBox .../>\
- <AuthorityURL name="Root auth 1">\
- <OnlineResource xlink:href="http://geoserver.org"/>\
- </AuthorityURL>\
- <AuthorityURL name="Root auth 2">\
- <OnlineResource xlink:href="http://some.authority.org"/>\
- </AuthorityURL>\
- <Identifier authority="Root auth 1">Root ID 1</Identifier>\
- <Identifier authority="Root auth 2">Root ID 2</Identifier>\
- <Layer queryable="1">\
- <Name>nurc:Arc*Sample</Name>\
- …\
- <BoundingBox .../>\
- <AuthorityURL name="layer specific auth 1">\
- <OnlineResource xlink:href="http://geoserver.org/arcsample"/>\
- </AuthorityURL>\
- <AuthorityURL name="layer specific auth 2">\
- <OnlineResource xlink:href="http://geoserver.org/nurc"/>\
- </AuthorityURL>\
- <Identifier authority="Root auth 1">layer*id*1</Identifier>\
-
-<Identifier authority="layer specific auth 1">layer*specific*id*1</Identifier>\
-
-<Identifier authority="layer specific auth 2">layer*specific*id\_2</Identifier>\
-
-<Style>
-…\
-{code}
+    <Layer>
+          <Title>GeoServer Web Map Service</Title>
+          ...
+          <BoundingBox .../>
+          <AuthorityURL name="Root auth 1">
+            <OnlineResource xlink:href="http://geoserver.org"/>
+          </AuthorityURL>
+          <AuthorityURL name="Root auth 2">
+            <OnlineResource xlink:href="http://some.authority.org"/>
+          </AuthorityURL>
+          <Identifier authority="Root auth 1">Root ID 1</Identifier>
+          <Identifier authority="Root auth 2">Root ID 2</Identifier>
+          <Layer queryable="1">
+            <Name>nurc:Arc_Sample</Name>
+            ...
+            <BoundingBox .../>
+            <AuthorityURL name="layer specific auth 1">
+              <OnlineResource xlink:href="http://geoserver.org/arcsample"/>
+            </AuthorityURL>
+            <AuthorityURL name="layer specific auth 2">
+              <OnlineResource xlink:href="http://geoserver.org/nurc"/>
+            </AuthorityURL>
+            <Identifier authority="Root auth 1">layer_id_1</Identifier>
+            <Identifier authority="layer specific auth 1">layer_specific_id_1</Identifier>
+            <Identifier authority="layer specific auth 2">layer_specific_id_2</Identifier>
+            <Style>
+            ...
 
 In order to support this, the
 [AuthorityURLInfo|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/catalog/AuthorityURLInfo.java](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/catalog/AuthorityURLInfo.java)]
 and
 [LayerIdentifierInfo|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/catalog/LayerIdentifierInfo.java](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/catalog/LayerIdentifierInfo.java)]
 interfaces are proposed as value objects:\
-{code}\
-public interface AuthorityURLInfo extends Serializable {\
- public String getName ();\
- public void setName (String name);\
- public String getHref ();\
- public void setHref (String href);\
-}
 
-public interface LayerIdentifierInfo extends Serializable {\
- public String getAuthority ();\
- public void setAuthority (String authorityName);\
- public String getIdentifier ();\
- public void setIdentifier (String identifier);\
-}\
-{code}
+    public interface AuthorityURLInfo extends Serializable {
+        public String getName();
+        public void setName(String name);
+        public String getHref();
+        public void setHref(String href);
+    }
+
+    public interface LayerIdentifierInfo extends Serializable {
+        public String getAuthority();
+        public void setAuthority(String authorityName);
+        public String getIdentifier();
+        public void setIdentifier(String identifier);
+    }
 
 As well as the corresponding properties in {{LayerInfo}} and
 {{LayerGroupInfo}}:\
-{code}\
-public interface LayerInfo extends CatalogInfo {\
-….\
- /**\*\
-** `return the list of this layer's authority URLs
-     */
-    List<AuthorityURLInfo> getAuthorityURLs();
 
-    /**
-     * `return the list of this layer’s identifiers\
- \*/\
- List<LayerIdentifierInfo> getIdentifiers ();\
-}
+    public interface LayerInfo extends CatalogInfo {
+    ....
+        /**
+         * @return the list of this layer's authority URLs
+         */
+        List<AuthorityURLInfo> getAuthorityURLs();
 
-public interface LayerGroupInfo extends CatalogInfo {\
-….\
- /**\*\
-** `return the list of this layer's authority URLs
-     */
-    List<AuthorityURLInfo> getAuthorityURLs();
+        /**
+         * @return the list of this layer's identifiers
+         */
+        List<LayerIdentifierInfo> getIdentifiers();
+    }
 
-    /**
-     * `return the list of this layer’s identifiers\
- \*/\
- List<LayerIdentifierInfo> getIdentifiers ();\
-}\
-{code}
+    public interface LayerGroupInfo extends CatalogInfo {
+    ....
+        /**
+         * @return the list of this layer's authority URLs
+         */
+        List<AuthorityURLInfo> getAuthorityURLs();
+
+        /**
+         * @return the list of this layer's identifiers
+         */
+        List<LayerIdentifierInfo> getIdentifiers();
+    }
 
 And in order to support the definition of WMS root layer’s authority
 URLs and Identifiers, the addition of the following properties to the
 {{WMSInfo}} interface:\
-{code}\
-public interface WMSInfo extends ServiceInfo {\
-…\
- /**\*\
-** Defines the list of authority URLs for the root WMS layer\
- \* \
- \* `return the list of WMS root layer's authority URLs
-     */
-    List<AuthorityURLInfo> getAuthorityURLs();
 
-    /**
-     * `return the list of identifiers for the WMS root layer\
- **/\
- List<LayerIdentifierInfo> getIdentifiers \
-**
+    public interface WMSInfo extends ServiceInfo {
+    ...
+        /**
+         * Defines the list of authority URLs for the root WMS layer
+         * 
+         * @return the list of WMS root layer's authority URLs
+         */
+        List<AuthorityURLInfo> getAuthorityURLs();
+
+        /**
+         * @return the list of identifiers for the WMS root layer
+         */
+        List<LayerIdentifierInfo> getIdentifiers();
+
+    }
+
+Configuration wise, the pattern followed is similar to the one already
+used to administer {{MetadataURLInfo}} objects.
+
+Authorities and identifiers for the root layer are edited through the
+WMSAdminPage:
+
+![image](wmsadminpage.png)
+
+{{LayerInfo}} authorities and identifiers are edited through the
+“Publishing” tab in the layer edit page as a contribution of the
+{{WMSLayerConfig}} panel:
+
+![image](layer_publish.png)
+
+Configuration for {{LayerGroupInfo}} is contributed by a
+[LayerGroupConfigurationPanel|https://github.com/groldan/geoserver~~2.1.x/blob/GEOS~~4491/web/wms/src/main/java/org/geoserver/wms/web/publish/WMSLayerGroupConfig.java]:
+
+![image](layergroup.png)
+
+The three of them sharing the same [Wicket
+panel|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/web/wms/src/main/java/org/geoserver/wms/web/publish/LayerAuthoritiesAndIdentifiersPanel.java](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/web/wms/src/main/java/org/geoserver/wms/web/publish/LayerAuthoritiesAndIdentifiersPanel.java)]
+
+Finally, both the [WMS
+1.1.1|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/wms/src/main/java/org/geoserver/wms/capabilities/GetCapabilitiesTransformer.java\#L1366](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/wms/src/main/java/org/geoserver/wms/capabilities/GetCapabilitiesTransformer.java#L1366)]
+and [WMS
+1.3.0|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/wms/src/main/java/org/geoserver/wms/capabilities/Capabilities\_1\_3\_0\_Transformer.java\#L1286](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/wms/src/main/java/org/geoserver/wms/capabilities/Capabilities_1_3_0_Transformer.java#L1286)]
+GetCapabilities transformers are updated to output {{AuthorityURL}} and
+{{Identifier}} elements for the root Layer, and each specific
+{{LayerInfo}} and {{LayerGroupInfo}}.
+
+Backwards Compatibility
+-----------------------
+
+On the stable 2.1.x series we don’t want to change the serialization
+format for {{wms.xml}}, {{layer.xml}} and
+{{layergroups/<layer group>.xml}}.
+
+The serialized form on the 2.2.x series would be:\
+
+      <authorityURLs>
+        <AuthorityURL><name>Root auth 1</name><href>http://geoserver.org</href></AuthorityURL>
+      </authorityURLs>
+      <identifiers>
+        <Identifier>
+          <authority>Root auth 1</authority><identifier>Root ID 1</identifier>
+        </Identifier>
+      </identifiers>
+
+Now, common practice to keep backwards compatibility on the
+configuration files is to store new properties in the {{MetadataMap}}.\
+In this case we have multi-valued complex properties, so in order to
+store a list of authority URLs or Identifiers as a single map entry, a
+good option would be to use the serialized form of a JSON array instead
+of cooking our own serialized form for a list of non primitive/String
+objects.
+
+A sample pair of entries to the metadata map looks like:\
+
+    <metadata>
+     <entry key="authorityURLs">[{"name":"auth 1","href":"http://geoserver.org/arcsample"},{"name":"auth 1","href":"http://geoserver.org/nurc"}]</entry>
+
+     <entry key="identifiers">[{"authority":"auth 1","identifier":"id_1"},{"authority":"auth 2","identifier":"id_2"}]</entry>
+    </metadata>
+
+Also, this doesn’t introduce any new dependency because the {{main}}
+module already depends on the {{net.sf.json-lib}} library.
+
+The following two utility classes have been added in order to support
+marshaling and un-marshaling of these two lists in JSON array format:\
+ \*
+[AuthorityURLInfoInfoListConverter|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/config/util/AuthorityURLInfoInfoListConverter.java](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/config/util/AuthorityURLInfoInfoListConverter.java)]
+([Tests|https://github.com/groldan/geoserver~~2.1.x/blob/GEOS~~4491/main/src/test/java/org/geoserver/config/util/AuthorityURLInfoInfoListConverterTest.java])
+\
+ \*
 [LayerIdentifierInfoListConverter|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/config/util/LayerIdentifierInfoListConverter.java](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/config/util/LayerIdentifierInfoListConverter.java)]
 ([Tests|https://github.com/groldan/geoserver~~2.1.x/blob/GEOS~~4491/main/src/test/java/org/geoserver/config/util/LayerIdentifierInfoListConverterTest.java])
 
 And they’re used by the XStream converters so that the transient lists
 are populated when the config is loaded and serialized to the metadata
 map when the config is saved, like in:\
-{code}\
- /**\*\
-** Converter for layer groups.\
- \*/\
- class LayerGroupInfoConverter extends AbstractReflectionConverter {
 
-public LayerGroupInfoConverter () {\
- super ( LayerGroupInfo.class );\
- }
+        /**
+         * Converter for layer groups.
+         */
+        class LayerGroupInfoConverter extends AbstractReflectionConverter {
 
-`Override
-        public Object doUnmarshal(Object result, HierarchicalStreamReader reader,
-                UnmarshallingContext context) {
-
-            LayerGroupInfoImpl lgi = (LayerGroupInfoImpl) super
-                    .doUnmarshal(result, reader, context);
-            MetadataMap metadata = lgi.getMetadata();
-            if (lgi.getAuthorityURLs() == null && metadata != null) {
-                String serialized = metadata.get("authorityURLs", String.class);
-                List<AuthorityURLInfo> authorities;
-                if (serialized == null) {
-                    authorities = new ArrayList<AuthorityURLInfo>(1);
-                } else {
-                    authorities = AuthorityURLInfoInfoListConverter.fromString(serialized);
-                }
-                lgi.setAuthorityURLs(authorities);
+            public LayerGroupInfoConverter() {
+                super( LayerGroupInfo.class );
             }
-            if (lgi.getIdentifiers() == null && metadata != null) {
-                String serialized = metadata.get("identifiers", String.class);
-                List<LayerIdentifierInfo> identifiers;
-                if (serialized == null) {
-                    identifiers = new ArrayList<LayerIdentifierInfo>(1);
-                } else {
-                    identifiers = LayerIdentifierInfoListConverter.fromString(serialized);
+
+            @Override
+            public Object doUnmarshal(Object result, HierarchicalStreamReader reader,
+                    UnmarshallingContext context) {
+
+                LayerGroupInfoImpl lgi = (LayerGroupInfoImpl) super
+                        .doUnmarshal(result, reader, context);
+                MetadataMap metadata = lgi.getMetadata();
+                if (lgi.getAuthorityURLs() == null && metadata != null) {
+                    String serialized = metadata.get("authorityURLs", String.class);
+                    List<AuthorityURLInfo> authorities;
+                    if (serialized == null) {
+                        authorities = new ArrayList<AuthorityURLInfo>(1);
+                    } else {
+                        authorities = AuthorityURLInfoInfoListConverter.fromString(serialized);
+                    }
+                    lgi.setAuthorityURLs(authorities);
                 }
-                lgi.setIdentifiers(identifiers);
+                if (lgi.getIdentifiers() == null && metadata != null) {
+                    String serialized = metadata.get("identifiers", String.class);
+                    List<LayerIdentifierInfo> identifiers;
+                    if (serialized == null) {
+                        identifiers = new ArrayList<LayerIdentifierInfo>(1);
+                    } else {
+                        identifiers = LayerIdentifierInfoListConverter.fromString(serialized);
+                    }
+                    lgi.setIdentifiers(identifiers);
+                }
+                return lgi;
             }
-            return lgi;
+
+            @Override
+            protected void doMarshal(Object source, HierarchicalStreamWriter writer,
+                    MarshallingContext context) {
+
+                LayerGroupInfo l = (LayerGroupInfo) source;
+
+                {
+                    String authUrlsSerializedForm = AuthorityURLInfoInfoListConverter.toString(l
+                            .getAuthorityURLs());
+                    if (null != authUrlsSerializedForm) {
+                        l.getMetadata().put("authorityURLs", authUrlsSerializedForm);
+                    }
+                }
+
+                {
+                    String identifiersSerializedForm = LayerIdentifierInfoListConverter.toString(l
+                            .getIdentifiers());
+                    if (null != identifiersSerializedForm) {
+                        l.getMetadata().put("identifiers", identifiersSerializedForm);
+                    }
+                }
+
+                super.doMarshal(source, writer, context);
+            }
         }
-
-        `Override\
- protected void doMarshal (Object source, HierarchicalStreamWriter
-writer,\
- MarshallingContext context) {
-
-LayerGroupInfo l = (LayerGroupInfo) source;
-
-{\
- String authUrlsSerializedForm =
-AuthorityURLInfoInfoListConverter.toString (l\
- .getAuthorityURLs ());\
- if (null != authUrlsSerializedForm) {\
- l.getMetadata ().put (“authorityURLs”, authUrlsSerializedForm);\
- }\
- }
-
-{\
- String identifiersSerializedForm =
-LayerIdentifierInfoListConverter.toString (l\
- .getIdentifiers ());\
- if (null != identifiersSerializedForm) {\
- l.getMetadata ().put (“identifiers”, identifiersSerializedForm);\
- }\
- }
-
-super.doMarshal (source, writer, context);\
- }\
- }\
-{code}
 
 Forward Compatibility
 ---------------------
@@ -241,56 +299,52 @@ XStream converters to save the lists in the 2.1.x serialized form, while
 being able of reading the 2.2.x serialized form.
 
 For instance, some pseudocode:\
-{code}\
- /**\*\
-** Converter for layers.\
- \*/\
- class LayerInfoConverter extends AbstractReflectionConverter {\
- public LayerInfoConverter () {\
- super ( LayerInfo.class );\
- }
 
-@Override\
- protected void doMarshal (Object source, HierarchicalStreamWriter
-writer,\
- MarshallingContext context) {\
- …\
- // backup the lists of (non-transient) auth and identifiers to be\
- // restored after serialization\
- List<AuthorityURLInfo> authorityURLs = l.getAuthorityURLs ();\
- List<LayerIdentifierInfo> identifiers = l.getIdentifiers ();\
- try{\
- // set them to null to be ignored\
- ((LayerInfoImpl)l).setAuthorityURLs (null);\
- ((LayerInfoImpl)l).setIdentifiers (null);
+        /**
+         * Converter for layers.
+         */
+        class LayerInfoConverter extends AbstractReflectionConverter {
+            public LayerInfoConverter() {
+                super( LayerInfo.class );
+            }
 
-// do marshaling with auth urls and identifiers in the metadata map\
- String authUrlsSerializedForm = … \
- if (null != authUrlsSerializedForm) {\
- l.getMetadata ().put (“authorityURLs”, authUrlsSerializedForm);\
- }\
- String identifiersSerializedForm = …\
- if (null != identifiersSerializedForm) {\
- l.getMetadata ().put (“identifiers”, identifiersSerializedForm);\
- }
+            @Override
+            protected void doMarshal(Object source, HierarchicalStreamWriter writer,
+                    MarshallingContext context) {
+                ...
+                // backup the lists of (non-transient) auth and identifiers to be
+                // restored after serialization
+                List<AuthorityURLInfo> authorityURLs = l.getAuthorityURLs();
+                List<LayerIdentifierInfo> identifiers = l.getIdentifiers();
+                try{
+                    // set them to null to be ignored
+                    ((LayerInfoImpl)l).setAuthorityURLs(null);
+                    ((LayerInfoImpl)l).setIdentifiers(null);
 
-super.doMarshal (source, writer, context);\
- }finally{\
- // restore the state of the non transient auth urls\
- // and identifiers after serialization\
- ((LayerInfoImpl)l).setAuthorityURLs (authorityURLs);\
- ((LayerInfoImpl)l).setIdentifiers (identifiers);\
- }\
- }\
- }\
-{code}
+                    // do marshaling with auth urls and identifiers in the metadata map
+                    String authUrlsSerializedForm = ... 
+                    if (null != authUrlsSerializedForm) {
+                        l.getMetadata().put("authorityURLs", authUrlsSerializedForm);
+                    }
+                    String identifiersSerializedForm = ...
+                    if (null != identifiersSerializedForm) {
+                        l.getMetadata().put("identifiers", identifiersSerializedForm);
+                    }
+
+                    super.doMarshal(source, writer, context);
+                }finally{
+                    // restore the state of the non transient auth urls
+                    // and identifiers after serialization
+                    ((LayerInfoImpl)l).setAuthorityURLs(authorityURLs);
+                    ((LayerInfoImpl)l).setIdentifiers(identifiers);
+                }
+            }
+        }
 
 This approach to forwards compatibility has been proved and works, but
 I’m not sure if it goes too much against common practice, the complexity
 added is not worth the benefit, or we just don’t want to do that kind of
 forward compatibility support. Feedback required.
-
-{anchor:feedback}
 
 Feedback
 --------
@@ -304,8 +358,6 @@ which is a fair and shared concern, so we’re not going for it as of this
 proposal, but will keep in mind the approach in the event it is needed
 in the future.
 
-{anchor:voting}
-
 Voting
 ------
 
@@ -316,8 +368,7 @@ Gabriel Roldan: +1\
 Justin Deoliveira: +1\
 Jody Garnett: \
 Mark Leslie: \
-Simone Giannecchini: \
-{anchor:links}
+Simone Giannecchini:
 
 Links
 -----

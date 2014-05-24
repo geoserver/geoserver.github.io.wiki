@@ -4,8 +4,8 @@ GSIP 19 - Per layer security
 Overview
 --------
 
-{excerpt}Allowing per layer security to complete the security offering
-started with service layer security{excerpt}\
+Allowing per layer security to complete the security offering started
+with service layer security\
 [Motivation|\#motivation]\
 [Proposal|\#proposal]\
 [Backwards Compatability|\#backwardscompatibility]\
@@ -25,8 +25,6 @@ This proposal will be implemented by 1.7.0-rc1 release
 
 Under Discussion, In Progress, **Completed**, Rejected, Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -35,8 +33,6 @@ security, many real world use cases need more granular control based on
 the data contents, and thus a layer based security.\
 This proposal handles layer wide security only, per feature or per
 attribute security is out of the scope.
-
-{anchor:proposal}
 
 Proposal, user view
 -------------------
@@ -49,11 +45,11 @@ GeoServer feature type or coverage.
 Access permissions will be configurable by entries in a the
 GEOSERVER*DATA*DIR/security/layers.properties property file, following
 the syntax already available for service level security:\
-{code}\
-namespace.layer.permission=ROLE*1[, …]] \
-\
+
+    namespace.layer.permission=ROLE_1[,ROLE_2][, ...]] 
+
 where:\
-\**namespace\_ indicates the name of the namespace. The wildcard \* is
+\* *namespace* indicates the name of the namespace. The wildcard \* is
 used to indicate all namespaces (i.e. global scope).\
 \* *layer* is the name of a feature type or coverage. The wildcard \* is
 used to indicate all layers in the namespace.\
@@ -102,7 +98,7 @@ primarily a read-only server.\
 private.**.r=TRUSTED*ROLE\
 private.\*.w=TRUSTED*ROLE\
 topp.congress*district.w=STATE*LEGISLATORS\
-\
+<pre\>\
 in this scenario here is the map of roles to permissions:\
 || || private.\\** \\\\ || topp.\\\* || topp.congress*district || (all
 other namespaces) \\\\ ||\
@@ -121,7 +117,8 @@ locked down.\
 topp.**.r=**\
 army.**.r=MILITAR*ROLE,TRUSTED*ROLE\
 army.**.w=MILITAR*ROLE,TRUSTED*ROLE\
-{code}\
+
+</pre>
 in this scenario here is the map of roles to permissions:\
 || || topp.\\\* || army.\\\* || (all other namespaces) \\\\ ||\
 | TRUSTED*ROLE | r/w | r/w | r/w |\
@@ -141,7 +138,7 @@ topp.states.w=NO*ONE\
 topp.poly*landmarks.w=LAND*MANAGER*ROLE\
 topp.militar*bases.r=MILITAR*ROLE\
 topp.militar*bases.w=MILITAR*ROLE\
-\
+<pre\>\
 in this scenario here is the map of roles to permissions:\
 || || topp.states || topp.poly*landmarks || topp.militar*bases || topp.
 || ||\
@@ -162,11 +159,12 @@ would be inherited from the global level, i.e.\
 
 The following set of entries would not be valid because the namespace,
 layer, permission combinations of the entries are not unique.\
-{code}\
+
+</pre>
 topp.state.rw=ROLE1\
 topp.state.rw=ROLE2,ROLE3\
-{code}
 
+<pre>
 Proposal, implementation
 ------------------------
 
@@ -197,8 +195,6 @@ interface and an implementation. This is possible, and it’s going to be
 introduced along with the new configuration proposal, so this one will
 be implemented as soon as the new configuration proposal lands on trunk
 
-{anchor:feedback}
-
 Relationship with service layer security
 ----------------------------------------
 
@@ -226,8 +222,6 @@ Feedback
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
@@ -235,19 +229,15 @@ The proposal has not backwards compatibility issues, the default
 layers.properties file will be empty, meaning all layers can be accessed
 by everyone.
 
-{anchor:voting}
-
 Voting
 ------
 
-Andrea Aime: \\+1\
-Alessio Fabiani: \\+1\
-Justin Deoliveira: \\+1\
-Jody Garnett: \\+1\
+Andrea Aime: +1\
+Alessio Fabiani: +1\
+Justin Deoliveira: +1\
+Jody Garnett: +1\
 Saul Farber:\
 Rob Atkinson:
-
-{anchor:links}
 
 Links
 -----

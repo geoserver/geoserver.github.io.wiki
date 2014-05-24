@@ -4,7 +4,7 @@ GSIP 101 - Promoting the DXF community module to extension
 Overview
 --------
 
-{excerpt}Promote the dxf community module to an extension.{excerpt}
+Promote the dxf community module to an extension.
 
 {toc:maxLevel=2}
 
@@ -19,8 +19,6 @@ Mauro Bartolomeoli
 #### State
 
 Completed
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -38,8 +36,6 @@ it is currently built as a nightly.
 Promoting this module to extension would allow users to add DXF support
 to GeoServer more simply.
 
-{anchor:proposal}
-
 Proposal
 --------
 
@@ -50,22 +46,16 @@ works
 [here](http://docs.geoserver.org/stable/en/user/community/dxf/index.html":dxf)
 module documentation .
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 No backwards compatibility issues should arise.
-
-{anchor:voting}
 
 Voting
 ------
@@ -80,8 +70,6 @@ Jukka Rahkonen: +1\
 Justin Deoliveira:\
 Phil Scadden: +1\
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

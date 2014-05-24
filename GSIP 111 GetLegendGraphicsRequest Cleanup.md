@@ -4,8 +4,7 @@ GSIP 111 GetLegendGraphicsRequest Cleanup
 Overview
 --------
 
-{excerpt}Replace HashMaps in GetLegendGraphicsRequest with a data
-structure{excerpt}
+Replace HashMaps in GetLegendGraphicsRequest with a data structure
 
 {toc:maxLevel=2}
 
@@ -22,8 +21,6 @@ The release that this proposal will be implemented for 2.6.
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -36,8 +33,6 @@ Rather than add additional HashMaps I have collected what was already
 there and cleaned it up. This results in an API change so a proposal is
 required.
 
-{anchor:proposal}
-
 Proposal
 --------
 
@@ -45,71 +40,54 @@ Proposal
 
 Prior to this proposal GetLegendGraphicRequest data structure looks like
 this:\
-{code}\
-class GetLegendGraphicsRequest {\
- List<FeatureType> layers;\
- List
 
-<Style>
-styles;\
- List<String> rules;\
- Map<Name,String> titles;\
- Map<Name,String> legends; // pending
+    class GetLegendGraphicsRequest {
+      List<FeatureType> layers;
+      List<Style> styles;
+      List<String> rules;
+      Map<Name,String> titles;
+      Map<Name,String> legends; // pending
 
-// accessors\
- List<FeatureType> getLayers ();\
- void setLayers ( List<FeatureType> layers );\
- List
-
-<Style>
-getStyles ();\
- void setStyles (List
-
-<Style>
-styles);\
- void setStyle ( Style style);\
- …\
-}\
-{code}
+      // accessors
+      List<FeatureType> getLayers();
+      void setLayers( List<FeatureType> layers );
+      List<Style> getStyles();
+      void setStyles(List<Style> styles);
+      void setStyle( Style style);
+      ...
+    }
 
 After this proposal:\
-{code}\
-class GetLegendGraphicsRequest {\
- public class LegendRequest {\
- Name layerName; \
- FeatureType featureType;\
- String styleName;\
- String title;\
- String rule;\
- Style style;\
- LegendInfo legendInfo;\
- LayerInfo layerInfo;\
- LayerGroupInfo layerGroupInfo;
 
-LegendRequest (); // placeholder used for style\
- LegendRequest (Featuretype featureType );\
- // accessors\
- }
+    class GetLegendGraphicsRequest {
+      public class LegendRequest {
+        Name layerName;        
+        FeatureType featureType;
+        String styleName;
+        String title;
+        String rule;
+        Style style;
+        LegendInfo legendInfo;
+        LayerInfo layerInfo;
+        LayerGroupInfo layerGroupInfo;
 
-List<LegendRequest> layers;
+        LegendRequest(); // placeholder used for style
+        LegendRequest(Featuretype featureType );
+        // accessors
+      }
 
-// accessors\
- List<LegendRequest> getLegends ();\
- void setStyle ( Style style);
+      List<LegendRequest> layers;
 
-// deprecated accessors\
- List<FeatureType> getLayers ();\
- void setLayers ( List<FeatureType> layers );\
- List
+      // accessors
+      List<LegendRequest> getLegends();
+      void setStyle( Style style);
 
-<Style>
-getStyles ();\
- void setStyles (List
-
-<Style>
-styles);\
-}\
-{code}
+      // deprecated accessors
+      List<FeatureType> getLayers();
+      void setLayers( List<FeatureType> layers );
+      List<Style> getStyles();
+      void setStyles(List<Style> styles);
+    }
 
 #### Refactor
 
@@ -132,15 +110,11 @@ This is now made clear in javadocs.\
 \* Experimented with using a LinkedHashMap<Name,LegendRequest> but code
 inspection showed that this information was always accessed in order.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
-
-{anchor:backwardscompatibility}
 
 Backwards Compatibility
 -----------------------
@@ -148,8 +122,6 @@ Backwards Compatibility
 Several accessors (for style, title and similar) are no longer used and
 have been deprecated. Compatibility was maintained (now implemented in
 terms of List<LegendRequest>).
-
-{anchor:voting}
 
 Voting
 ------
@@ -164,8 +136,6 @@ Jukka Rahkonen: \
 Justin Deoliveira:\
 Phil Scadden: \
 Simone Giannecchini: +0
-
-{anchor:links}
 
 Links
 -----

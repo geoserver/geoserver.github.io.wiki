@@ -4,9 +4,9 @@ GSIP 53 Geoserver security improvement
 Overview
 --------
 
-{excerpt}Make Geoserver ready for access control specific to geodata and
-evaluate Single Sign On technologies.\
-{excerpt}\
+Make Geoserver ready for access control specific to geodata and evaluate
+Single Sign On technologies.
+
 {toc:maxLevel=2}
 
 {warning}\
@@ -30,8 +30,6 @@ which is a prerequisite.
 Choose one of: Under Discussion, In Progress, Completed, Rejected,
 **Deferred**
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -39,8 +37,6 @@ Spatial Data causes additional requirements for access control,&nbsp; an
 example is given in the proposal section. Since most of the OGC Web
 Services are stateless, it makes sense to offer the possibility of SSO
 and allow geoserver deployments working in a host farm (clustering).
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -83,22 +79,16 @@ play in SSO scenarios.
 
 SAML and XACML are possible technologies for taking a deeper look.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 No migration are necessary for already deployed Geoserver installations.
-
-{anchor:voting}
 
 Voting
 ------
@@ -111,8 +101,6 @@ Voting
 - Simone Giannecchini\
 - Ben Caradoc-Davies\
 - Mark Leslie
-
-{anchor:links}
 
 Links
 -----

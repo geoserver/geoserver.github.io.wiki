@@ -4,7 +4,7 @@ GSIP 67 - Workspace Local Settings
 Overview
 --------
 
-{excerpt}Storing server settings per workspace.{excerpt}
+Storing server settings per workspace.
 
 {toc:maxLevel=2}
 
@@ -19,8 +19,6 @@ Justin Deoliveira
 #### State
 
 Under Discussion, In Progress, **Completed**, Rejected, Deferred
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -40,8 +38,6 @@ workspace as the virtual services mechanism. The second added the
 ability to configure OGC services differently per worksapce / virtual
 service. This proposal allows for configuring other “global” settings
 per workspace.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -111,69 +107,58 @@ method will always return the true global settings.
 Workspace specific settings are stored in the workspace directory in a
 file named {{settings.xml}}
 
-{code}\
-data\_dir/\
- global.xml (global)\
- …\
- workspaces/\
- topp/\
- settings.xml (workspace specific)\
- …\
-{code}
+    data_dir/
+       global.xml   (global)
+       ...
+       workspaces/
+         topp/
+           settings.xml   (workspace specific)
+           ...
 
 No {{settings.xml}} is introduced at the top level, rather the settings
 are serialized “inline” in the existing {{global.xml}} file. The
 contents of {{global.xml}} change from:
 
-{code}\
-<global>\
- <contact>\
- <addressCity>Alexandria</addressCity>\
- <addressCountry>Egypt</addressCountry>\
- <addressType>Work</addressType>\
-
-<contactEmail>[claudius.ptolomaeus@gmail.com](mailto:claudius.ptolomaeus@gmail.com)</contactEmail>\
- <contactOrganization>The ancient geographes INC</contactOrganization>\
- <contactPerson>Claudius Ptolomaeus</contactPerson>\
- <contactPosition>Chief geographer</contactPosition>\
- </contact>\
- <charset>UTF–8</charset>\
- <numDecimals>8</numDecimals>\
-
-<onlineResource>[http://geoserver.org](http://geoserver.org)</onlineResource>\
- <verbose>false</verbose>\
- <verboseExceptions>false</verboseExceptions>\
- <jai>\
- …\
-</global>
-
-{code}
+    <global>
+      <contact>
+        <addressCity>Alexandria</addressCity>
+        <addressCountry>Egypt</addressCountry>
+        <addressType>Work</addressType>
+        <contactEmail>claudius.ptolomaeus@gmail.com</contactEmail>
+        <contactOrganization>The ancient geographes INC</contactOrganization>
+        <contactPerson>Claudius Ptolomaeus</contactPerson>
+        <contactPosition>Chief geographer</contactPosition>
+      </contact>
+      <charset>UTF-8</charset>
+      <numDecimals>8</numDecimals>
+      <onlineResource>http://geoserver.org</onlineResource>
+      <verbose>false</verbose>
+      <verboseExceptions>false</verboseExceptions>
+      <jai>
+       ...
+    </global>
 
 To:
 
-{code}\
-<global>\
- <settings>\
- <contact>\
- <addressCity>Alexandria</addressCity>\
- <addressCountry>Egypt</addressCountry>\
- <addressType>Work</addressType>\
-
-<contactEmail>[claudius.ptolomaeus@gmail.com](mailto:claudius.ptolomaeus@gmail.com)</contactEmail>\
- <contactOrganization>The ancient geographes INC</contactOrganization>\
- <contactPerson>Claudius Ptolomaeus</contactPerson>\
- <contactPosition>Chief geographer</contactPosition>\
- </contact>\
- <charset>UTF–8</charset>\
- <numDecimals>8</numDecimals>\
-
-<onlineResource>[http://geoserver.org](http://geoserver.org)</onlineResource>\
- <verbose>false</verbose>\
- <verboseExceptions>false</verboseExceptions>\
- </settings>\
- …\
-</global>\
-{code}
+    <global>
+      <settings>
+        <contact>
+          <addressCity>Alexandria</addressCity>
+          <addressCountry>Egypt</addressCountry>
+          <addressType>Work</addressType>
+          <contactEmail>claudius.ptolomaeus@gmail.com</contactEmail>
+          <contactOrganization>The ancient geographes INC</contactOrganization>
+          <contactPerson>Claudius Ptolomaeus</contactPerson>
+          <contactPosition>Chief geographer</contactPosition>
+        </contact>
+        <charset>UTF-8</charset>
+        <numDecimals>8</numDecimals>
+        <onlineResource>http://geoserver.org</onlineResource>
+        <verbose>false</verbose>
+        <verboseExceptions>false</verboseExceptions>
+      </settings>
+      ...
+    </global>
 
 ### Web UI
 
@@ -187,23 +172,17 @@ the workspace.
 
 ![image](settings2.jpg)
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 The configuration changes are backward compatible but not forward
 compatible as the {{global.xml}} format is changed.
-
-{anchor:voting}
 
 Voting
 ------
@@ -217,8 +196,6 @@ Jody Garnett: +1\
 Mark Leslie: +1\
 Rob Atkinson:\
 Simone Giannecchini:
-
-{anchor:links}
 
 Links
 -----

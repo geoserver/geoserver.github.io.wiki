@@ -4,8 +4,8 @@ GSIP 92 - Allow plugins to modify WMS MapContent before map rendering
 Overview
 --------
 
-{excerpt}Allow the WMS MapContent to be manipulated by plugins before
-rendering occurs{excerpt}\
+Allow the WMS MapContent to be manipulated by plugins before rendering
+occurs\
 {toc:maxLevel=2}
 
 #### Proposed By
@@ -21,8 +21,6 @@ Andrea Aime
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
 
-{anchor:motivation}
-
 Motivation
 ----------
 
@@ -33,8 +31,6 @@ The WMS GetMap path ends up building a {{WebMapContent}} which is the
 passed to the various rendering engines, however, once build, it’s not
 possible to manipulate it in a pluggable way, disallowing
 customizations.
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -86,7 +82,8 @@ to be \
  WebMap finished (WebMap map);
 
 }\
-{code}\
+
+<pre>
 With the above callback the implementor is allowed to:\
 \* inspect and modify the {{WebMapRequest}}\
 \* inspect, modify and remove Layer objects from the {{MapContent}}\
@@ -115,38 +112,30 @@ Other possible usages are related to security checks, per user
 customization of the generated map, and custom map decoration additions
 using {{DirectLayer}}.
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 No backwards compatibility issues found.
 
-{anchor:voting}
-
 Voting
 ------
 
-Alessio Fabiani: \\+1\
-Andrea Aime: \\+1\
-Ben Caradoc Davies: \\+1\
-Christian Mueller: \\+1\
+Alessio Fabiani: +1\
+Andrea Aime: +1\
+Ben Caradoc Davies: +1\
+Christian Mueller: +1\
 Gabriel Roldan:\
 Jody Garnett: +1\
-Jukka Rahkonen: \\+1\
-Justin Deoliveira: \\+1\
-Phil Scadden: \\+1\
-Simone Giannecchini: \\+1
-
-{anchor:links}
+Jukka Rahkonen: +1\
+Justin Deoliveira: +1\
+Phil Scadden: +1\
+Simone Giannecchini: +1
 
 Links
 -----

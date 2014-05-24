@@ -4,7 +4,7 @@ GSIP 104 - promote libjpegturbo module to extension status
 Overview
 --------
 
-{excerpt}Promote the libjpegturbo module to extension status{excerpt}
+Promote the libjpegturbo module to extension status
 
 {toc:maxLevel=2}
 
@@ -20,8 +20,6 @@ Andrea Aime
 
 Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
 Deferred
-
-{anchor:motivation}
 
 Motivation
 ----------
@@ -42,8 +40,6 @@ one, can effectively run at top performance without having to install
 the ImageIO native extensions at all (the JAI native extensions are
 still required to accelerate image processing operations such as
 rescaling or reprojection though).
-
-{anchor:proposal}
 
 Proposal
 --------
@@ -66,22 +62,16 @@ The module has a page in the user manual: yes, there is already a page,
 it just needs to be moved to the extension section\
 The maintainer has signed the GeoServer contributor Agreement: yes
 
-{anchor:feedback}
-
 Feedback
 --------
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
-{anchor:backwardscompatibility}
-
 Backwards Compatibility
 -----------------------
 
 No backwards compatibility issues should arise.
-
-{anchor:voting}
 
 Voting
 ------
@@ -96,8 +86,6 @@ Jukka Rahkonen: \
 Justin Deoliveira: +1\
 Phil Scadden: \
 Simone Giannecchini: +1
-
-{anchor:links}
 
 Links
 -----
