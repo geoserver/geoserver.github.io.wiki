@@ -7,8 +7,6 @@ Overview
 Clean up packages, javadocs and port the seven years old code to the
 current Dispatcher architecture
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Gabriel Roldan

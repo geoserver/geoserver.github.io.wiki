@@ -1,8 +1,6 @@
 GSIP 69 - Use Case Code Migration
 =================================
 
-{toc:maxLevel=2}
-
 Summary
 -------
 

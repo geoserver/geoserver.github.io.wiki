@@ -6,8 +6,6 @@ Overview
 
 GetLegendGraphic BBOX+SRS parameter to reflect the map on screen.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Jody Garnett

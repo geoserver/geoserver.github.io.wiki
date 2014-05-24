@@ -7,8 +7,6 @@ Overview
 Add nested layer groups support, allowing a layer group to be a child of
 another layer group.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Davide Savazzi

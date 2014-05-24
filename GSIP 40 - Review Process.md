@@ -10,8 +10,6 @@ This never really got started. Review process has evolved, would be good
 for someone to raise a GSIP to formalize what we do, but that should be
 a new one.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Justin Deoliveira

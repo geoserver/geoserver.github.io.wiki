@@ -7,8 +7,6 @@ Overview
 Add a flexible WMS tool to generate animations based on sequences of WMS
 maps
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Andrea Aime Alessio Fabiani

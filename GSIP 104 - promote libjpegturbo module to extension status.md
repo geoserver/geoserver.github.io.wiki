@@ -6,8 +6,6 @@ Overview
 
 Promote the libjpegturbo module to extension status
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Andrea Aime

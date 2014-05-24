@@ -8,8 +8,6 @@ Add support for user-controlled default values for layer dimensions.
 Also fixes the unexpected “current” default values for times in the
 future.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Ilkka Rinne

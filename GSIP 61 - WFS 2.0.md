@@ -6,8 +6,6 @@ Overview
 
 Addition of the 2.0 version of the of the Web Feature Service.
 
-{toc:maxLevel=3}
-
 #### Proposed By
 
 Justin Deoliveira

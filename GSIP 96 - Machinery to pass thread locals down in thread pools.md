@@ -8,8 +8,6 @@ Allow code running in thread pools to have the same context variables as
 the one running in the main request threads (e.g., authentication
 information)
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Andrea Aime

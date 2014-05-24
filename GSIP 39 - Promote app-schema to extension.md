@@ -4,8 +4,7 @@ GSIP 39 - Promote app-schema to extension
 Overview
 --------
 
-Promote the app-schema community module to an extension.\
-{toc:maxLevel=2}
+Promote the app-schema community module to an extension.
 
 #### Proposed By
 

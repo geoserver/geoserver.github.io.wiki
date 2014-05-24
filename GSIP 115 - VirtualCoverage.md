@@ -8,8 +8,6 @@ Allow configuring a VirtualCoverage built on top of different coverages
 from a store. Original coverages will be exposed as different bands of
 the same new Virtual Coverage
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 [Daniele Romagnoli]

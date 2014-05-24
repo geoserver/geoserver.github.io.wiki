@@ -9,8 +9,6 @@ structure and abundance of internal hacks. Replace it with a full clean
 refactor with improved functionality, better speed and higher testing
 coverage.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Andrea Aime

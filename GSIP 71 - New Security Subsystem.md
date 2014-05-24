@@ -7,8 +7,6 @@ Overview
 A completely reengineered security system with emphasis on flexibility
 and configurability.
 
-{toc:maxLevel=3}
-
 {info}\
 This proposal supersedes the following past proposals:
 

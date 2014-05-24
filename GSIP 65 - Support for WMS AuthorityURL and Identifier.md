@@ -7,8 +7,6 @@ Overview
 Supporting publication of AuthorityURL and Identifier elements in WMS
 GetCapbilities documents.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Gabriel Roldan

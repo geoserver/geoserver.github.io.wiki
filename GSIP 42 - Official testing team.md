@@ -5,8 +5,7 @@ Overview
 --------
 
 Extend participation of the user base in the GeoServer evolution by
-setting up an official testing team.\
-{toc:maxLevel=2}
+setting up an official testing team.
 
 #### Proposed By
 

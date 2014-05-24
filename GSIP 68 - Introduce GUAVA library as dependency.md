@@ -8,8 +8,6 @@ Introduce [guava-libraries](http://code.google.com/p/guava-libraries/)
 as a GeoServer core dependency and provide some general guidelines on
 when, why, and how to use them
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Gabriel Roldan

@@ -1,8 +1,6 @@
 GSIP 69 - Use Cases
 ===================
 
-{toc:maxLevel=4}
-
 Overview
 --------
 

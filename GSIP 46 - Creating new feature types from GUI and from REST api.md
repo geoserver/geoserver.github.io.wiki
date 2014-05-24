@@ -6,8 +6,7 @@ Overview
 
 GeoServer so far allowed only the configuration of existing feature
 types as new layers. This proposal leverages the DataAccess.createSchema
-(…) GeoTools API to support actual feature type creation\
-{toc:maxLevel=2}
+(…) GeoTools API to support actual feature type creation
 
 #### Proposed By
 

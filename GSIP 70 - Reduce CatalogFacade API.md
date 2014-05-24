@@ -9,8 +9,6 @@ Run a deprecation cycle to save about **63** superfluous methods from
 **8** dettach methods from {{Catalog}}. Depends on [GSIP 69|GSIP 69 -
 Catalog scalability enhancements].
 
-{toc:maxLevel=3}
-
 #### Proposed By
 
 Gabriel Roldan

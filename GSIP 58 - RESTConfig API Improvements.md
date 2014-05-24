@@ -6,8 +6,6 @@ Overview
 
 Some general improvements to the RESTConfig api.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Justin Deoliveira

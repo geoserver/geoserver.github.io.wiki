@@ -1,8 +1,6 @@
 GSIP 69 - API Proposal
 ======================
 
-{toc:maxLevel=3}
-
 Summary
 -------
 

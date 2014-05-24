@@ -7,8 +7,6 @@ Overview
 Providing the ability to provide multiple virtual W\*S services by
 extending the existing namespace/workspace filtering concept.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Justin Deoliveira

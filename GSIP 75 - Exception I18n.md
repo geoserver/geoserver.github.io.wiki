@@ -11,8 +11,6 @@ This proposal is actually implemented as part of [GSIP 71 - New Security
 Subsystem]. \
 {info}
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Justin Deoliveira

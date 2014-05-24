@@ -7,8 +7,6 @@ Overview
 A more relaxed release schedule, extending support out to a year with a
 maintenance phase.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Andrea Aime Jody Garnett

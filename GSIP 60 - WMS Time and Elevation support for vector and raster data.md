@@ -6,8 +6,6 @@ Overview
 
 Add support for Time and Elevation for vector and raster data
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Andrea Aime, Alessio Fabiani and Simone Giannecchini

@@ -8,8 +8,6 @@ Rest file uploads put uploaded files in fixed locations inside the data
 directory. Roll an extension point to allow control of the target
 location
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Andrea Aime

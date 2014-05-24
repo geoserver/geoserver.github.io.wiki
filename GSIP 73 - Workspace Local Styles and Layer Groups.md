@@ -6,8 +6,6 @@ Overview
 
 Storing styles and layer groups under a workspace.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Justin Deoliveira

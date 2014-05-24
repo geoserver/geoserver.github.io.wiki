@@ -8,8 +8,6 @@ Upgrade GeoServer to GeoWebCache 1.4.x, remove dependencies on Berkely
 DB Java edition, allow for GeoServer clustering with full functionality
 of embedded GWC available.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Andrea Aime

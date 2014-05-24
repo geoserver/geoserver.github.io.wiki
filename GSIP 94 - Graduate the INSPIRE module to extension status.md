@@ -6,8 +6,6 @@ Overview
 
 Promoto the INSPIRE community module to extension
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Andrea Aime

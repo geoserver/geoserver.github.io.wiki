@@ -6,8 +6,6 @@ Overview
 
 Promote the dxf community module to an extension.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Mauro Bartolomeoli

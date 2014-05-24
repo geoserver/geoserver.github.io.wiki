@@ -7,8 +7,6 @@ Overview
 Promote the printing community module to an extension and update MapFish
 print-lib dependency to 2.0.0.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Mauro Bartolomeoli

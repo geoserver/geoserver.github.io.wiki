@@ -12,8 +12,6 @@ store configuration files as blobs in the database. File access will be
 streaming (as often as we can) and unpacked into the data directory as a
 last resort.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Jody Garnett

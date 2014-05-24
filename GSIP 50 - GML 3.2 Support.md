@@ -6,8 +6,6 @@ Overview
 
 Initial GML 3.2 support.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Justin Deoliveira

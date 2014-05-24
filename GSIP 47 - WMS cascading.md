@@ -4,8 +4,7 @@ GSIP 47 - WMS cascading
 Overview
 --------
 
-Add WMS cascading abilities to GeoServer\
-{toc:maxLevel=2}
+Add WMS cascading abilities to GeoServer
 
 #### Proposed By
 

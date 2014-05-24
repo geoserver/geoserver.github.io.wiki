@@ -7,8 +7,6 @@ Overview
 Support digest and encrypted passwords for users and datastore
 credentials.
 
-{toc:maxLevel=2}
-
 {warning}\
 This proposal has been superseded by [GSIP 71 - New Security
 Subsystem].\

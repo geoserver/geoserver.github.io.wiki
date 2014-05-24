@@ -6,8 +6,6 @@ Overview
 
 Promote the WCS 2.0 module to core status
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Andrea Aime

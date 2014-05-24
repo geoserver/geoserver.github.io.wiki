@@ -5,8 +5,7 @@ Overview
 --------
 
 A retrofit of the GeoServer testing infrastructure mean to make tests
-more efficient.\
-{toc:maxLevel=3}
+more efficient.
 
 #### Proposed By
 

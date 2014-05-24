@@ -7,8 +7,6 @@ Overview
 A quick summary of the proposal. Use a single sentence to sum up the
 proposal. Save the “why” for the Motivation section.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Andrea Aime

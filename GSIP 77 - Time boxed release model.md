@@ -6,8 +6,7 @@ Overview
 
 Switching releases to a time boxed release model with clear indications
 of what can be done when to get out more releases, more often, and with
-good preticability of what can be done when.\
-{toc:maxLevel=2}
+good preticability of what can be done when.
 
 #### Proposed By
 

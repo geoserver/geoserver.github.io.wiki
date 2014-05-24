@@ -6,8 +6,6 @@ Overview
 
 The addition of WMS 1.3.
 
-{toc:maxLevel=3}
-
 #### Proposed By
 
 Justin Deoliveira

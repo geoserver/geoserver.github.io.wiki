@@ -8,8 +8,6 @@ A proposal for long and short term roadmap process and its relationship
 with releases and testing. Builds son top of the [GSIP 30 - Roadmap
 Process|GSIP 30] experience and tries to improve over it.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Andrea Aime\

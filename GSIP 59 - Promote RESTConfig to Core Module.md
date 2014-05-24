@@ -6,8 +6,6 @@ Overview
 
 Moving RESTConfig from extension to core module.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Justin Deoliveira

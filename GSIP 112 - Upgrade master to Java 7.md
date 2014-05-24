@@ -6,8 +6,6 @@ Overview
 
 Transition master to Java 7 as Java 6 has been retired.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Jody Garnett (although Andrea Aime provided the initial question).

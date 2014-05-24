@@ -7,8 +7,6 @@ Overview
 Make Geoserver ready for access control specific to geodata and evaluate
 Single Sign On technologies.
 
-{toc:maxLevel=2}
-
 {warning}\
 This proposal has been superseded by [GSIP 71 - New Security
 Subsystem].\

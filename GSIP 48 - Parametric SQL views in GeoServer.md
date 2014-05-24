@@ -7,8 +7,6 @@ Overview
 Allow GeoServer to use a raw, parametric SQL statement as a data source
 for WFS/WMS
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Andrea Aime

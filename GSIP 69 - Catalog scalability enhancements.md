@@ -7,8 +7,6 @@ Overview
 Improved vertical scalability of Catalog resources (i.e. being able to
 efficiently manage hundreds of thousands of layers, styles, etc).
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Gabriel Roldan

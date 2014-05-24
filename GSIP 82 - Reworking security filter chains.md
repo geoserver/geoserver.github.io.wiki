@@ -6,8 +6,6 @@ Overview
 
 Reworking&nbsp; security filter chains.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 [Christian Mueller]

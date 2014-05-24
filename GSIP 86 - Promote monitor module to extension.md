@@ -7,8 +7,6 @@ Overview
 Promoting the monitoring module from community to extension with some
 restructuring along the way.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Justin Deoliveira

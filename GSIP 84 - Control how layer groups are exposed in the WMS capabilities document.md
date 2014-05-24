@@ -7,8 +7,6 @@ Overview
 Expand the layer group from being just a tool to create base maps to a
 tool to handle layer trees in the GetCapabilities document.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Andrea Aime

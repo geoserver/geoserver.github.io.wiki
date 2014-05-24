@@ -7,8 +7,6 @@ Overview
 The ability to provide limited administrative access to non
 administrator accounts.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Justin Deoliveira

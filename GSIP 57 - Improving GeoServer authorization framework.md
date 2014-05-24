@@ -6,8 +6,6 @@ Overview
 
 Adding support for data filtering in GeoServer security framework
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Andrea Aime

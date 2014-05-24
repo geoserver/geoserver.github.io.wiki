@@ -6,8 +6,6 @@ Overview
 
 Upgrading the GeoServer UI to Wicket 1.4.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Justin Deoliveira

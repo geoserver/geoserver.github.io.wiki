@@ -4,8 +4,7 @@ GSIP 41 - Promote perLayerSecurity UI to extension
 Overview
 --------
 
-Promote the web-security community module to an extension.\
-{toc:maxLevel=2}
+Promote the web-security community module to an extension.
 
 #### Proposed By
 

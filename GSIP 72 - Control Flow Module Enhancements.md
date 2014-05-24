@@ -7,8 +7,6 @@ Overview
 Extend the control flow module to include ip based filtering and
 throttling of concurrent requests
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Juan Marin

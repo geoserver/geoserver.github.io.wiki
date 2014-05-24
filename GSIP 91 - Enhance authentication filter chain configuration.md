@@ -8,8 +8,6 @@ Enhance the filter chain configuration to cover common configuration
 uses cases. This GSIP is motivated by the security elements offered by
 the J2EE web.xml file.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 [mcr]

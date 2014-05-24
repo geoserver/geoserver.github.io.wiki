@@ -9,8 +9,6 @@ Removing methods and references from these beans referring to classes,
 data and logic that would be useless in external applications that could
 use the bean definitions but not share GeoServer internal data.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Emanuele Tajariol

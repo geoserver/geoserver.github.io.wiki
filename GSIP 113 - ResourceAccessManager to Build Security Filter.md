@@ -7,8 +7,6 @@ Overview
 Add methods to ResourceAccessManager and CatalogFilter to allow them to
 build the filter currently built by SecureCatalogImpl.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Kevin Smith

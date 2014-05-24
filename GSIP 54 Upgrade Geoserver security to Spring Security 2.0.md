@@ -8,8 +8,6 @@ Upgrade from Acegi Security to Spring Security 2.0. This update is a
 prerequisite to continue with [GSIP 53 Geoserver security improvement
 ](http://geoserver.org/display/GEOS/GSIP+53+Geoserver+security+improvement)
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Christian Mueller

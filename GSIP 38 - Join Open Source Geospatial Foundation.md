@@ -6,8 +6,6 @@ Overview
 
 Join the Open Source Geospatial Foundation.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Jody Garnett (and Andrea Aime via email)

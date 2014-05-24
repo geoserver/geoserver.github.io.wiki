@@ -7,8 +7,6 @@ Overview
 Merge the new, fast, pure java PNG encoder as the default PNG encoding
 option for trunk. Add options to choose the encoder from the GUI.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Andrea Aime

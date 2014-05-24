@@ -6,8 +6,6 @@ Overview
 
 Make our user and developer docs available under a CC-by-A license
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Jody Garnett

@@ -5,8 +5,7 @@ Overview
 --------
 
 Provide a centralized API to build URLs allowing pluggable
-transformations to change them (e.g., proxy handling and the like).\
-{toc:maxLevel=2}
+transformations to change them (e.g., proxy handling and the like).
 
 #### Proposed By
 

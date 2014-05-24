@@ -6,8 +6,6 @@ Overview
 
 Storing server settings per workspace.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Justin Deoliveira

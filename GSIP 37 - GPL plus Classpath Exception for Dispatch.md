@@ -7,8 +7,6 @@ Overview
 Move the GeoServer dispatch system to GPL+Classpath Exception. (deferred
 - lost momentum)
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Jody Garnett

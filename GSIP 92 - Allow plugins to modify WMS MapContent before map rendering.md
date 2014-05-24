@@ -5,8 +5,7 @@ Overview
 --------
 
 Allow the WMS MapContent to be manipulated by plugins before rendering
-occurs\
-{toc:maxLevel=2}
+occurs
 
 #### Proposed By
 

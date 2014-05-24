@@ -6,8 +6,6 @@ Overview
 
 Creating a DAO interface for Catalog and Configuration interfaces.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Justin Deoliveira

@@ -6,8 +6,6 @@ Overview
 
 Replace HashMaps in GetLegendGraphicsRequest with a data structure
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Jody Garnett

@@ -7,8 +7,6 @@ Overview
 Provide the capability to configure global and workspace specific
 settings and OWS services.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Juan Marin

@@ -6,8 +6,6 @@ Overview
 
 Switching the version control system from Subversion to Git.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Justin Deoliveira

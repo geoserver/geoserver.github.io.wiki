@@ -7,8 +7,6 @@ Overview
 Supporting vocabulary and language attributes for keywords with OGC
 services.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Justin Deoliveira

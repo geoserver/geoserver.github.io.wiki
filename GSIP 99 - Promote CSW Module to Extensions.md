@@ -6,8 +6,6 @@ Overview
 
 Promote CSW Module to Extensions.
 
-{toc:maxLevel=2}
-
 #### Proposed By
 
 Niels Charlier
