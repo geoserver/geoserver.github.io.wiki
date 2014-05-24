@@ -40,16 +40,17 @@ has volunteered to release GeoServer 2.4.5 the first week of March to
 ease the transition.
 {note}
 
-|| Date || 2.6 series || 2.5 series || 2.4 series |
+| Date | 2.6 series | 2.5 series | 2.4 series |
+|------|------------|------------|------------|
 | Jan 2014 | | 2.5-beta | **2.4.4** |
 | Feb 2014 | (master) | 2.5-rc1 | |
-| Mar 2014 | | 2.5-rc2 \\\\ **2.5.0** | 2.4.5 |
+| Mar 2014 | | 2.5-rc2, **2.5.0** | 2.4.5 |
 | Apr 2014 | | | 2.4.6 |
 | May 2014 | | **2.5.1** | |
 | Jun 2014 | | | 2.4.7 |
 | Jul 2014 | 2.6-beta | **2.5.2** | |
 | Aug 2014 | 2.6-rc1 | | 2.4.8 |
-| Sep 2014 | 2.6-rc2 \\\\ **2.6.0** | | |
+| Sep 2014 | 2.6-rc2, **2.6.0** | | |
 | Oct 2014 | | 2.5.3 | |
 | Nov 2014 | **2.6.1** | | |
 | Dec 2014 | | 2.5.4 | |
