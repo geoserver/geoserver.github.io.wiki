@@ -36,9 +36,9 @@ Proposal
 --------
 
 This proposal involves:
-\* splitting the existing WPS community module in three sub modules,
+* splitting the existing WPS community module in three sub modules,
 wps-core, wps-ui and wps-sextante
-\* upgrading the current wps-core and wps-ui to extension
+* upgrading the current wps-core and wps-ui to extension
 
 The module meets all the requirements to make it an extension:
 

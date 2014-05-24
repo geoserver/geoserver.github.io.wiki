@@ -43,52 +43,52 @@ request:
 
 /**\*
 ** Marks the beginning of a GetMap request internal processing
- \*/
+*/
  WebMapRequest initRequest (WebMapRequest request);
 
 /**\*
 ** Called when the WMSMapContent is created (at this point the
 WMSMapContent 
- \* is empty) On multidimensional requests against
- \* multi-frame output formats (e.g. animated GIF) this method can be
+* is empty) On multidimensional requests against
+* multi-frame output formats (e.g. animated GIF) this method can be
 called 
- \* multiple times, once per generated frame
- \*/
+* multiple times, once per generated frame
+*/
  void initMapContent (WMSMapContent content);
 
 /**\*
 ** Called before a layer gets added to the map content, allows the layer
 to be 
- \* modified. If the returned value is null the layer will not be added
+* modified. If the returned value is null the layer will not be added
 to the 
- \* map content
- \*/
+* map content
+*/
  Layer beforeLayer (WMSMapContent content, Layer layer);
 
 /**\*
 ** Inspects and eventually manipulates the WMSMapContent, returning
- \* a WMSMapContent that will be used for map rendering. 
- \* In case of multi-frame output formats this method will be called
- \* once per frame.
- \*/
+* a WMSMapContent that will be used for map rendering. 
+* In case of multi-frame output formats this method will be called
+* once per frame.
+*/
  WMSMapContent beforeRender (WMSMapContent mapContent);
 
 /**\*
 ** Called once when the rendering is completed, allows the output WebMap
 to be 
- \* inspected, modified or replaced altogheter
- \*/
+* inspected, modified or replaced altogheter
+*/
  WebMap finished (WebMap map);
 
 }
 
 <pre>
 With the above callback the implementor is allowed to:
-\* inspect and modify the `WebMapRequest`
-\* inspect, modify and remove Layer objects from the `MapContent`
-\* inspect and modify the `WMSMapContent`
-\* inspect and modify the resulting `WebMap`
-\* throw unchecked exceptions, covering both the case of security checks
+* inspect and modify the `WebMapRequest`
+* inspect, modify and remove Layer objects from the `MapContent`
+* inspect and modify the `WMSMapContent`
+* inspect and modify the resulting `WebMap`
+* throw unchecked exceptions, covering both the case of security checks
 compatible with Spring security, and OGC service exceptions, suitable
 for other types of checks.
 

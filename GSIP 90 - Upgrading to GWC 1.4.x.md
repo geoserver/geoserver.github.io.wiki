@@ -26,10 +26,10 @@ Motivation
 
 The current GeoWebCache version used by GeoServer suffers from a few
 limitations when it comes to enterprise usage:
-\* the metastore subsystem has to be disabled, since it holds a lock on
+* the metastore subsystem has to be disabled, since it holds a lock on
 the H2 database it uses preventing other GeoServer instances from
 starting up
-\* the disk quota subsystem has to be also disabled, for the same reason
+* the disk quota subsystem has to be also disabled, for the same reason
 
 In GeoWebCache 1.4.x the metastore database has been replaced by using
 file attributes, and the disk quota subsystem can run off a relational

@@ -23,14 +23,13 @@ Holmes one?
 #### 2. Please provide the names and emails of co-project owners (if any).
 
 The project is controlled by a Project Streering commitee composed by:
-
-\* Alessio Fabiani
- \* Andrea Aime
- \* Chris Holmes (Chair)
- \* Jody Garnett
- \* Justin Deoliveira
- \* Rob Atkinson
- \* Simone Giannecchini
+* Alessio Fabiani
+* Andrea Aime
+* Chris Holmes (Chair)
+* Jody Garnett
+* Justin Deoliveira
+* Rob Atkinson
+* Simone Giannecchini
 
 {info}
  Mail addresses will be added only in the final mail to OSGEO to avoid
@@ -125,22 +124,22 @@ GeoServer lives and breaths in an open source environment, so it
 relates, to various degrees, to many open source projects.
 
 Here is a list of the geospatial ones:
-\* GeoTools: heavily used to all data access, rendering, referencing
+* GeoTools: heavily used to all data access, rendering, referencing
 subsystem. GeoServer developers have a policy to contribute back to
 GeoTools whatever code has the potential to be shared with other
 projects
-\* GeoWebCache: can be used as a plugin to provide tile caching
+* GeoWebCache: can be used as a plugin to provide tile caching
 services
-\* OpenLayers: GeoServer ships with OpenLayers to provide functionality
+* OpenLayers: GeoServer ships with OpenLayers to provide functionality
 demos and map previews
-\* GeoExt: some extensions use GeoExt components to provide advanced
+* GeoExt: some extensions use GeoExt components to provide advanced
 javascript based user interfaces for interacting with maps or editing
 styles
-\* PostGIS: GeoServer provides best functionality when coupled with a
+* PostGIS: GeoServer provides best functionality when coupled with a
 PostGIS data store
-\* OGR: as an extension it’s possible to use ogr2ogr as the generator of
+* OGR: as an extension it’s possible to use ogr2ogr as the generator of
 WFS outputs that GeoServer cannot natively produce
-\* Imageio-ext and GDAL: open source project leveraging GDAL to provide
+* Imageio-ext and GDAL: open source project leveraging GDAL to provide
 access to formats that are not natively understood by the Java
 libraries, such as ECW, JPEG200, MrSid, HDF, just to name a few
 
@@ -215,25 +214,25 @@ but some due diligence is in order to double check.
 A scan in the svn logs over the project trunk and the active 1.7.x
 branch over the last few months (approximately since February 2009)
 reveals 19 active committers:
-\* Andrea Aime
-\* Alan Gerber
-\* Alessio Fabiani
-\* Arne Kepp
-\* Alyssa Wright
-\* Ben Caradoc-Davies
-\* Mike Pumphrey
-\* Daniele Romagnoli
-\* Didier Richard
-\* David Winslow
-\* Gabriel Roldan
-\* Jody Garnett
-\* Justin DeOliveira
-\* Mauro Bartolomeoli
-\* Christian Mueller
-\* Rini Angreani
-\* Rob Atkison
-\* Simone Giannecchini
-\* Chris Patterson
+* Andrea Aime
+* Alan Gerber
+* Alessio Fabiani
+* Arne Kepp
+* Alyssa Wright
+* Ben Caradoc-Davies
+* Mike Pumphrey
+* Daniele Romagnoli
+* Didier Richard
+* David Winslow
+* Gabriel Roldan
+* Jody Garnett
+* Justin DeOliveira
+* Mauro Bartolomeoli
+* Christian Mueller
+* Rini Angreani
+* Rob Atkison
+* Simone Giannecchini
+* Chris Patterson
 
 The list has been obtained using the following commands on July 24
 2009:
@@ -250,9 +249,9 @@ The list has been obtained using the following commands on July 24
 The SourceForge download counters routinely report downloads in the
 order of the 10 thousands each month.
 Mailing list wise, as of July 24 2009:
-\* the users mailing list has 677 non digested users and 215 digested
+* the users mailing list has 677 non digested users and 215 digested
 ones.
-\* the developers mailing list has 300 non digested users and 83
+* the developers mailing list has 300 non digested users and 83
 digested ones.
 
 #### 17. What type of users does your project attract (government, commercial, hobby, academic research, etc. )?
@@ -273,14 +272,14 @@ infrastructure is under consideration.
 
 The projects has two build bot that routinely polls the version control
 and builds GeoServer:
-\* [http://hudson.opengeo.org/hudson](http://hudson.opengeo.org/hudson)/
+* [http://hudson.opengeo.org/hudson](http://hudson.opengeo.org/hudson)/
 (Linux builds)
-\* [http://hudson.opengeo.org/win32](http://hudson.opengeo.org/win32)/
+* [http://hudson.opengeo.org/win32](http://hudson.opengeo.org/win32)/
 (daily Windows builds)
 
 The bot also generates a nightly build of every active branch for users
 to check out progress:
-\* [http://hudson.opengeo.org/hudson](http://hudson.opengeo.org/hudson)/
+* [http://hudson.opengeo.org/hudson](http://hudson.opengeo.org/hudson)/
 
 The source code contains 272 test classes, each executing multiple unit
 tests, totalling 1124 separate tests (computed using “cat \`find .

@@ -97,15 +97,15 @@ This is just an initial cleanup, there are opportunities for further
 simplification not covered by this proposal.
 
 Notes:
-\* Use of a placeholder LegendRequest provided to allow for
+* Use of a placeholder LegendRequest provided to allow for
 GetLegendGraphics code to preview Style
-\* Single “layer” methods, such as setStyle above, were marked as
+* Single “layer” methods, such as setStyle above, were marked as
 unnecessary in the code. I am maintaining them as they are used in test
 cases.
-\* The order in which GetLegendGraphicsRequest is filled in is
+* The order in which GetLegendGraphicsRequest is filled in is
 significant (layers must be created before styles and titles are set).
 This is now made clear in javadocs.
-\* Experimented with using a LinkedHashMap<Name,LegendRequest> but code
+* Experimented with using a LinkedHashMap<Name,LegendRequest> but code
 inspection showed that this information was always accessed in order.
 
 Feedback

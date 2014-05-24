@@ -87,9 +87,9 @@ Approach
 
 It is proposed that GeoServer be migrated to use the DAFFT API.
 Migration consists principally of widening interfaces:
-\* `DataStore` becomes `DataAccess`
-\* `SimpleFeature` becomes `Feature`
-\* `SimpleFeatureType` becomes `FeatureType`
+* `DataStore` becomes `DataAccess`
+* `SimpleFeature` becomes `Feature`
+* `SimpleFeatureType` becomes `FeatureType`
 
 Note that in each case, the refactored type is the supertype of the
 original type.
@@ -99,11 +99,11 @@ Modules affected
 
 Because the proposed API changes affect global resource management, they
 have global impact, and require changes to the following modules.
-\* `main`
-\* `data`
-\* `web`
-\* `wfs`
-\* `wms`
+* `main`
+* `data`
+* `web`
+* `wfs`
+* `wms`
 
 There are also minor changes required to GeoTools, but these are outside
 the scope of this proposal.
@@ -195,12 +195,11 @@ Changes to org.geoserver.catalog.ResourcePool implementation
 
 Consequential changes throughout the codebase.
 ----------------------------------------------
-
-\* Because of the widespread use `FeatureTypeInfo`, `DataStoreInfo`,
+* Because of the widespread use `FeatureTypeInfo`, `DataStoreInfo`,
 and `ResourcePool`, many classes will change. Most of these cases will
 be small type widenings. Where this cannot be accommodated, judicious
 use of `instanceof` will be made to preserve existing functionality.
-\* The main change between `Feature` and `SimpleFeature` is the
+* The main change between `Feature` and `SimpleFeature` is the
 style of iteration of descriptors. Code may be updated from the
 `SimpleFeature` API (often found with pre-foreach \\[i.e. Java 4\\]
 iteration):
@@ -270,7 +269,7 @@ Ben’s question about the use of DataAccess. Apparently Gabriel has a
 plan, we will need it captured as a change proposal so here it is.
 
 Here is Gabriel’s email on the subject:
-\* [Gabriels email]
+* [Gabriels email]
 
 Feedback
 ========

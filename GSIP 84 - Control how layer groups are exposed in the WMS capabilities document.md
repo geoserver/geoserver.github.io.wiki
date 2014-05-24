@@ -55,15 +55,15 @@ providing full control over the layer tree structure.
 Limited to this proposal we are going to add a new field called
 groupMode to LayerGroupInfo controlling how the group is exposed to the
 outside world, with these four tentative values:
-\* **single**: the layer group as today, a single exposed layer with a
+* **single**: the layer group as today, a single exposed layer with a
 name
-\* **named tree**: the layer group retains a Name in the layer tree, but
+* **named tree**: the layer group retains a Name in the layer tree, but
 also exposes its nested layers in the capabilities document
-\* **container tree**: the layer group is exposed in the tree, but does
+* **container tree**: the layer group is exposed in the tree, but does
 not have a Name element, showing structure but making it impossible to
 get all the layers at once. This is called “containing category” in the
 WMS specification.
-\* **Earth Observation tree**: a special type of group created to manage
+* **Earth Observation tree**: a special type of group created to manage
 the earth observation requirements (described layer)
 
 In case a layer is included in a any non **single** group it won’t be
@@ -90,11 +90,11 @@ group.
 
 LayerGroupInfo will have a new “renderingLayers ()” method that returns
 the list of layers to be used to render the group, in particular:
-\* in **single** and **named tree** mode it will return the same value
+* in **single** and **named tree** mode it will return the same value
 as calling “getLayers ()”
-\* in **container tree** mode it will throw an exception, since the
+* in **container tree** mode it will throw an exception, since the
 group is not meant to be called directly
-\* in **Earth Observation tree** mode it will return the root layer
+* in **Earth Observation tree** mode it will return the root layer
 
 Feedback
 --------

@@ -105,8 +105,7 @@ JSON
 
 Classes created: GlobalContactFinder, GlobalContactResource (package
 org.geoserver.rest, please see patch for details)
-
-\*3. Workspace specific settings (GET, POST, PUT, DELETE)\*
+*3. Workspace specific settings (GET, POST, PUT, DELETE)\*
 
 This endpoint can be accessed at
 [http://localhost:8080/geoserver/rest/workspaces/LocalWorkspace/settings](http://localhost:8080/geoserver/rest/workspaces/LocalWorkspace/settings)

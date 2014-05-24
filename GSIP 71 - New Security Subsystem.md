@@ -9,9 +9,8 @@ and configurability.
 
 {info}
 This proposal supersedes the following past proposals:
-
-\* [GSIP 53 Geoserver security improvement]
- \* [GSIP 63 - Encrypt Plaintext Passwords].
+* [GSIP 53 Geoserver security improvement]
+* [GSIP 63 - Encrypt Plaintext Passwords].
 {info}
 
 #### Proposed By

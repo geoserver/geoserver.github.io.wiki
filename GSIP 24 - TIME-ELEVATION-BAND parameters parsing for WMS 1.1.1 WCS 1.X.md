@@ -42,14 +42,14 @@ Motivation
 ----------
 
 Motivations for this proposal are the following:
-\* GeoServer services work in a pure 2D fashion, i.e. there is no way to
+* GeoServer services work in a pure 2D fashion, i.e. there is no way to
 parse time, elevation and (for WMS) band parameters. Since In the near
 future we would like to add to the GeoServer capabilities to eploit
 multidimensional (t,z,b,y,x) datasets,we need to teach it how to handle
 t/z/b params coming from requests.
-\* The WCS 1.0.0 module on GeoServer needs to be aligned with the
+* The WCS 1.0.0 module on GeoServer needs to be aligned with the
 structure of others GeoServer services
-\* WCS 1.0.0 and WCS 1.1.1 should be merged into a single WCS module
+* WCS 1.0.0 and WCS 1.1.1 should be merged into a single WCS module
 
 Proposal
 --------

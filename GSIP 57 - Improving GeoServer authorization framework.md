@@ -55,19 +55,19 @@ public interface ResourceAccessManager {
 
 /**\*
 ** Returns the security mode in which the secure catalog must operate
- \* @return
- \*/
+* @return
+*/
  public CatalogMode getMode ();
 
 /**\*
 ** Returns true if user can access the layer in the specified mode
- \*/
+*/
  public AccessLimits canAccess (Authentication user, LayerInfo
 layer, AccessMode mode);
 
 /**\*
 ** Returns true if user can access the resource in the specified mode
- \*/
+*/
  public AccessLimits canAccess (Authentication user, ResourceInfo
 resource, AccessMode mode);
 
@@ -98,14 +98,14 @@ public static class WMSLimits extends AccessLimits {
 
 <pre>
 Comparisons with the old DataAccessManager:
-\* there is no workspace specific call, that is unecessary as the
+* there is no workspace specific call, that is unecessary as the
 workspace is always available as part of the layer/resource definition
-\* still has both layer and resource methods as code can directly access
+* still has both layer and resource methods as code can directly access
 the resources bypassing the layers (even though the user facing code
 just sees layers) because in theory the same resource could be published
 twice as two different layer (the GUI does not allow that, but working
 directly against the code may)
-\* the code returns an `AccessLimits` class, the root of a hierarchy
+* the code returns an `AccessLimits` class, the root of a hierarchy
 of access limit related classes, one per resource type. The AccessLimits
 object would contain information to secure an object in both read and
 write modes (as the catalog does not know what kind of use the resources

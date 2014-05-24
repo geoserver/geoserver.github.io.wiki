@@ -172,7 +172,7 @@ bundled with appropriate distributions.
 Platform independent packages as well as Windows and OSX installers are
 build for every release, moreover platform independent packages are
 built every night and made available to the user community for testing.
-\*
+*
 [http://live.osgeo.org/en/overview/geoserver\_overview.html](http://live.osgeo.org/en/overview/geoserver_overview.html)
 
 Projects

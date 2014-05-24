@@ -244,15 +244,15 @@ log4j system
 
 An alternative way to handle UI integration would be to simply provide
 three or four ‘standard’ logging configurations. Here is a sample list:
-\* PRODUCTION ~~- Log to $DATA*DIR/logs/geoserver.log at Geoserver-INFO
+* PRODUCTION ~~- Log to $DATA*DIR/logs/geoserver.log at Geoserver-INFO
 level, Geotools-WARN level and everything else WARN level.
-\* PRODUCTION*STDOUT~~- Log to stdout (letting the log stream go where
+* PRODUCTION*STDOUT~~- Log to stdout (letting the log stream go where
 the container wants it to) at at Geoserver-INFO level, Geotools-WARN
 level and everything else WARN level.
-\* DATASTORE*DEBUGGING ~~- Log to $DATA*DIR/logs/geoserver.log with
+* DATASTORE*DEBUGGING ~~- Log to $DATA*DIR/logs/geoserver.log with
 Geoserver at DEBUG level, Geotools datastores at DEBUG level the rest of
 Geotools at INFO level, and everything else at DEBUG level
-\* DEVELOPER*DEBUGGING~~- Log to $DATA*DIR/logs/geoserver.log with
+* DEVELOPER*DEBUGGING~~- Log to $DATA*DIR/logs/geoserver.log with
 Geoserver at DEBUG level, Geotools at DEBUG level, everything else at
 INFO level
-\* User-supplied logging configurations?
+* User-supplied logging configurations?

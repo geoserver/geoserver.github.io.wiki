@@ -47,13 +47,13 @@ with.
 Currently, the `CatalogFacade` interface matches almost 1 - 1 the
 `Catalog` interface in terms of “CRUD” (Create, Read, Update, Delete)
 methods:
-\* 8 `add (XInfo)` methods could be synthesized into a single `add
+* 8 `add (XInfo)` methods could be synthesized into a single `add
 (CatalogInfo)`
-\* 8 `remove (XInfo)` methods could be synthesized into a single
+* 8 `remove (XInfo)` methods could be synthesized into a single
 `remove (CatalogInfo)`
-\* 8 `save (XInfo)` methods could be synthesized into a single `save
+* 8 `save (XInfo)` methods could be synthesized into a single `save
 (CatalogInfo)`
-\* 18 query methods that return a single result could be reduced to the
+* 18 query methods that return a single result could be reduced to the
 new `<T extends CatalogInfo> get (Class<T> type, Predicate<T> filter)`
 method. This includes:
 **\* All the } methods;

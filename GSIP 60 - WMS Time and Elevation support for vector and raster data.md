@@ -48,10 +48,10 @@ available for the selected layer.
 ### Adding ND support to vector data
 
 Adding support for ND in vector data means:
-\* adding a flag to enable/disable time or elevation
-\* selecting an attribute that will be matched to time and elevation for
+* adding a flag to enable/disable time or elevation
+* selecting an attribute that will be matched to time and elevation for
 the sake of filtering
-\* selecting a presentation/handling mode for the attribute values,
+* selecting a presentation/handling mode for the attribute values,
 which could be either a full enumeration of the values, continuos
 intervals (solid range) or discrete intervals (range and progression
 step in the range). This is required to advertise the values in the
@@ -68,11 +68,11 @@ envetual other filters coming from CQL*FILTER/FILTER/FEATURE*ID.
 ### Adding ND support to raster data
 
 Enabling time support in raster means:
-\* checking the raster provider already supports the TIME/ELEVATION read
+* checking the raster provider already supports the TIME/ELEVATION read
 parameters (which are well known parameters and metadata entries in
 raster land)
-\* adding a flag to enable/disable time or elevation
-\* selecting a presentation/handling mode for the attribute values,
+* adding a flag to enable/disable time or elevation
+* selecting a presentation/handling mode for the attribute values,
 which could be either a full enumeration of the values, continuos
 intervals (solid range) or discrete intervals (range and progression
 step in the range). This is required to advertise the values in the

@@ -92,10 +92,9 @@ stored on a branch by branch basis.
 Sphinx is not a wiki system and hence not a replacement for confluence.
 Confluence will still be used for content appropriate for the wiki. This
 includes:
-
-\* Community contributed documentation
- \* GeoServer improvement proposals
- \* R&D pages
+* Community contributed documentation
+* GeoServer improvement proposals
+* R&D pages
 
 And more. Basically the plan is to have all “manual” like documentation
 managed with Sphinx. This includes the user guide and the developer

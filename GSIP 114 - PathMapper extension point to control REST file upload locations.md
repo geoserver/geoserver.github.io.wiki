@@ -35,9 +35,9 @@ In particular, all files end up in the data directory, and mosaics made
 of a large amount of files end up having a flat structure, which is
 detrimental to performance.
 The basic objectives of this proposal are two:
-\* Be able to store the files somewhere outside of the data directory,
+* Be able to store the files somewhere outside of the data directory,
 while still managing the upload via a REST API
-\* Allow plugins to control the location of the harvested files, in
+* Allow plugins to control the location of the harvested files, in
 particular make it possible to create a community module that will
 spread out mosaic granules in subdirectories based on some internal
 rules (possibly regular expression based)
@@ -79,11 +79,11 @@ in separate directories.
 The interface uses StringBuilder like URLMangler to allow path
 customization, the caller is free to append, modify or overwrite some
 bits of the paths. In particular:
-\* `mapStorePath` is used when creating a new store, and allows the
+* `mapStorePath` is used when creating a new store, and allows the
 base path to be altered, while providing information about the workspace
 and store being created (implementors might decide to act in a different
 way for a mosaic and a directory of shapefiles)
-\* `mapItemPath` is used when adding a new file in an existing file
+* `mapItemPath` is used when adding a new file in an existing file
 (harvest operation for structured grid readers at the moment, but we
 could have something similar for directory of shapefiles in the future
 for example) and allows also to control the location of the file inside

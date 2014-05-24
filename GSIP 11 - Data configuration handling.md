@@ -69,10 +69,10 @@ held the config was only avaiable to TOPP people, but also other
 developers need to be able and alter the configuration files).
 
 There are various downsides with the current situation:
-\* these files are big, thus make checking out geoserver harder
+* these files are big, thus make checking out geoserver harder
 (especially from places where internet connection is not fast or
 stable)
-\* changing one of them is a tedious process, you have to unzip it,
+* changing one of them is a tedious process, you have to unzip it,
 change, zip again, install it and check everything works fine again
 
 We propose to have configuration kept in version control, in a place
@@ -88,7 +88,7 @@ Implementation
 First step is to rework the geoserver svn layout so that there is a
 directory for code, and one for configuration.
 The result will look like this:
-\* geoserver
+* geoserver
  **\* configuration 
 ****\* minimal
 ****\* release
@@ -106,9 +106,9 @@ needed to run cite testing and releasing at their fingertips.
 
 Second step is to modify the maven config plugin to copy the data
 directory from an arbitrary disk location, with two parameters:
-\* the `configurationsDir`, pointing at the root of all data directory
+* the `configurationsDir`, pointing at the root of all data directory
 configuration
-\* the `configId`, pointing at the chosen configuration
+* the `configId`, pointing at the chosen configuration
 
 The `configurationsDir` should be set by the developer as an
 environment variable once for all, allowing the mvn install to behave

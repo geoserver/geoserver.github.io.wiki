@@ -208,11 +208,10 @@ module already depends on the `net.sf.json-lib` library.
 
 The following two utility classes have been added in order to support
 marshaling and un-marshaling of these two lists in JSON array format:
- \*
+*
 [AuthorityURLInfoInfoListConverter](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/config/util/AuthorityURLInfoInfoListConverter.java)
 ([Tests](https://github.com/groldan/geoserver~~2.1.x/blob/GEOS~~4491/main/src/test/java/org/geoserver/config/util/AuthorityURLInfoInfoListConverterTest.java))
-
- \*
+*
 [LayerIdentifierInfoListConverter](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/config/util/LayerIdentifierInfoListConverter.java)
 ([Tests](https://github.com/groldan/geoserver~~2.1.x/blob/GEOS~~4491/main/src/test/java/org/geoserver/config/util/LayerIdentifierInfoListConverterTest.java))
 

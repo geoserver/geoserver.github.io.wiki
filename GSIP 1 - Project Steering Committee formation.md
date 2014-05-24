@@ -60,13 +60,13 @@ Proposal
 
 The Project Steering Committe shall be initially formed with the
 following members:
-\* Alessio Fabiani
-\* Andrea Aime
-\* Chris Holmes
-\* Gabriel Roldan
-\* Jody Garnett
-\* Justin Deoliveira
-\* Rob Atkinson
+* Alessio Fabiani
+* Andrea Aime
+* Chris Holmes
+* Gabriel Roldan
+* Jody Garnett
+* Justin Deoliveira
+* Rob Atkinson
 
 Chris Holmes will serve as the initial chair. These were gathered by a
 voting procedure to bootstrap the initial group. Future decisions will

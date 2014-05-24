@@ -30,20 +30,19 @@ Proposal
 --------
 
 \0. Currently our documentation provides the following footer:
-
-\*
+*
 [http://docs.geoserver.org/latest/en/developer](http://docs.geoserver.org/latest/en/developer)/
 {panel}
 © Copyright 2012, TOPP. Last updated on Jan 07, 2013. Created using
 Sphinx.
 {panel}
-\*
+*
 [http://docs.geoserver.org/latest/en/user](http://docs.geoserver.org/latest/en/user)/
 {panel}
 © Copyright 2012, TOPP. Last updated on Jan 07, 2013. Created using
 Sphinx.
 {panel}
-\*
+*
 [http://docs.geoserver.org/stable/en/user](http://docs.geoserver.org/stable/en/user)/
 {panel}
 © Copyright GeoServer. Last updated on Jan 09, 2013. Created using

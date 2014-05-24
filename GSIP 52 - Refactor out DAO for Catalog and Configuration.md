@@ -40,27 +40,21 @@ GeosrverDAO. Which will emcompass all data access operations for the
 Catalog and GeoServer interfaces respectively.
 
 The proposed new interfaces can be found here:
-
-\*
+*
 [CatalogDAO](http://github.com/jdeolive/geoserver/blob/catalog_dao/main/src/main/java/org/geoserver/catalog/CatalogDAO.java)
-
- \*
+*
 [GeoServerDAO](http://github.com/jdeolive/geoserver/blob/catalog_dao/main/src/main/java/org/geoserver/config/GeoServerDAO.java)
 
 With these two interfaces the next step is to factor out code from the
 current CatalogImpl and GeoServerImpl implementations into two default
 dao implementations.
-
-\*
+*
 [DefaultCatalogDAO](http://github.com/jdeolive/geoserver/blob/catalog_dao/main/src/main/java/org/geoserver/catalog/impl/DefaultCatalogDAO.java)
-
- \*
+*
 [DefaultGeoServerDAO](http://github.com/jdeolive/geoserver/blob/catalog_dao/main/src/main/java/org/geoserver/config/DefaultGeoServerDAO.java)
-
- \*
+*
 [CatalogImpl](http://github.com/jdeolive/geoserver/blob/catalog_dao/main/src/main/java/org/geoserver/catalog/impl/CatalogImpl.java)
-
- \*
+*
 [GeoServerImpl](http://github.com/jdeolive/geoserver/blob/catalog_dao/main/src/main/java/org/geoserver/config/impl/GeoServerImpl.java)
 
 The entire patch can be found on

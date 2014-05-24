@@ -61,14 +61,14 @@ Releases should be scheduled for regular intervals: once per month for
 the main development branches of GeoServer (trunk, 1.3.x, WCS).
 For special releases off of the schedule, the PSC must determine for
 each release:
-\* The release date. This should be around the same time every month,
+* The release date. This should be around the same time every month,
 plus or minus a couple of days.
-\* The person (s) to make the release. The person (s) must agree to do
+* The person (s) to make the release. The person (s) must agree to do
 the release or else the PSC must release themselves. They must be
 notified well in advance.
-\* Content of the release.
-\* Release version number.
-\* Release off of released versions of GeoTools. If GeoTools can release
+* Content of the release.
+* Release version number.
+* Release off of released versions of GeoTools. If GeoTools can release
 once a month as well, GeoServer should use that release pending that it
 passes CITE tests. If not, a previous GeoTools version should be used.
 Sometimes during release cycles of GeoServer, minor changes will need to
@@ -106,8 +106,7 @@ GeoServer download page. Rules for each experimental branch can be
 discussed by the PSC on a case-by-case basis.
 
 ### 5) Naming conventions
-
-\*major.minor.point*subpoint\*
+*major.minor.point*subpoint\*
 example: 1.3.4*02
 
 Release names can also contain extra information such as RC (Release

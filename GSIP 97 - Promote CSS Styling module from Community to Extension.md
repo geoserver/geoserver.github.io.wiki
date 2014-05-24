@@ -56,42 +56,35 @@ could be integrated into the main style workflow.
 
 The GeoServer developer manual sets forth the following requirements
 before a module may be promoted to extension status:
-
-\* The module has at least a “handful” of users (at least three.) 
+* The module has at least a “handful” of users (at least three.) 
  \\\\ \\\\
  Based on mailing list traffic I think this requirement is met - at
 least three unique users have asked questions regarding the CSS
 extension recently.
-
-\* The module has a designated and active maintainer.
+* The module has a designated and active maintainer.
  \\\\ \\\\
  I (David Winslow) would be the designated maintainer for this
 extension.
-
-\* The module is considered “stable” by the majority of the PSC.
+* The module is considered “stable” by the majority of the PSC.
  \\\\ \\\\
  This proposal was discussed on the developer mailing list and no
 stability concerns were raised yet.
-
-\* The module maintains 40% test coverage.
+* The module maintains 40% test coverage.
  \\\\ \\\\ 
  The underlying library which provides CSS-to-SLD translation has test
 coverage of about 75% (code coverage instrumentation is not set up as
 part of the regular builds.) The Wicket code in the GeoServer community
 section has low coverage but will need to be rewritten as part of the
 GUI integration work discussed above.
-
-\* The module has no IP violations.
+* The module has no IP violations.
  \\\\ \\\\
  The Scala standard library is under an uncommon license, but an
 unrestrictive one. We’ll need to ensure that we distribute a copy of it
 with the extension. The geocss library is under the MIT license.
-
-\* The module has a page in the user manual.
+* The module has a page in the user manual.
  \\\\ \\\\
  Yes, the manual contains a brief tutorial and a few reference pages.
-
-\* The maintainer has signed the GeoServer Contributor Agreement.
+* The maintainer has signed the GeoServer Contributor Agreement.
  \\\\ \\\\
  Yes.
 

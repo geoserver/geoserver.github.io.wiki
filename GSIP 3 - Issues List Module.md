@@ -46,8 +46,8 @@ of a workflow system (say JBoss) also resulting in a list of issues.
 This API will allow
 
 Examples of an issue:
-\* WFS feature validation error
-\* workflow task
+* WFS feature validation error
+* workflow task
 
 Proposal
 --------

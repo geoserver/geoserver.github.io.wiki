@@ -56,9 +56,9 @@ The format would be associated to the “image/gif;subtype=animated” mime
 type to tell it apart from the existing GIF output format. The format
 would also allow finer control of the generated animation via the
 following two new format options:
-\* **loop**: if true the animation will loop indefinitely (defaults to
+* **loop**: if true the animation will loop indefinitely (defaults to
 true)
-\* **delay**: time, in milliseconds, a frame stays on before moving to
+* **delay**: time, in milliseconds, a frame stays on before moving to
 the next frame (aka the time between frames)
 
 ### The animator endpoint
@@ -67,12 +67,12 @@ The animator would work pretty much like the WMS reflector, but would be
 installed on the **wms/animate** path: given an incomplete WMS request
 it would fill it put and use extra parameters to turn it into a repeated
 template:
-\* **aparam**: the name of the parameter that will be used to change the
+* **aparam**: the name of the parameter that will be used to change the
 request at each step. Could be anything from layers, cql*filter, bbox,
 style and so on. In case it is a nested parameter, like for the
 format*options, env and view\_param case, it will take the form of
 `container:name`, for example, `view\_params:year`
-\* **avalues**: a comma separated list of the values the parameter will
+* **avalues**: a comma separated list of the values the parameter will
 take.
 
 One example of animated request based on a changing bbox will be:

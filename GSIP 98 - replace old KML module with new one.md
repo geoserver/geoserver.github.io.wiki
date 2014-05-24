@@ -36,15 +36,15 @@ compliant with the OGC KML schemas in various places.
 
 A rewrite from the ground was devised to obtain the following
 objectives:
-\* strict adherence to the OGC KML schemas
-\* better object oriented structure, with smaller classes, each one
+* strict adherence to the OGC KML schemas
+* better object oriented structure, with smaller classes, each one
 dedicated to a specific purpose and with minimal dependencies
-\* easier maintenance
-\* easier to plug into the KML generation to add extra bits, easier to
+* easier maintenance
+* easier to plug into the KML generation to add extra bits, easier to
 build new types of KML based outputs leveraging the existing
 insfrastructure
-\* higher performance
-\* higher testing levels
+* higher performance
+* higher testing levels
 
 Introduction to the KML2 module
 -------------------------------
@@ -105,12 +105,12 @@ found in community land.
 The module has all the tests than the previous one, a code coverage of
 86% (the old KML module had one of 79%) and besides the benefits for the
 developers, it provides the following extra benefits to the users:
-\* a new WFS KML output format leveraging the extended data with schema
+* a new WFS KML output format leveraging the extended data with schema
 KML construct
-\* faster KML generation, almost on par with the GML2 output formats,
+* faster KML generation, almost on par with the GML2 output formats,
 due to several internal optimizations (e.g., templates presence is
 evaluated just once per encoding, as opposed to once per feature)
-\* schema compliant KML output
+* schema compliant KML output
 
 Moreover, the module has been manually tested against the GeoServer KML
 documentation, making sure every advertised behavior works as expected.

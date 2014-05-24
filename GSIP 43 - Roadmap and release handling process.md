@@ -44,12 +44,12 @@ Proposal
 ### The Roadmap
 
 The road map is a time line of planned releases and features:
-\* The short term roadmap concerns with releases, their dates, and the
+* The short term roadmap concerns with releases, their dates, and the
 day to day evolution of the project.
-\* The medium term roadmap concerns major features that cannot be
+* The medium term roadmap concerns major features that cannot be
 introduced in the current release, but that do have resources backing
 it, and will be thus included in the next release.
-\* The long term roadmap concerns major features that will be developed
+* The long term roadmap concerns major features that will be developed
 in the next stable series of GeoServer, as well as major features that
 are desired, but are lacking resourcing to be implemented.
 
@@ -65,25 +65,25 @@ The current release pages are imported in the main roadmap page to get
 better [Roadmap](visibility).
 
 A single release page will contain at the very least:
-\* a reference to the point person that will keep the roadmap up to
+* a reference to the point person that will keep the roadmap up to
 date
-\* a reference to the point person (s) that will perform the packaging
+* a reference to the point person (s) that will perform the packaging
 and the release
-\* a plain text description of the objectives for the release (to be
+* a plain text description of the objectives for the release (to be
 reused in the release annoucements)
-\* a release date and a testing freeze date
-\* a set of major items the testing team should verify (areas the
+* a release date and a testing freeze date
+* a set of major items the testing team should verify (areas the
 developers suspect might contain bugs)
-\* links to the issues already fixed, resolved (but to be verified) and
+* links to the issues already fixed, resolved (but to be verified) and
 closed
 
 ### Point persons
 
 For each release cycle two new people will be appointed to be:
-\* **roadmap manager**, the responsible for keeping the roadmap up to
+* **roadmap manager**, the responsible for keeping the roadmap up to
 date
-\* **release manager**, the responsible for the release packaging
-\* **release team**, the people who should actually perform the release
+* **release manager**, the responsible for the release packaging
+* **release team**, the people who should actually perform the release
 packaging. The **release manager** is the lead of the team and he should
 be the sole interface between the release team and the rest of the world
 

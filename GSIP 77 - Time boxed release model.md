@@ -105,11 +105,11 @@ the next one shorter and respect the fixed dates, please discuss).
 ### Trunk
 
 Trunk lifecycle is divided in two periodds:
-\* The green one is meant to be free for stability undermining changes
+* The green one is meant to be free for stability undermining changes
 (even significant). Those changes needs to be voted as GSIP anyways to
 ensure, as usual, resourcing checks, API consistency and community
 review.
-\* The red one is meant to harden the trunk and move towards a stable
+* The red one is meant to harden the trunk and move towards a stable
 release, so nothing undermining stability is meant to be committed
 during such period.
 
@@ -170,15 +170,15 @@ can be done or not done in the various branches.
 
 Hardening mode, and by extension, stable and trunk, can take any of the
 following:
-\* bug fixes
-\* documentation improvements
-\* new plugins contributed as community or extension modules (with a
+* bug fixes
+* documentation improvements
+* new plugins contributed as community or extension modules (with a
 cautionary note that during hardening the attention should be
 concentrated as much as possible on getting the new release stable)
 
 Stable branch can take in addition the following:
-\* new minor core functionality (e.g. new output format,
-\* new API that we can commit to for a long period of time, provided
+* new minor core functionality (e.g. new output format,
+* new API that we can commit to for a long period of time, provided
 it’s not a change to existing API unless the PSC votes otherwise).
 GeoTools wise things are easy, we have an API module, new
 classes/interfaces can be added there, but existing ones cannot be
@@ -190,11 +190,11 @@ Geotools
 
 Stable branch changes that can get in with a solid PSC/PMC vote (e.g.,
 no doubts or concerns about them):
-\* promotion of extensions to core (requires GSIP anyways)
-\* core changes that are unlikely to affect the stability of the
+* promotion of extensions to core (requires GSIP anyways)
+* core changes that are unlikely to affect the stability of the
 upcoming release (cautious with those, if the PSC is ok better land them
 right after a release to get as a large window for testing as possible)
-\* backport of larger changes that have proven to be working well on
+* backport of larger changes that have proven to be working well on
 trunk for an extended period of time
 
 Trunk in “green” mode can take everything, of course large changes are

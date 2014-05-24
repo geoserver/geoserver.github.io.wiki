@@ -37,10 +37,10 @@ Other wiki discussions:
 #### Voting History
 
 PSC:
-\* Andrea Aime +1
-\* Justin Deoliveira +1
-\* Alessio Fabiani +1
-\* Jody Garnett +1
+* Andrea Aime +1
+* Justin Deoliveira +1
+* Alessio Fabiani +1
+* Jody Garnett +1
 
 Motivations
 -----------
@@ -69,7 +69,7 @@ Implementing the new configuration falls into 3 primary phases:
 
 This phase is more or less complete. An in depth description of the new
 model can be found here:
-\* [Configuration Proposal]
+* [Configuration Proposal]
 
 ### Phase 2: Porting Old Model to New Model
 
@@ -178,8 +178,8 @@ can be swapped out by one that is easier to maintain and which
 automatically persists the configuration beans.
 
 See the following page for details:
-\* [Configuration Persistence]
-\*
+* [Configuration Persistence]
+*
 [[http://docs.codehaus.org/display/GEOS/Configuration+Persistance](http://docs.codehaus.org/display/GEOS/Configuration+Persistance)]
 (old website)
 

@@ -78,32 +78,32 @@ Feedback
 --------
 
 Initial proposal:
-\* geoserver-devel discussion: [GSIP 106 - Managed File
+* geoserver-devel discussion: [GSIP 106 - Managed File
 API](http://sourceforge.net/p/geoserver/mailman/message/32021715/) 
-\* IanS: Consider implementing Atomic-File-Write (use file lock, write
+* IanS: Consider implementing Atomic-File-Write (use file lock, write
 to separate file and rename into place)
-\* aaime: Look at file watcher / file lock code to track changes in the
+* aaime: Look at file watcher / file lock code to track changes in the
 data directory
-\* aaime: Good implementation in GWC LockManager (which allows other non
+* aaime: Good implementation in GWC LockManager (which allows other non
 NIO lock based implementations to be plugged in).
-\* Ben: Q: Can we generate a list of associated files (example mapping
+* Ben: Q: Can we generate a list of associated files (example mapping
 files which reference other mapping files). A: Use resource.dir () to
 grab all the files in a directory
-\* aaime: Q: going to create some support/replacement for property file
+* aaime: Q: going to create some support/replacement for property file
 watcher? A: Yes events are scheduled for phase 2.
-\* aaime: The watchers ensure we do not check the filesystem too often,
+* aaime: The watchers ensure we do not check the filesystem too often,
 similar approach will be needed to ensure we do not check the database
 100 times in a second.
 
 Feedback on [pull request
 531|[https://github.com/geoserver/geoserver/pull/531](https://github.com/geoserver/geoserver/pull/531)]
 ResourceStore:
-\* Can resource be null? ResourceStore should return a Resource, throw
+* Can resource be null? ResourceStore should return a Resource, throw
 IllegalArgumentException when faced with an invalid path.
-\* Are the null checks needed on Resources methods? Based on the above
+* Are the null checks needed on Resources methods? Based on the above
 no!
-\* Resources.EMPTY is confusing. Replaced with ResourceStore.EMPTY
-\* Variable names: hard to at a glance if a **res** variable is Resource
+* Resources.EMPTY is confusing. Replaced with ResourceStore.EMPTY
+* Variable names: hard to at a glance if a **res** variable is Resource
 or ResourceInfo.
 || local varaible || Type || Note ||
 | resource | Resource | |
@@ -114,23 +114,22 @@ or ResourceInfo.
 Feedback on [pull request
 538|[https://github.com/geoserver/geoserver/pull/538](https://github.com/geoserver/geoserver/pull/538)]
 Lock:
-\* lack of GWC header? Andrea clarified code created in 2012
-\* user interface for changing lock strategy? done
+* lack of GWC header? Andrea clarified code created in 2012
+* user interface for changing lock strategy? done
 
 Feedback on [pull request
 562|[https://github.com/geoserver/geoserver/pull/562](https://github.com/geoserver/geoserver/pull/562)]
 ResourceListener:
-\* aaime: simplify Content and Content.Read
+* aaime: simplify Content and Content.Read
 
 Feedback on [pull request
 568|[https://github.com/geoserver/geoserver/pull/568](https://github.com/geoserver/geoserver/pull/568)]
 Migrate GeoserverDataDirectory:
-\* kevin: Make GeoServerExtensions as easy to use as
+* kevin: Make GeoServerExtensions as easy to use as
 GeoserverDataDirectory
-\* [GeoServerExtensionsHelper
+* [GeoServerExtensionsHelper
 discussion](http://osgeo-org.1560.x6.nabble.com/GeoServerExtensions-and-testing-tt5136336.html)
-
-\* (fixed) [GEOS–6461](http://jira.codehaus.org/browse/GEOS-6461)
+* (fixed) [GEOS–6461](http://jira.codehaus.org/browse/GEOS-6461)
 GeoServerPersister stray namespace and workspace files
 
 Backwards Compatibility
@@ -143,15 +142,15 @@ State here any backwards compatibility issues.
     break if used on a node that has not unpacked the appropriate file.
 
 Regressions noted during [Resource API Transition Plan]:
-\* Simplification: GeoServerResourceLoader search locations removed (as
+* Simplification: GeoServerResourceLoader search locations removed (as
 it was only used once)
-\* Regression: GeoServerJ2eeRoleService access WEB-INF/web.xml no longer
+* Regression: GeoServerJ2eeRoleService access WEB-INF/web.xml no longer
 uses GeoServerResourceLoader.find (“web.xml”) due to removal of search
 locations
-\* Simplification: Relative path used to unpack test resources no longer
+* Simplification: Relative path used to unpack test resources no longer
 used directly as target filename (example: styles/../temperature.sld now
 unpack to styles/temperature.sld)
-\* GeoServerDataDirectory findDataFile and findDataDir behaved in an
+* GeoServerDataDirectory findDataFile and findDataDir behaved in an
 inconsistent fashion depending on the presence of the “data” folder.
 These methods now operate in a consistent fashion.
 
@@ -171,9 +170,8 @@ Simone Giannecchini: +0
 
 Links
 -----
-
-\* [JIRA Task GEOS–6311](http://jira.codehaus.org/browse/GEOS-6311) 
-\* [Email
+* [JIRA Task GEOS–6311](http://jira.codehaus.org/browse/GEOS-6311) 
+* [Email
 Discussion](http://osgeo-org.1560.x6.nabble.com/GSIP-106-Managed-File-API-tt5105673.html)
 
 {children}

@@ -27,9 +27,8 @@ physical server. To achieve this one must be able to configure each
 virtual server independently.
 
 This proposal is an extension of the two previously completed proposals:
-
-\* [GSIP 44 - Virtual services with workspaces]
- \* [GSIP 66 - Workspace Local Services]
+* [GSIP 44 - Virtual services with workspaces]
+* [GSIP 66 - Workspace Local Services]
 
 The first proposal laid most of the groundwork in order to make use of
 workspace as the virtual services mechanism. The second added the

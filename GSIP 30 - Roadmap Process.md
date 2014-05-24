@@ -154,11 +154,10 @@ is generated
  \# IF no objections are brought forth the road map is updated
 
 Proposed changes might include:
-
-\* new features someone wishes to implement
- \* features whose time estimate changes and must be assigned to a
+* new features someone wishes to implement
+* features whose time estimate changes and must be assigned to a
 future release
- \* features that present some other problems and must be re-evaluated
+* features that present some other problems and must be re-evaluated
 (taken off the road map) or assigned to a future release
 
 Feedback

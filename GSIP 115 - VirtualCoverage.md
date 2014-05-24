@@ -30,14 +30,14 @@ Coverage** made of different bands originally available inside coverages
 store.
 
 Some examples of usage of this capability:
-\* Right now, physical entities for some metoc models are exposed as
+* Right now, physical entities for some metoc models are exposed as
 different coverages. As an instance, if you think about a NetCDF dataset
 storing meteo model, you may have an U coverage for the U component of
 the Wind and a V coverage for the V component of the Wind. However it’s
 often useful, if not mandatory, to expose a Wind coverage with 2 bands
 (U and V) or a single Wind coverage made of 2 bands (Speed and
 Direction).
-\* Some Meteosat datasets are made of N different channels (as an
+* Some Meteosat datasets are made of N different channels (as an
 instance, 12 channels exposed as 12 different coverages, in some cases)
 on top of which we would like to define a “Vegetation” coverage made of
 channels \#3,\#2,\#1.
@@ -58,11 +58,11 @@ just selecting the input coverages to be merged into a virtual coverage.
 
 A set of constraints will be checked before merging different
 coverages:
-\* same CRS
-\* same resolution
-\* same bbox
-\* same data type
-\* same dimensions (same number of dimension, same type, and same name)
+* same CRS
+* same resolution
+* same bbox
+* same data type
+* same dimensions (same number of dimension, same type, and same name)
 
 A new **VirtualCoveragePage** page will be defined to define the virtual
 coverage configuration (to select input coverages for that store).
@@ -98,9 +98,9 @@ raster processing/calculation/scripting support to get bands from one or
 more coverages and combine them using some math.
 The development will be made to make that addition easy.
 As an instance, an RGB VirtualCoverage may be defined as
-\* R = Channel1 + Channel2,
-\* G = SQRT (Channel3 \^ 2 + Channel4 \^ 2),
-\* B = Channel5 - 1/2 Channel6
+* R = Channel1 + Channel2,
+* G = SQRT (Channel3 \^ 2 + Channel4 \^ 2),
+* B = Channel5 - 1/2 Channel6
 
 Feedback
 --------

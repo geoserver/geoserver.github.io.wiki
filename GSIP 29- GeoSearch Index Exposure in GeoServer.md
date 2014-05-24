@@ -40,7 +40,7 @@ Proposal
 
 There are a few steps needed to get this functionality ready for
 release:
-\* Restructure the existing functionality to produce sitemaps according
+* Restructure the existing functionality to produce sitemaps according
 to the following URL scheme:
 **\* rest/geosearch/\\/\\.kml a geosearch optimized version of the
 feature, i.e. just a single point
@@ -54,7 +54,7 @@ describing the feature, mostly to link forward
 links into the hierarchy
 ** Document the new behavior in the user guide, building on the existing
 [GEOS:GeoSearch Module]page
-\* Ensure test coverage is not reduced by the refactoring.
+* Ensure test coverage is not reduced by the refactoring.
 
 After that, all that is needed is to move the geosearch and rest modules
 to core for the 1.7.2 release.

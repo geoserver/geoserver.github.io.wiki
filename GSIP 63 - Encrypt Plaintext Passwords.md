@@ -52,11 +52,11 @@ provider.
 \# User docs\\!
 
 Other Notes:
-\* Currently using the [Jasypt](http://www.jasypt.org/) library. This
+* Currently using the [Jasypt](http://www.jasypt.org/) library. This
 provides a nice JCE wrapper and integrates with spring security.
-\* Patch currently has tests that all pass. Additional manual tests run
+* Patch currently has tests that all pass. Additional manual tests run
 to ensure behavior.
-\* Should pave the way for integration with GSIP 53 -
+* Should pave the way for integration with GSIP 53 -
 [[http://geoserver.org/display/GEOS/GSIP+53+Geoserver+security+improvement](http://geoserver.org/display/GEOS/GSIP+53+Geoserver+security+improvement)]
 
 Question:

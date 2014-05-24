@@ -47,9 +47,9 @@ Candidate.
 The first RC marks the moment in which access to the stable branch is
 restricted: from that moment on, only critical bug fixes can come in.
 The very nature of the release candidate process implies a long freeze:
-\* developers need to wait for user’s feedback, leaving at least one
+* developers need to wait for user’s feedback, leaving at least one
 week between on RC and the next one
-\* only critical bug fixes are allowed on the stable branch
+* only critical bug fixes are allowed on the stable branch
 
 This basically means a handful of developers can deal with RC phase,
 leaving all others hands free. New heavy developments take of course

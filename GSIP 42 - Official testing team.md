@@ -84,9 +84,9 @@ good target for the testing team to check.
 
 All regressions and critical issues found during the window will be
 fixed before the release:
-\* a regression is a bug that reduces the functionality of GeoServer
+* a regression is a bug that reduces the functionality of GeoServer
 compared to a previous release.
-\* a critical bug is some bug that affects a large amount of users and
+* a critical bug is some bug that affects a large amount of users and
 will make GeoServer not usable in production for them. Marking a bug as
 critical will be the result of a discussion involving the developer team
 and the official testing team (which thus gets a stronger position than
@@ -119,5 +119,5 @@ Links
 -----
 
 Email Discussion:
-\*
+*
 [[http://www.nabble.com/GeoServer-QA:-asking-users-to-help-out--td25136350.html](http://www.nabble.com/GeoServer-QA:-asking-users-to-help-out--td25136350.html)]

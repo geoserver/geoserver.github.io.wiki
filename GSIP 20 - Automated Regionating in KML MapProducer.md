@@ -96,10 +96,10 @@ GeoSearchVectorTransformer
 would be copied directly into the KMLVectorTransformer.
 
 The current implementation in SVN includes four classes:
-\* GeoSearchMapProducer.java
-\* GeoSearchMapProducerFactory.java
-\* GeoSearchTransformer.java
-\* GeoSearchVectorTransformer.java
+* GeoSearchMapProducer.java
+* GeoSearchMapProducerFactory.java
+* GeoSearchTransformer.java
+* GeoSearchVectorTransformer.java
 
 which override methods from the existing KML implementation.&nbsp; Of
 these, only GeoSearchVectorTransformer overrides any methods that are

@@ -44,12 +44,12 @@ Proposal
 
 If accepted this proposal will touch most of the user facing parts of
 GeoServer:
-\* 2.0.x and 1.7.x User Interfaces - new CSS/colors, favicon, and logo
+* 2.0.x and 1.7.x User Interfaces - new CSS/colors, favicon, and logo
 in key places.
-\* geoserver.org confluence instance - new CSS/colors, favicon, logo
-\* blog.geoserver.org wordpress instance - new CSS/colors/theme,
+* geoserver.org confluence instance - new CSS/colors, favicon, logo
+* blog.geoserver.org wordpress instance - new CSS/colors/theme,
 favicon, logo
-\* update logos on various listings for GeoServer (ohloh, freshmeat,
+* update logos on various listings for GeoServer (ohloh, freshmeat,
 etc.)
 
 The new proposed assets can be found at: [GeoServer Branding]

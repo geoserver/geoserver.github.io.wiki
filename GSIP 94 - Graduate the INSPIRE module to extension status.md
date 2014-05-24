@@ -27,20 +27,19 @@ sites around Europe for quite some time. As such, it’s time to graduate
 it to extension.
 
 Graduation checklist:
-\* **The module has a handful of users **: yes, the module is in use by
+* **The module has a handful of users **: yes, the module is in use by
 a number of production sites that require INSPIRE compatibility in
 Europe
 ****The module has a designated and active maintainer**: Andrea Aime
 ** **The module is considered stable by the majority of the PSC**: this
 is what the PSC will have to vote on
-\* **The module maintains a 40% test coverage**: yes, the module has 85%
+* **The module maintains a 40% test coverage**: yes, the module has 85%
 test coverage
-\* **The module has no IP violations**: all the code has been written
+* **The module has no IP violations**: all the code has been written
 from scratch
-\* **The module has a page in the user manuale**: [a reference page is
+* **The module has a page in the user manuale**: [a reference page is
 available](http://docs.geoserver.org/stable/en/user/community/inspire/index.html)
-
-\* **The maintainer has signed the GeoServer contributor Agreement**:
+* **The maintainer has signed the GeoServer contributor Agreement**:
 yep
 
 Feedback

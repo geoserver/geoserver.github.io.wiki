@@ -50,12 +50,12 @@ Proposal
 
 The idea has been presented in [this R’n’D
 page](http://geoserver.org/display/GEOS/Resource+*Info+beans+refactoring":Resource)
-\*Info beans refactoring .
+*Info beans refactoring .
 
 #### Introduction
 
 We have 2 main areas of concern while dealing with GeoServer objects:
-\* The **metadata** \\- called \\**Info inside GeoServer 
+* The **metadata** \\- called \\**Info inside GeoServer 
 ** The **data**: the real objects that GeoServer uses in its services
 (e.g.: the style itself: Style class)
 
@@ -159,4 +159,4 @@ Wiki Page
 
 [R’n’D
 page](http://geoserver.org/display/GEOS/Resource+*Info+beans+refactoring":Resource)
-\*Info beans refactoring
+*Info beans refactoring

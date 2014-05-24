@@ -245,9 +245,8 @@ Simone Giannecchini: +1
 
 Links
 -----
-
-\* [JIRA Task](http://jira.codehaus.org/browse/GEOS-5260) 
-\* Email Discussion
+* [JIRA Task](http://jira.codehaus.org/browse/GEOS-5260) 
+* Email Discussion
  **\* 
 **\*
 [[http://osgeo-org.1560.n6.nabble.com/Re-GSIP-69-Catalog-scalability-enhancements-OGC-Filters-VS-predicate-tc4936553.html](http://osgeo-org.1560.n6.nabble.com/Re-GSIP-69-Catalog-scalability-enhancements-OGC-Filters-VS-predicate-tc4936553.html)]
@@ -257,5 +256,5 @@ Links
  **\* 
 **\*
 [[http://osgeo-org.1560.n6.nabble.com/Re-GSIP-69-Catalog-scalability-enhancements-proof-of-concept-tc4936635.html](http://osgeo-org.1560.n6.nabble.com/Re-GSIP-69-Catalog-scalability-enhancements-proof-of-concept-tc4936635.html)]
-\* [Current development
+* [Current development
 branch|[https://github.com/groldan/geoserver/tree/GSIP69/](https://github.com/groldan/geoserver/tree/GSIP69/)]

@@ -43,8 +43,7 @@ This prevents the following use cases:
 -   Publishing a resource under one service but not another. An example
     here would be wanting to publish a resource via WMS, but wanting to
     turn WFS off to prevent access to the underlying attribution.
-
-\* Publishing the same resource multiple times under separate layers. An
+* Publishing the same resource multiple times under separate layers. An
 example here is publishing 
 the same physical database table under different layers, perhaps
 intended for different services. And doing so in such as way that data

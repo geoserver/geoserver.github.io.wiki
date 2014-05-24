@@ -31,9 +31,9 @@ Proposal
 
 The current PNG encoding in GeoServer can be delegated to two different
 encoders:
-\* The one built into the JDK, which provides the best compression (not
+* The one built into the JDK, which provides the best compression (not
 tunable) at a very high performance price
-\* The native ImageIO one, which provides faster performance and allows
+* The native ImageIO one, which provides faster performance and allows
 for tunable compression levels (but providing significantly larger
 outputs). This encoder is available only when the user installs the
 ImageIO native extensions, which in turn are available only for Linux 32

@@ -49,34 +49,34 @@ the syntax already available for service level security:
     namespace.layer.permission=ROLE_1[,ROLE_2][, ...]] 
 
 where:
-\* *namespace* indicates the name of the namespace. The wildcard \* is
+* *namespace* indicates the name of the namespace. The wildcard \* is
 used to indicate all namespaces (i.e. global scope).
-\* *layer* is the name of a feature type or coverage. The wildcard \* is
+* *layer* is the name of a feature type or coverage. The wildcard \* is
 used to indicate all layers in the namespace.
-\* *permission* indicates the type of access permission
+* *permission* indicates the type of access permission
 **\* ‘r’ - indicates read access permission
 **\* ‘w’ - indicates write access permission
-\* *ROLE*\\\#\\\_ are the names of roles (defined in the user.properties
+* *ROLE*\\\#\\\_ are the names of roles (defined in the user.properties
 file). The wildcard \* is used to indicate the permission is applied to
 all users, including anonymous users.
 
 Rules:
-\* Each entry must have a unique combination of namespace, layer, and
+* Each entry must have a unique combination of namespace, layer, and
 permission values.
-\* If a permission at the global level is not specified, global
+* If a permission at the global level is not specified, global
 permissions are assumed to allow read/write access, i.e. `**.**.r=\\\*
 and/or **.**.w=\\**`
 ** If a permission for a namespace is not specified, it inherits
 permissions from the global specification.
-\* If a permission for a layer is not specified, it inherits permissions
+* If a permission for a layer is not specified, it inherits permissions
 from it’s namespace specification.
-\* If a user belongs to multiple roles, the least restrictive permission
+* If a user belongs to multiple roles, the least restrictive permission
 they inherit will apply.
 
 Once security is in place:
-\* the web administration tool, as well as all the demos, will only
+* the web administration tool, as well as all the demos, will only
 display namespaces and layers that the current user is allowed to see;
-\* all the OGC services will handle out only the layers the user can
+* all the OGC services will handle out only the layers the user can
 see, if the current user does not have write permission, all attempts at
 writing will fail
 
@@ -182,8 +182,8 @@ introducing a security wrapper as depicted in the following diagram:
 The catalog wrapper would forward all calls to the actual catalog, and
 then filter out the results comparing them with the actual access level
 of the current user, in particular:
-\* by removing all layers that the user is not authorized to see
-\* by wrapping FeatureTypeInfo if the user is not authorized to write
+* by removing all layers that the user is not authorized to see
+* by wrapping FeatureTypeInfo if the user is not authorized to write
 them (coverages are at the moment read only, so this does not apply)
 
 This leaves most of the GeoServer code completely security unaware,
@@ -205,11 +205,11 @@ The data level security builds on top of it, reusing user and role
 definitions found in `$GEOSERVER*DATA*DIR/security/users.properties`.
 Each request will be subject to both security checks, according to the
 following workflow:
-\* the user gets authenticated using Acegi integration (at the moment,
+* the user gets authenticated using Acegi integration (at the moment,
 either form or HTTP basic authentication)
-\* the service level security gets checked by the dispatcher, if access
+* the service level security gets checked by the dispatcher, if access
 is denied, the request ends
-\* the service will attempt to access the catalog, each of those
+* the service will attempt to access the catalog, each of those
 attempts will be subjected to data level security restrictions
 
 So, to sum up, in order to successfully execute an OGC service call the

@@ -20,14 +20,14 @@ Discussion is complete, incubation process started with the submission
 of the:
 
 Preflight:
-\* [OSGEO incubation questionnaire]
-\* OSGEO Trac [ticket 423](http://trac.osgeo.org/osgeo/ticket/423) .
+* [OSGEO incubation questionnaire]
+* OSGEO Trac [ticket 423](http://trac.osgeo.org/osgeo/ticket/423) .
 
 Incubation documents (view able from [OSGeo
 wiki](http://wiki.osgeo.org/wiki/Incubation_Committee) ):
-\* [GeoServer Incubation Status]
-\* [GeoServer Provenance Review]
-\* [GeoServer Incubation Checklist]
+* [GeoServer Incubation Status]
+* [GeoServer Provenance Review]
+* [GeoServer Incubation Checklist]
 
 Motivation
 ----------
