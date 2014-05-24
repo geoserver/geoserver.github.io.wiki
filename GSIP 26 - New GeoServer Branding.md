@@ -5,12 +5,12 @@ Overview
 --------
 
 Proposal for new branding - primarily logo, font and color scheme
-[Motivation|\#motivation]
-[Proposal|\#proposal]
-[Backwards Compatability|\#backwardscompatibility]
-[Feedback|\#feedback]
-[Voting|\#voting]
-[Links|\#links]
+Motivation
+Proposal
+Backwards Compatability
+Feedback
+Voting
+Links
 
 #### Proposed By
 
@@ -78,6 +78,6 @@ Voting
 Links
 -----
 
-[JIRA Task|]
-[Email Discussion|]
-[Wiki Page|GeoServer Branding]
+JIRA Task
+Email Discussion
+[Wiki Page](GeoServer Branding)

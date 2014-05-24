@@ -123,5 +123,5 @@ Links
 -----
 
 [JIRA Task](http://jira.codehaus.org/browse/GEOS-4838) 
-[Email Discussion|]
-[Wiki Page|]
+Email Discussion
+Wiki Page

@@ -244,5 +244,5 @@ Links
 -----
 
 [JIRA Task](http://jira.codehaus.org/browse/GEOS-623) 
-[Email Discussion|]
-[Wiki Page|]
+Email Discussion
+Wiki Page

@@ -90,5 +90,5 @@ Links
 -----
 
 [JIRA Task](http://jira.codehaus.org/browse/GEOS-3806) 
-[Email Discussion|]
+Email Discussion
 [Wiki Page](http://geoserver.org/pages/viewpage.action?pageId=22708796)

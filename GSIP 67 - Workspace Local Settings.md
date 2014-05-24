@@ -41,7 +41,7 @@ Proposal
 --------
 
 The current patch is available
-[here|https://github.com/jdeolive/geoserver/commit/6d9fce09918093a4b779ec2991ec95473e283247].
+[here](https://github.com/jdeolive/geoserver/commit/6d9fce09918093a4b779ec2991ec95473e283247).
 
 ### Core configuration api changes
 
@@ -72,13 +72,13 @@ be organized into two groups.
 #### SettingsInfo
 
 A new interface, named
-[SettingsInfo|[https://github.com/jdeolive/geoserver/blob/workspace\_settings/src/main/src/main/java/org/geoserver/config/SettingsInfo.java](https://github.com/jdeolive/geoserver/blob/workspace_settings/src/main/src/main/java/org/geoserver/config/SettingsInfo.java)]
+[SettingsInfo](https://github.com/jdeolive/geoserver/blob/workspace_settings/src/main/src/main/java/org/geoserver/config/SettingsInfo.java)
 is introduced to encapsulate the second set of properties.
 
 #### GeoServerInfo
 
 The
-[GeoServerInfo|[https://github.com/jdeolive/geoserver/blob/workspace\_settings/src/main/src/main/java/org/geoserver/config/GeoServerInfo.java](https://github.com/jdeolive/geoserver/blob/workspace_settings/src/main/src/main/java/org/geoserver/config/GeoServerInfo.java)]
+[GeoServerInfo](https://github.com/jdeolive/geoserver/blob/workspace_settings/src/main/src/main/java/org/geoserver/config/GeoServerInfo.java)
 interface now has a “settings” property. All properties moved to the new
 interface are deprecated.
 
@@ -198,6 +198,6 @@ Simone Giannecchini:
 Links
 -----
 
-[JIRA Task|]
-[Email Discussion|]
-[Wiki Page|]
+JIRA Task
+Email Discussion
+Wiki Page

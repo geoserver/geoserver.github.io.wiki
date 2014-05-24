@@ -6,12 +6,12 @@ Overview
 
 A restructuring of the geoserver data directory for the 2.x series.
 
-[Motivation|\#motivation]
-[Proposal|\#proposal]
-[Backwards Compatability|\#backwardscompatibility]
-[Feedback|\#feedback]
-[Voting|\#voting]
-[Links|\#links]
+Motivation
+Proposal
+Backwards Compatability
+Feedback
+Voting
+Links
 
 #### Proposed By
 
@@ -559,6 +559,6 @@ Rob Atkinson: +1
 Links
 -----
 
-[JIRA Task|]
-[Email Discussion|]
-[Wiki Page|]
+JIRA Task
+Email Discussion
+Wiki Page

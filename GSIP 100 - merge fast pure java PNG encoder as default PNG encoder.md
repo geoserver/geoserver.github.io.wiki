@@ -43,13 +43,13 @@ The “png” community module provides a PNG encoder which is pure java,
 thus available on any platform, striking a better balance between
 performance and size: the performance is, depending on the test, on par
 or
-[superior|[https://docs.google.com/spreadsheet/ccc?key=0Aq3GF1EnUyHEdHVodEpjNHM0MVhEMlhPcmJHTTFCTWc&usp=sharing\#gid=1](https://docs.google.com/spreadsheet/ccc?key=0Aq3GF1EnUyHEdHVodEpjNHM0MVhEMlhPcmJHTTFCTWc&usp=sharing#gid=1)]
+[superior](https://docs.google.com/spreadsheet/ccc?key=0Aq3GF1EnUyHEdHVodEpjNHM0MVhEMlhPcmJHTTFCTWc&usp=sharing#gid=1)
 to the native ImageIO one, and the output size is normally just a bit
 higher than the JDK one (and significantly smaller than the ImageIO
 based one, for the same compression level).
 
 The “png” community module is based on the open source
-[PNGJ|[https://code.google.com/p/pngj/](https://code.google.com/p/pngj/)]
+[PNGJ](https://code.google.com/p/pngj/)
 library, a low level PNG decoding/encoding library, plus GeoServer
 specific optimized pixel extractors (ScanlineProviders) ensuring we do
 the least work possible when turning a RenderedImage into a PNG output.
@@ -95,5 +95,5 @@ Links
 -----
 
 [JIRA Task](http://jira.codehaus.org/browse/GEOS-6208) 
-[Email Discussion|]
-[Wiki Page|]
+Email Discussion
+Wiki Page

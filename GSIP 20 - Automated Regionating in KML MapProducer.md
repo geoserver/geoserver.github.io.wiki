@@ -7,12 +7,12 @@ Overview
 Merge the code that does automated “regionating” (a Google-coined term
 for choosing to hide or show features based on zoom level)&nbsp; in the
 GeoSearch community module back into the main KML map
-producer.[Motivation|\#motivation]
-[Proposal|\#proposal]
-[Backwards Compatability|\#backwardscompatibility]
-[Feedback|\#feedback]
-[Voting|\#voting]
-[Links|\#links]
+producer.Motivation
+Proposal
+Backwards Compatability
+Feedback
+Voting
+Links
 
 #### Proposed By
 

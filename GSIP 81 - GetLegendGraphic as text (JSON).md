@@ -171,7 +171,7 @@ improvement if it is not supported.
 
 ##### SVG, or Mark objects, or graphic fills and graphic strokes
 
-As said the graphical objects can be:[|default]
+As said the graphical objects can be:[](default)
 - serialized as is (json style representation)
 
 This will minimize the data transfer and the load on the target
@@ -803,6 +803,6 @@ Simone Giannecchini:
 Links
 -----
 
-[JIRA Task|]
-[Email Discussion|]
-[Wiki Page|]
+JIRA Task
+Email Discussion
+Wiki Page

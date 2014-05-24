@@ -198,5 +198,5 @@ Links
 
 [JIRA
 Task|[https://jira.codehaus.org/browse/GEOS-4962](https://jira.codehaus.org/browse/GEOS-4962)]
-[Email Discussion|]
-[Wiki Page|]
+Email Discussion
+Wiki Page

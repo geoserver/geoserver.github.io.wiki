@@ -127,6 +127,6 @@ Chair: Chris Holmes: +1
 Links
 -----
 
-[JIRA Task|]
-[Email Discussion|]
-[Wiki Page|]
+JIRA Task
+Email Discussion
+Wiki Page

@@ -6,12 +6,12 @@ Overview
 
 Allowing per layer security to complete the security offering started
 with service layer security
-[Motivation|\#motivation]
-[Proposal|\#proposal]
-[Backwards Compatability|\#backwardscompatibility]
-[Feedback|\#feedback]
-[Voting|\#voting]
-[Links|\#links]
+Motivation
+Proposal
+Backwards Compatability
+Feedback
+Voting
+Links
 
 #### Proposed By
 

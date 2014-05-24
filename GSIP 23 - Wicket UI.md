@@ -6,12 +6,12 @@ Overview
 
 A new web administration tool based on the Apache Wicket framework.
 
-[Motivation|\#motivation]
-[Proposal|\#proposal]
-[Backwards Compatability|\#backwardscompatibility]
-[Feedback|\#feedback]
-[Voting|\#voting]
-[Links|\#links]
+Motivation
+Proposal
+Backwards Compatability
+Feedback
+Voting
+Links
 
 #### Proposed By
 
@@ -76,8 +76,8 @@ proposal is written with 1.3 as the target.
 
 (![image]() Some familiarity with Wicket is required before reading this proposal. There are a number of great "examples":http://wicket.apache.org/examples.html  available.
 
-[Application Structure|#applicationStructure]
-[Extensibility|#extensibility]
+Application Structure
+Extensibility
 
 
 
@@ -339,6 +339,6 @@ Rob Atkinson: +1
 Links
 -----
 
-[JIRA Task|]
-[Email Discussion|]
-[Wiki Page|]
+JIRA Task
+Email Discussion
+Wiki Page

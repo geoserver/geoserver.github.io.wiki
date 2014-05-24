@@ -42,7 +42,7 @@ GetFeatureInfo (providing additional parameters from the associated
 GetMapRequest to allow the result to more accurately be determined).
 
 || BEFORE || AFTER |
-| ![image](TigerNY.png) | ![image](TigerNYFiltered.png) |
+| ![image](TigerNY.png) ]( ![image)(TigerNYFiltered.png) |
 
 The above style can be simplified using the SCALE parameter, however
 when zoomed into an area that does not show landmarks an alternate
@@ -134,6 +134,6 @@ Simone Giannecchini:
 Links
 -----
 
-[JIRA Task|]
-[Email Discussion|]
-[Wiki Page|]
+JIRA Task
+Email Discussion
+Wiki Page

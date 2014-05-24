@@ -120,6 +120,6 @@ Simone Giannecchini:
 Links
 -----
 
-[GEOS–6430|[https://jira.codehaus.org/browse/GEOS-6430](https://jira.codehaus.org/browse/GEOS-6430)]
+[GEOS–6430](https://jira.codehaus.org/browse/GEOS-6430)
 [Email
 Discussion](http://osgeo-org.1560.x6.nabble.com/Advertised-and-Security-filters-with-large-JDBCConfig-catalog-tt5128907.html)

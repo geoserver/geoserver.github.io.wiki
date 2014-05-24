@@ -6,12 +6,12 @@ Overview
 
 Promote WPS to extension.
 
-[Motivation|\#motivation]
-[Proposal|\#proposal]
-[Backwards Compatability|\#backwardscompatibility]
-[Feedback|\#feedback]
-[Voting|\#voting]
-[Links|\#links]
+Motivation
+Proposal
+Backwards Compatability
+Feedback
+Voting
+Links
 
 #### Proposed By
 
@@ -75,5 +75,5 @@ Links
 
 [JIRA Task: split](http://jira.codehaus.org/browse/GEOS-4218) 
 [JIRA Task: upgrade](http://jira.codehaus.org/browse/GEOS-4219) 
-[Email Discussion|]
-[Wiki Page|]
+Email Discussion
+Wiki Page

@@ -7,12 +7,12 @@ Overview
 The creation of a new core module which contains support classes for
 creating RESTful services in GeoServer.
 
-[Motivation|\#motivation]
-[Proposal|\#proposal]
-[Backwards Compatability|\#backwardscompatibility]
-[Feedback|\#feedback]
-[Voting|\#voting]
-[Links|\#links]
+Motivation
+Proposal
+Backwards Compatability
+Feedback
+Voting
+Links
 
 #### Proposed By
 
@@ -70,6 +70,6 @@ Rob Atkinson:
 Links
 -----
 
-[JIRA Task|]
-[Email Discussion|]
+JIRA Task
+Email Discussion
 [Documentation](http://gridlock.openplans.org/geoserver/1.7.x/doc/developer/programming-guide/rest-services/index.html)

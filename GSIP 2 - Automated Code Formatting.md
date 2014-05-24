@@ -88,10 +88,10 @@ Setting up the formatter to run on a compile :
         </goals>
       </execution>
 
-The [jalopy geoserver convention|\^geoserverjalopy.xml] attached to this
+The [jalopy geoserver convention](^geoserverjalopy.xml) attached to this
 page is a plain java coding convention with 100 colums wrapping and a
 custom Geoserver header.
-The [old jalopy geoserver convention|\^oldgeoserverjalopy.xml] attached
+The [old jalopy geoserver convention](^oldgeoserverjalopy.xml) attached
 to this page is the original Geoserver 1.3.0 convention, basically a
 modified plain java coding convention with 100 colums wrapping,
 Geoserver header and with 

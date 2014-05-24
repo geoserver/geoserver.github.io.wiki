@@ -153,9 +153,9 @@ Rob Atkinson:
 Links
 -----
 
-[JIRA Task|]
-[Email Discussion|]
-[Wiki Page|]
+JIRA Task
+Email Discussion
+Wiki Page
 
 [R’n’D
 page](http://geoserver.org/display/GEOS/Resource+*Info+beans+refactoring":Resource)

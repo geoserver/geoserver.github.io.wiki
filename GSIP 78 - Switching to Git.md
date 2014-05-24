@@ -98,5 +98,5 @@ Links
 
 [JIRA
 Task|[https://jira.codehaus.org/browse/GEOS-5200](https://jira.codehaus.org/browse/GEOS-5200)]
-[Email Discussion|]
-[Wiki Page|]
+Email Discussion
+Wiki Page

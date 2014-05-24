@@ -98,5 +98,5 @@ Mailing list:
 
 Issues:
 
--   [GEOS–6443|[https://jira.codehaus.org/browse/GEOS-6443](https://jira.codehaus.org/browse/GEOS-6443)]
+-   [GEOS–6443](https://jira.codehaus.org/browse/GEOS-6443)
 

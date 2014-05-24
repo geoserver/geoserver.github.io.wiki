@@ -64,7 +64,7 @@ the catalog subsystem, and `GeoServer` plays for the configuration
 subsystem.
 
 The current version of the class can be found
-[here|[https://github.com/jdeolive/geoserver/blob/security/src/main/src/main/java/org/geoserver/security/GeoServerSecurityManager.java](https://github.com/jdeolive/geoserver/blob/security/src/main/src/main/java/org/geoserver/security/GeoServerSecurityManager.java)]
+[here](https://github.com/jdeolive/geoserver/blob/security/src/main/src/main/java/org/geoserver/security/GeoServerSecurityManager.java)
 
 ### User/Group and Role Services
 
@@ -149,7 +149,7 @@ is meant to always be available regardless of the state of the normal
 authentication chain.
 
 The username for the root account is “root” and the password is the
-[master password|\#masterpw], explained in more detail below.
+master password, explained in more detail below.
 
 ### Encryption Keys and the Keystore
 
@@ -272,20 +272,20 @@ the following:
 -   `config.xml` is the top level configuration file. It contains
     global security options.
 -   `geoserver.jceks` is the keystore used for encryption keys.
-    Explained [above|\#keystore].
+    Explained above.
 -   `layers.properties`, `service.properties`, and
     `rest.properties` are unchanged.
 -   `auth` is the root directory for authentication provider
-    configurations. Example [above|\#auth].
+    configurations. Example above.
 -   `filter` is the root directory for security filter configurations.
 -   `masterpw` is the root directory for master password provider
-    configurations. Exampled [above|\#masterpw].
+    configurations. Exampled above.
 -   `pwpolicy` is the root directory for password policy
     configurations.
 -   `role` is the root directory for role service configurations.
-    Explained [above|\#ugroleservices].
+    Explained above.
 -   `usergroup` is the root directory for user group service
-    configurations. Explained [above|\#ugroleservices].
+    configurations. Explained above.
 
 Under each of the individual directories, `auth`, `filter`,
 `masterpw`, etc… can contain multiple configurations, each contained
@@ -378,7 +378,7 @@ configuration directory that stores the encrypted master password.
          config.xml
          passwd
 
-Master password providers explained in more detail [above|\#masterpw].
+Master password providers explained in more detail above.
 
 During migration two password policies are created:
 
@@ -395,7 +395,7 @@ The second, “master” is the policy used to constrain the master
 password. The only constraint it places is a minimum length of 8
 characters, which is required in order to password protect the keystore.
 
-Password policies explained in more detail [above|\#passwdpolicy].
+Password policies explained in more detail above.
 
 Feedback
 --------
@@ -431,5 +431,5 @@ Links
 -----
 
 [JIRA Task](http://jira.codehaus.org/browse/GEOS-4554) 
-[Email Discussion|]
-[Wiki Page|]
+Email Discussion
+Wiki Page

@@ -28,7 +28,7 @@ iteratively improved.
 Motivation
 ----------
 
-As already stated in [GSIP 30 - Roadmap Process|GSIP 30] we want a
+As already stated in [GSIP 30 - Roadmap Process](GSIP 30) we want a
 roadmap and release process that increases transparency and
 predictability, enabling all developers to participate in the planning
 and evolution of GeoServer, as well as allowing users to get an idea of
@@ -62,7 +62,7 @@ the next release).
 Each release has a single page in the roadmap document, just like the
 download page we’ll have a past, current and future releases structure.
 The current release pages are imported in the main roadmap page to get
-better [Roadmap|visibility].
+better [Roadmap](visibility).
 
 A single release page will contain at the very least:
 \* a reference to the point person that will keep the roadmap up to
@@ -168,6 +168,6 @@ Rob Atkinson:
 Links
 -----
 
-[JIRA Task|]
-[Email Discussion|]
-[Wiki Page|]
+JIRA Task
+Email Discussion
+Wiki Page

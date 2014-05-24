@@ -34,12 +34,12 @@ of the patch it has been broken up into multiple parts, along with the
 final merged patch.
 
 -   base
-    ([individual|https://github.com/jdeolive/geoserver/commits/wfs2\_base],
-    [merged|https://gist.github.com/1287740]) - Required changes to core
+    ([individual](https://github.com/jdeolive/geoserver/commits/wfs2_base),
+    [merged](https://gist.github.com/1287740)) - Required changes to core
     modules
--   [soap|[https://github.com/jdeolive/geoserver/commit/615c35947bf6fc7b401b71b402f6b38fe908aa57](https://github.com/jdeolive/geoserver/commit/615c35947bf6fc7b401b71b402f6b38fe908aa57)]
+-   [soap](https://github.com/jdeolive/geoserver/commit/615c35947bf6fc7b401b71b402f6b38fe908aa57)
     - SOAP specific changes
--   [wfs|[https://github.com/jdeolive/geoserver/commit/e1019b92ca41f92a7f9e6cdf014d5216631d0c89](https://github.com/jdeolive/geoserver/commit/e1019b92ca41f92a7f9e6cdf014d5216631d0c89)]
+-   [wfs](https://github.com/jdeolive/geoserver/commit/e1019b92ca41f92a7f9e6cdf014d5216631d0c89)
     - Everything else, changes to WFS module and dependent modules,
     output format extensions, etc… (patch)
 -   [merged](http://jira.codehaus.org/secure/attachment/57333/wfs2_merged.patch.gz)
@@ -400,5 +400,5 @@ Links
 -----
 
 [JIRA Task](http://jira.codehaus.org/browse/GEOS-4511) 
-[Email Discussion|]
-[Wiki Page|]
+Email Discussion
+Wiki Page

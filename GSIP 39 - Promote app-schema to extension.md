@@ -62,5 +62,5 @@ Links
 Tutorial](http://docs.geoserver.org/trunk/user/tutorials/app-schema/app-schema-tutorial.html)
 
 [GEOS–3250](http://jira.codehaus.org/browse/GEOS-3250) 
-[Email Discussion|]
-[Wiki Page|]
+Email Discussion
+Wiki Page

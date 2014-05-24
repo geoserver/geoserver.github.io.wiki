@@ -254,7 +254,7 @@ basic and compact:
 It +*seems to me*+ that the `CatalogFacade.dettach
 (LayerGroupInfo|LayerInfo|MapInfo|NamespaceInfo|WorkSpaceInfo|? extends
 StoreInfo|? extends ResourceInfo)` family of methods were added in
-order to enable the [*Hibernate based dbconfig module*|DBConfig Module]
+order to enable the [*Hibernate based dbconfig module*](DBConfig Module)
 to “dettach” a catalog object from the underlying storage mechanism so
 that it can be used when no Hibernate session is around for the current
 thread.
@@ -307,6 +307,6 @@ Simone Giannecchini:
 Links
 -----
 
-[JIRA Task|]
-[Email Discussion|]
-[Wiki Page|]
+JIRA Task
+Email Discussion
+Wiki Page

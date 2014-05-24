@@ -6,12 +6,12 @@ Overview
 
 REST configuration interface for GeoServer.
 
-[Motivation|\#motivation]
-[Proposal|\#proposal]
-[Backwards Compatability|\#backwardscompatibility]
-[Feedback|\#feedback]
-[Voting|\#voting]
-[Links|\#links]
+Motivation
+Proposal
+Backwards Compatability
+Feedback
+Voting
+Links
 
 #### Proposed By
 
@@ -75,5 +75,5 @@ Links
 -----
 
 [JIRA Task](http://jira.codehaus.org/browse/GEOS-2497) 
-[Email Discussion|]
-[Wiki Page|]
+Email Discussion
+Wiki Page

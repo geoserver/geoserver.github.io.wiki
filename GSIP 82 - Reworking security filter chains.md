@@ -67,7 +67,7 @@ box), all modifications are lost.
     (e. g. no form login filter for stateless services).
 
 The patch is
-[here|[https://github.com/mcrmcr/geoserver-1/commit/2a4a900cbe75ba390994080bb9cee38f03aa12c0](https://github.com/mcrmcr/geoserver-1/commit/2a4a900cbe75ba390994080bb9cee38f03aa12c0)]
+[here](https://github.com/mcrmcr/geoserver-1/commit/2a4a900cbe75ba390994080bb9cee38f03aa12c0)
 and was reviewed by Justin.
 
 For a proof of concept, the CAS security extensions was completely
@@ -113,6 +113,6 @@ Simone Giannecchini:
 Links
 -----
 
-[JIRA Task|]
-[Email Discussion|]
-[Wiki Page|]
+JIRA Task
+Email Discussion
+Wiki Page

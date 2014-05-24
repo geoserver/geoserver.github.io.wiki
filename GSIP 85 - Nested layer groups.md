@@ -95,8 +95,8 @@ Simone Giannecchini: +0
 Links
 -----
 
-[JIRA Task|]
+JIRA Task
 [Email
 Discussion](http://sourceforge.net/mailarchive/forum.php?thread_name=CA%2BnxMTstg-hyAVABgkYZXFSB7PyaLtL5dm-FPA11YgZULp5%3Dxw%40mail.gmail.com&forum_name=geoserver-devel)
 
-[Wiki Page|]
+Wiki Page

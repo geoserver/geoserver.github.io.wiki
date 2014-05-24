@@ -175,7 +175,7 @@ also involve an implementation of `contextDestroyed` which would
 persist out the logging configuration.
 
 See the initial implementation of
-[LoggingStartupContextListener|[https://svn.codehaus.org/geoserver/trunk/geoserver/web/src/main/java/org/geoserver/logging/LoggingStartupContextListener.java](https://svn.codehaus.org/geoserver/trunk/geoserver/web/src/main/java/org/geoserver/logging/LoggingStartupContextListener.java)]
+[LoggingStartupContextListener](https://svn.codehaus.org/geoserver/trunk/geoserver/web/src/main/java/org/geoserver/logging/LoggingStartupContextListener.java)
 
 Since relying on the servlet container to shut down cleanly is not
 always reliable this routine should probably also be invoked when the

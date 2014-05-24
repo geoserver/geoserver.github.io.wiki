@@ -7,12 +7,12 @@ Overview
 WMS decorations provide a framework for visually annotating images from
 WMS with absolute (rather than spatial) positioning.&nbsp; Examples of
 decorations include compasses, scalebars, and watermarks.
-[Motivation|\#motivation]
-[Proposal|\#proposal]
-[Backwards Compatability|\#backwardscompatibility]
-[Feedback|\#feedback]
-[Voting|\#voting]
-[Links|\#links]
+Motivation
+Proposal
+Backwards Compatability
+Feedback
+Voting
+Links
 
 #### Proposed By
 

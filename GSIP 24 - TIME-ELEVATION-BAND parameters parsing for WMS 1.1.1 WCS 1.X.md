@@ -17,12 +17,12 @@ Notice that this proposal is only for the updating of actual GeoServer
 services in order to make them able to parse time/band/elevation
 parameters, a necessary preliminary work to prepare GeoServer handling
 real N-D entities.&nbsp;
-[Motivation|\#motivation]
-[Proposal|\#proposal]
-[Backwards Compatability|\#backwardscompatibility]
-[Feedback|\#feedback]
-[Voting|\#voting]
-[Links|\#links]
+Motivation
+Proposal
+Backwards Compatability
+Feedback
+Voting
+Links
 
 #### Proposed By
 
@@ -131,8 +131,8 @@ Francesco Izzi: +1
 Links
 -----
 
-[JIRA Task|]
-[Email Discussion|]
-[Wiki Page|]
+JIRA Task
+Email Discussion
+Wiki Page
 *[*GeoServer/GeoTools - Creating EMF Model and Bindings for new
 services.*](http://www.geo-solutions.it/index.php?option=com_content&task=view&id=40&Itemid=41)*

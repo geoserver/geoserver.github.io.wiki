@@ -6,12 +6,12 @@ Overview
 
 Promote CSS Styling module to extension.
 
-[Motivation|\#motivation]
-[Proposal|\#proposal]
-[Backwards Compatibility|\#backwardscompatibility]
-[Feedback|\#feedback]
-[Voting|\#voting]
-[Links|\#links]
+Motivation
+Proposal
+Backwards Compatibility
+Feedback
+Voting
+Links
 
 #### Proposed By
 

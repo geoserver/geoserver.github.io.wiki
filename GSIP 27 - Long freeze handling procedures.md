@@ -9,12 +9,12 @@ prevents every activity on the stable branch for a long period, making
 it harder development on the same branch. This needs to be addressed to
 allow small features and non critical bug fixes to be attended without
 un-nedeeded delays
-[Motivation|\#motivation]
-[Proposal|\#proposal]
-[Backwards Compatability|\#backwardscompatibility]
-[Feedback|\#feedback]
-[Voting|\#voting]
-[Links|\#links]
+Motivation
+Proposal
+Backwards Compatability
+Feedback
+Voting
+Links
 
 #### Proposed By
 
@@ -102,9 +102,9 @@ Justin Deoliveira: +1
 Jody Garnett:
 Rob Atkinson:
 
-[JIRA Task|]
-[Email/IRC Discussion|]
+JIRA Task
+Email/IRC Discussion
 [[http://www.nabble.com/Prolonged-freezes-and-dealing-with-gt2-td20087000.html](http://www.nabble.com/Prolonged-freezes-and-dealing-with-gt2-td20087000.html)]
 [[http://geoserver.org/display/GEOS/2008/10/21/IRC+logs%2C+October+21](http://geoserver.org/display/GEOS/2008/10/21/IRC+logs%2C+October+21)]
 
-[Wiki Page|]
+Wiki Page

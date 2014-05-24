@@ -312,7 +312,7 @@ Short version:
                 end("Layer");
             }
 
-Migrating code from [SecureCatalogImpl Use Case|GSIP 69 - Use Cases\#SecureCatalogImpl]
+Migrating code from [SecureCatalogImpl Use Case](GSIP 69 - Use Cases#SecureCatalogImpl)
 ---------------------------------------------------------------------------------------
 
 `org.geoserver.security.SecureCatalogImpl` is a security decorator for
@@ -660,7 +660,7 @@ well as it’s obliged to perform the filtering of layers for us.
         }
     }
 
-Migrating code from [Wicket User Interface Use Case|GSIP 69 - Use Cases\#wicket]
+Migrating code from [Wicket User Interface Use Case](GSIP 69 - Use Cases#wicket)
 --------------------------------------------------------------------------------
 
 In the following snippets we see a before/after scenario for the layers
@@ -798,7 +798,7 @@ stores, workspaces, styles, layergroups, and workspaces).
             return filter;
         }
 
-Migrating code from [WMS GetCapabilities Use Case|GSIP 69 - Use Cases\#wmscapabilities]
+Migrating code from [WMS GetCapabilities Use Case](GSIP 69 - Use Cases#wmscapabilities)
 ---------------------------------------------------------------------------------------
 
 ### BEFORE

@@ -28,7 +28,7 @@ map services with WMS 1.3.
 Current Implementation
 ----------------------
 
-Available on [github|https://github.com/jdeolive/geoserver/tree/wms13].
+Available on [github](https://github.com/jdeolive/geoserver/tree/wms13).
 
 Proposal
 --------
@@ -145,7 +145,7 @@ when attempting to serialize/deserialize a style object.
 The approach to support the parsing/encoding/validation of different SLD
 versions is to implement a utility class. The current version of which
 can be found
-[here|https://github.com/jdeolive/geoserver/blob/wms13/main/src/main/java/org/geoserver/catalog/Styles.java].
+[here](https://github.com/jdeolive/geoserver/blob/wms13/main/src/main/java/org/geoserver/catalog/Styles.java).
 
 ### Extended Capabilities
 
@@ -158,7 +158,7 @@ capability.
 The approach is to add a new extension point that allows plugins to
 contribute to the capabilities document. The extension point is called
 `ExtendedCapabilitiesProvider`. The current interface can be found
-[here|https://github.com/jdeolive/geoserver/blob/wms13/wms/src/main/java/org/geoserver/wms/ExtendedCapabilitiesProvider.java].
+[here](https://github.com/jdeolive/geoserver/blob/wms13/wms/src/main/java/org/geoserver/wms/ExtendedCapabilitiesProvider.java).
 
 ### CITE Compliance
 
@@ -222,5 +222,5 @@ Links
 -----
 
 [JIRA Task](http://jira.codehaus.org/browse/GEOS-2685) 
-[Email Discussion|]
-[Wiki Page|]
+Email Discussion
+Wiki Page

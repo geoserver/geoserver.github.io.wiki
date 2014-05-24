@@ -72,4 +72,4 @@ Links
 -----
 
 [JIRA Task](http://jira.codehaus.org/browse/GEOS-5791) 
-[Email Discussion|]
+Email Discussion

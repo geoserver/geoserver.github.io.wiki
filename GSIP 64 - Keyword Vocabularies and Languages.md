@@ -31,7 +31,7 @@ Proposal
 --------
 
 For the quick version see the current
-[patch|[https://github.com/jdeolive/geoserver/commit/256f9037924bf6866495e2f72b3072cd443df0cf](https://github.com/jdeolive/geoserver/commit/256f9037924bf6866495e2f72b3072cd443df0cf)]
+[patch](https://github.com/jdeolive/geoserver/commit/256f9037924bf6866495e2f72b3072cd443df0cf)
 
 Currently keywords are implemented as a single string. For instance
 consider the `ServiceInfo` interface:
@@ -142,5 +142,5 @@ Links
 -----
 
 [JIRA Task](http://jira.codehaus.org/browse/GEOS-4658) 
-[Email Discussion|]
-[Wiki Page|]
+Email Discussion
+Wiki Page

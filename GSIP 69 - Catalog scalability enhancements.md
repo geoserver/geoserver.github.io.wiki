@@ -54,17 +54,17 @@ Scope
 
 Given a relatively large number of `Catalog` configuration objects:
 
-- Identify [some exemplary use cases|\#use\_cases] that result in
+- Identify some exemplary use cases that result in
 scalability/performance bottle necks throughout the GeoServer code
 base;
-- Identify the needed [requirements|\#requirements] and main QA goals to
+- Identify the needed requirements and main QA goals to
 satisfactorily solve the problems described in the use cases;
-- Design [Catalog API enhancements|\#api] that fulfill the
+- Design Catalog API enhancements that fulfill the
 requirements;
 - To **validate the API design** by providing more than one [concrete
 backend implementation|\#api\_validation], and to upgrade the
 `Catalog` client code from the exemplary use cases.
-- To provide [general guidelines|\#adoption\_guidelines] on how and when
+- To provide general guidelines on how and when
 to progressively adopt the new API methods.
 
 ### Not in Scope

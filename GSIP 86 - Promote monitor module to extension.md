@@ -143,5 +143,5 @@ Links
 
 [JIRA
 Task|[https://jira.codehaus.org/browse/GEOS-5538](https://jira.codehaus.org/browse/GEOS-5538)]
-[Email Discussion|]
-[Wiki Page|]
+Email Discussion
+Wiki Page

@@ -79,7 +79,7 @@ Simone Giannecchini: +0
 Links
 -----
 
-[JIRA Task|[GEOS–6294] Graduate the importer module to extension
+[JIRA Task]([GEOS–6294) Graduate the importer module to extension
 status]
-[Email Discussion|]
-[Wiki Page|]
+Email Discussion
+Wiki Page

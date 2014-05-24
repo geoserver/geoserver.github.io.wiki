@@ -6,11 +6,11 @@ Overview
 
 A process for managing GeoServer extensions.
 
-[Motivation|\#motivation]
-[Proposal|\#proposal]
-[Feedback|\#feedback]
-[Voting|\#voting]
-[Links|\#links]
+Motivation
+Proposal
+Feedback
+Voting
+Links
 
 #### Proposed By
 
@@ -52,10 +52,10 @@ This proposal outlines the process of adding a community module, and
 defines the requirements for promoting a community module to a core or
 extension module.
 
-[Creating a Community Module|\#creating]
-[Promoting a Community Module|\#promoting]
-[Demoting a Community Module|\#demoting]
-[Stepping Down from Maintainership|\#steppingDown]
+Creating a Community Module
+Promoting a Community Module
+Demoting a Community Module
+Stepping Down from Maintainership
 
 ### Creating a Community Module
 
@@ -187,7 +187,7 @@ GeoServer version~~-\>
 
     *2. The module has a designated and active maintainer.* 
 
-    Every core and extension module requires a module maintainer. The job of the maintainer is to fix bugs and address issues which arise with the module. If a community module is promoted and the maintainer "drops off", the module is in danger of being demoted back to community status. See [Demoting a Community Module|#demotingACommunityModule] for more details.
+    Every core and extension module requires a module maintainer. The job of the maintainer is to fix bugs and address issues which arise with the module. If a community module is promoted and the maintainer "drops off", the module is in danger of being demoted back to community status. See Demoting a Community Module for more details.
 
     *3. The module is considered "stable" by the majority of the PSC.*
 
@@ -213,7 +213,7 @@ GeoServer version~~-\>
 
     *1. Submit a GeoServer Improvement Proposal*
 
-    To promote a community module the contributor must create a [GeoServer Improvement Proposal|GEOSDOC:2 GeoServer Improvement Proposal] (GSIP). The proposal must then go through the regular feedback and voting process. 
+    To promote a community module the contributor must create a [GeoServer Improvement Proposal](GEOSDOC:2 GeoServer Improvement Proposal) (GSIP). The proposal must then go through the regular feedback and voting process. 
 
     *2. Move the Module*
 
@@ -459,6 +459,6 @@ Rob Atkinson:
 Links
 -----
 
-[JIRA Task|]
-[Email Discussion|]
-[Wiki Page|]
+JIRA Task
+Email Discussion
+Wiki Page

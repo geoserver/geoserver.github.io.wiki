@@ -36,7 +36,7 @@ Proposal
 --------
 
 For the quick version see the current
-[patch|https://github.com/groldan/geoserver–2.1.x/commit/8f30f4272cdec3591726e07899770476759370f1].
+[patch](https://github.com/groldan/geoserver–2.1.x/commit/8f30f4272cdec3591726e07899770476759370f1).
 
 A WMS GetCapabilities document may contain multiple `AuthorityURL` and
 `Identifier` elements at either the root `Layer` element or a
@@ -71,9 +71,9 @@ specific `Layer`.
             ...
 
 In order to support this, the
-[AuthorityURLInfo|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/catalog/AuthorityURLInfo.java](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/catalog/AuthorityURLInfo.java)]
+[AuthorityURLInfo](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/catalog/AuthorityURLInfo.java)
 and
-[LayerIdentifierInfo|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/catalog/LayerIdentifierInfo.java](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/catalog/LayerIdentifierInfo.java)]
+[LayerIdentifierInfo](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/catalog/LayerIdentifierInfo.java)
 interfaces are proposed as value objects:
 
     public interface AuthorityURLInfo extends Serializable {
@@ -154,7 +154,7 @@ WMSAdminPage:
 ![image](layer_publish.png)
 
 Configuration for `LayerGroupInfo` is contributed by a
-[LayerGroupConfigurationPanel|https://github.com/groldan/geoserver~~2.1.x/blob/GEOS~~4491/web/wms/src/main/java/org/geoserver/wms/web/publish/WMSLayerGroupConfig.java]:
+[LayerGroupConfigurationPanel](https://github.com/groldan/geoserver~~2.1.x/blob/GEOS~~4491/web/wms/src/main/java/org/geoserver/wms/web/publish/WMSLayerGroupConfig.java):
 
 ![image](layergroup.png)
 
@@ -209,12 +209,12 @@ module already depends on the `net.sf.json-lib` library.
 The following two utility classes have been added in order to support
 marshaling and un-marshaling of these two lists in JSON array format:
  \*
-[AuthorityURLInfoInfoListConverter|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/config/util/AuthorityURLInfoInfoListConverter.java](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/config/util/AuthorityURLInfoInfoListConverter.java)]
-([Tests|https://github.com/groldan/geoserver~~2.1.x/blob/GEOS~~4491/main/src/test/java/org/geoserver/config/util/AuthorityURLInfoInfoListConverterTest.java])
+[AuthorityURLInfoInfoListConverter](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/config/util/AuthorityURLInfoInfoListConverter.java)
+([Tests](https://github.com/groldan/geoserver~~2.1.x/blob/GEOS~~4491/main/src/test/java/org/geoserver/config/util/AuthorityURLInfoInfoListConverterTest.java))
 
  \*
-[LayerIdentifierInfoListConverter|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/config/util/LayerIdentifierInfoListConverter.java](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/config/util/LayerIdentifierInfoListConverter.java)]
-([Tests|https://github.com/groldan/geoserver~~2.1.x/blob/GEOS~~4491/main/src/test/java/org/geoserver/config/util/LayerIdentifierInfoListConverterTest.java])
+[LayerIdentifierInfoListConverter](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/main/src/main/java/org/geoserver/config/util/LayerIdentifierInfoListConverter.java)
+([Tests](https://github.com/groldan/geoserver~~2.1.x/blob/GEOS~~4491/main/src/test/java/org/geoserver/config/util/LayerIdentifierInfoListConverterTest.java))
 
 And they’re used by the XStream converters so that the transient lists
 are populated when the config is loaded and serialized to the metadata
@@ -372,5 +372,5 @@ Links
 -----
 
 [JIRA Task](http://jira.codehaus.org/browse/GEOS-4491) 
-[Email Discussion|]
-[Wiki Page|]
+Email Discussion
+Wiki Page

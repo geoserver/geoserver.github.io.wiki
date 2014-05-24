@@ -100,4 +100,4 @@ Links
 
 [[http://osgeo-org.1803224.n2.nabble.com/plaintext-password-storage-td6665497.html](http://osgeo-org.1803224.n2.nabble.com/plaintext-password-storage-td6665497.html)]
 
-[Wiki Page|]
+Wiki Page

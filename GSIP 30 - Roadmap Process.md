@@ -7,12 +7,12 @@ Overview
 A proposal of a development process centered around a community managed
 road map.
 
-[Motivation|\#motivation]
-[Proposal|\#proposal]
-[Backwards Compatability|\#backwardscompatibility]
-[Feedback|\#feedback]
-[Voting|\#voting]
-[Links|\#links]
+Motivation
+Proposal
+Backwards Compatability
+Feedback
+Voting
+Links
 
 #### Proposed By
 
@@ -108,7 +108,7 @@ For all releases the following issues are pulled into the road map:
 ### Current Roadmap
 
 Using the criteria in the previous sections the current road map can be
-viewed [here|Roadmap].
+viewed [here](Roadmap).
 
 ### Maintaining the Roadmap
 
@@ -185,6 +185,6 @@ Rob Atkinson: +1
 Links
 -----
 
-[JIRA Task|]
-[Email Discussion|]
-[Wiki Page|]
+JIRA Task
+Email Discussion
+Wiki Page
