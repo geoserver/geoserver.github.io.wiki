@@ -87,10 +87,10 @@ File access is also available:
 
     schemaFile = catalog.getResourceLoader().get( Paths.path("workspaces",prefix,store,name,"schema.xsd") ).file();
 
-{note}
+***
 When used with JDBCConfig the latest file will be unpacked into the data
 directory.
-{note}
+***
 
 Additional examples are provided in the migration plan below.
 

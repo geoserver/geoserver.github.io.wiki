@@ -53,11 +53,11 @@ The above would grant administrative access to the `topp` workspace to
 any user granted the `ROLE*TOPP*ADMIN` role, and to the full
 administrator.
 
-{note}
+***
 This proposal does not allow for setting admin access on anything below
 a workspace, for example setting admin access to a specific layer.
 However this could be a future improvement. 
-{note}
+***
 
 ### AdminRequest Thread Local
 

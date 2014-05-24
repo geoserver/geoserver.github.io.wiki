@@ -34,11 +34,11 @@ a year with a new maintenance phase. This results in a “stable” and
 
 Example of this staggered release idea.
 
-{note}
+***
 See [GeoTools and GeoServer release schedule] for final schedule. Justin
 has volunteered to release GeoServer 2.4.5 the first week of March to
 ease the transition.
-{note}
+***
 
 | Date | 2.6 series | 2.5 series | 2.4 series |
 |------|------------|------------|------------|

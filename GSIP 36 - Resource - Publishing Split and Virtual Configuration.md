@@ -138,21 +138,21 @@ The following methods needs to be added:
      */
     List<StyleInfo> getStyles();
 
-{note}
+***
 Wether these methods are actually needed is still under a bit of
 discussion.
-{note}
+***
 
 After the `MapInfo` interface looks like how we want it, methods must
 be added to the Catalog to qualify layer lookups with a map. In other
 words, all getLayer…() methods need to be overloaded with methods that
 take MapInfo as a parameter.
 
-{note}
+***
 If it is deemed that a Map should be container for styles as well, then
 similar steps will need to be taken for all getStyle…() methods as
 well.
-{note}
+***
 
 Furthermore, the idea of a default map (similar to default workspace)
 must be added as well.
