@@ -132,28 +132,28 @@ The proposed data directory structure:
 
 (!) Things to note:
 
--   There is no {{catalog.xml}}, instead the catalog is inferred from
-    the file system structure under the {{workspaces}}, {{namespaces}},
-    {{styles}}, and {{layergroups}} directories.
+-   There is no `catalog.xml`, instead the catalog is inferred from
+    the file system structure under the `workspaces`, `namespaces`,
+    `styles`, and `layergroups` directories.
 -   Datastores are not longer described in a single file. Each directory
-    under a workspace directory contains a {{datastore.xml}} file which
+    under a workspace directory contains a `datastore.xml` file which
     describes the data store.
 -   Feature type directories are now located under the data store
     directory they correspond to. Feature types are described by
-    {{featuretype.xml}}, rather than {{info.xml}}
+    `featuretype.xml`, rather than `info.xml`
 -   Same story as 2 and 3 for coverage stores and coverages
 -   Publishing information, like styles, for feature types and coverages
-    is now persisted in the {{layer.xml}} located in the same directory.
+    is now persisted in the `layer.xml` located in the same directory.
     (!) When the resources and publishing are decoupled this will likely
     change somewhat, but should be able to support in a backwards
     compatible way.
--   There is no {{services.xml}}, instead the service configuration is
-    split up into multiple files. {{global.xml}} stores service wide
+-   There is no `services.xml`, instead the service configuration is
+    split up into multiple files. `global.xml` stores service wide
     global configuration such as contact into, jai configuration, etc…
     Each service gets its own configuration file
-    ({{wfs.xml}},{{wcs.xml}}, etc…).
+    (`wfs.xml`,`wcs.xml`, etc…).
 -   Logging configuration has been broken out into a separate file,
-    {{logging.xml}}. This is mainly to better handle the “chicken and
+    `logging.xml`. This is mainly to better handle the “chicken and
     egg” nature of logging in which logging must be configured first
     thing at server start, however it is defined as part of the
     configuration, and before configuration is read logging must be
@@ -519,7 +519,7 @@ file is written out.
 ### Importing 1.x style data directories
 
 1.x style directories are handled transparently on startup. When the
-server starts up a check for the existance of {{catalog.xml}} made. If
+server starts up a check for the existance of `catalog.xml` made. If
 it exists a 1.x data directory is assumed and an import occurs. The
 import is performed by the LegacyCatlogImporter class.
 
@@ -528,7 +528,7 @@ data directory. For example when a 1.x style feature type directory is
 read, a 2.x style directory is created in parallel. After the import is
 comlete the catalog.xml file is removed/backed up/renamed so that it
 will be ignored on subsequent start ups. An identical process is
-performed for {{services.xml}}.
+performed for `services.xml`.
 
 It is also planned to provide an interactive utility from the user
 interface for importing old style data directories. Doing so is

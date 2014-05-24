@@ -84,7 +84,7 @@ executed via Makefile.
 
 Being rst based makes documentation easy to version with a standard vcs
 like subversion. Documentation will be stored parallel to source code in
-the repository under a {{doc}} folder. This means that documentation is
+the repository under a `doc` folder. This means that documentation is
 stored on a branch by branch basis.
 
 ### Confluence Wiki

@@ -4,7 +4,7 @@ GSIP 69 - Use Case Code Migration
 Summary
 -------
 
-In this section we will go through updating the {{Catalog}} client code
+In this section we will go through updating the `Catalog` client code
 identified as exemplary performance/scalability offenders in the [Use
 Cases|GSIP 69 - Use Cases] section, to the new API, in order to validate
 it in terms of usability.
@@ -19,12 +19,12 @@ API level.
 \# [Solving Use Case
 1](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Case+Code+Migration#GSIP69-UseCaseCodeMigration-usecase1)
 : Lower the memory footprint and CPU utilization of
-{{SecureCatalogImpl}}
+`SecureCatalogImpl`
 \#\# [Implement new
 methods](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Case+Code+Migration#GSIP69-UseCaseCodeMigration-implementnewmethods)
-: Implement new methods in {{SecureCatalogImpl}} in a way that the
+: Implement new methods in `SecureCatalogImpl` in a way that the
 **filtering** of catalog objects not accessible to the current user is
-**pushed back** to the {{CatalogFacade}}, thus avoiding double creation
+**pushed back** to the `CatalogFacade`, thus avoiding double creation
 of in-memory list of objects and wrapping all objects in a secure
 decorator just to throw away the ones not needed.
 Short version:
@@ -90,7 +90,7 @@ Short version:
 
 \#\# [Leverage new
 API](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Case+Code+Migration#GSIP69-UseCaseCodeMigration-leveragenewapi)
-: Leverage new API in {{SecureCatalogImpl’s}} existing code so that
+: Leverage new API in `SecureCatalogImpl’s` existing code so that
 current **bulk query** methods **avoid double creation of a } and
 in-process filtering** of current user’s accessible objects.
 Short version:
@@ -151,7 +151,7 @@ Short version:
 
 1.  [Solving Use Case
     2](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Case+Code+Migration#GSIP69-UseCaseCodeMigration-MigratingcodefromWicketUserInterfaceUseCaseGSIP69UseCases%23wicket)
-    : Leverage Catalog filtering, sorting and paging on {{LayerPage}}
+    : Leverage Catalog filtering, sorting and paging on `LayerPage`
 
 ### BEFORE
 
@@ -315,10 +315,10 @@ Short version:
 Migrating code from [SecureCatalogImpl Use Case|GSIP 69 - Use Cases\#SecureCatalogImpl]
 ---------------------------------------------------------------------------------------
 
-{{org.geoserver.security.SecureCatalogImpl}} is a security decorator for
-{{org.geoserver.catalog.impl.CatalogImpl}}. So first step is to
-implement the new {{count}} and {{list}} methods in
-{{SecureCatalogImpl}} in a way that the hiding of inaccessible objects
+`org.geoserver.security.SecureCatalogImpl` is a security decorator for
+`org.geoserver.catalog.impl.CatalogImpl`. So first step is to
+implement the new `count` and `list` methods in
+`SecureCatalogImpl` in a way that the hiding of inaccessible objects
 to the current user is pushed back to the catalog backend:
 
 ### Implement new methods
@@ -465,17 +465,17 @@ to the current user is pushed back to the catalog backend:
 ### Leverage new API in existing code
 
 The following code snippets show a before/after scenario for
-{{SecureCatalogImpl}}. We’ll see on the *before* snippet that the three
-{{getLayers}} methods force the creation of two lists of layers, one by
-the decorated catalog, and another one the {{filterLayers}} method, so
+`SecureCatalogImpl`. We’ll see on the *before* snippet that the three
+`getLayers` methods force the creation of two lists of layers, one by
+the decorated catalog, and another one the `filterLayers` method, so
 that in-process filtering of layers accessible to the current user is
 performed.
 
 In the *after* snippet we see how the same three methods call the
-{{filterLayers}} method with an {{org.geoserver.catalog.Predicate}}
-filter instead, which in turn calls to the new {{list}} method obtaining
-an {{Iterator}} over the back-end filtered layers. So the back-end
-{{CatalogFacade}} is free not to create a full list of resources, as
+`filterLayers` method with an `org.geoserver.catalog.Predicate`
+filter instead, which in turn calls to the new `list` method obtaining
+an `Iterator` over the back-end filtered layers. So the back-end
+`CatalogFacade` is free not to create a full list of resources, as
 well as it’s obliged to perform the filtering of layers for us.
 
 #### BEFORE
@@ -665,7 +665,7 @@ Migrating code from [Wicket User Interface Use Case|GSIP 69 - Use Cases\#wicket]
 
 In the following snippets we see a before/after scenario for the layers
 list Wicket page. The page, based on GeoServer’s
-{{GeoServerDataProvider}} template class, supports listing, sorting, and
+`GeoServerDataProvider` template class, supports listing, sorting, and
 filtering configured layers. In its current state it leverages on the
 super class’ default behavior which is getting the full list of
 resources and applying in-process filtering and sorting as appropriate,

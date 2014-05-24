@@ -23,7 +23,7 @@ r16458 on 2.1.x
 Motivation
 ----------
 
-The optional {{AuthorityURL}} and {{Identifier}} elements have been
+The optional `AuthorityURL` and `Identifier` elements have been
 defined by the WMS spec at least since
 [WMSv1.1.1](http://cite.opengeospatial.org/OGCTestData/wms/1.1.1/spec/wms1.1.1.html#wmsops.getcapabilities.response.layer_properties.identifier_and_authorityurl)
 . Now there are compelling reasons for GeoServer to support the
@@ -38,9 +38,9 @@ Proposal
 For the quick version see the current
 [patch|https://github.com/groldan/geoserver–2.1.x/commit/8f30f4272cdec3591726e07899770476759370f1].
 
-A WMS GetCapabilities document may contain multiple {{AuthorityURL}} and
-{{Identifier}} elements at either the root {{Layer}} element or a
-specific {{Layer}}.
+A WMS GetCapabilities document may contain multiple `AuthorityURL` and
+`Identifier` elements at either the root `Layer` element or a
+specific `Layer`.
 
     <Layer>
           <Title>GeoServer Web Map Service</Title>
@@ -90,8 +90,8 @@ interfaces are proposed as value objects:
         public void setIdentifier(String identifier);
     }
 
-As well as the corresponding properties in {{LayerInfo}} and
-{{LayerGroupInfo}}:
+As well as the corresponding properties in `LayerInfo` and
+`LayerGroupInfo`:
 
     public interface LayerInfo extends CatalogInfo {
     ....
@@ -121,7 +121,7 @@ As well as the corresponding properties in {{LayerInfo}} and
 
 And in order to support the definition of WMS root layer’s authority
 URLs and Identifiers, the addition of the following properties to the
-{{WMSInfo}} interface:
+`WMSInfo` interface:
 
     public interface WMSInfo extends ServiceInfo {
     ...
@@ -140,20 +140,20 @@ URLs and Identifiers, the addition of the following properties to the
     }
 
 Configuration wise, the pattern followed is similar to the one already
-used to administer {{MetadataURLInfo}} objects.
+used to administer `MetadataURLInfo` objects.
 
 Authorities and identifiers for the root layer are edited through the
 WMSAdminPage:
 
 ![image](wmsadminpage.png)
 
-{{LayerInfo}} authorities and identifiers are edited through the
+`LayerInfo` authorities and identifiers are edited through the
 “Publishing” tab in the layer edit page as a contribution of the
-{{WMSLayerConfig}} panel:
+`WMSLayerConfig` panel:
 
 ![image](layer_publish.png)
 
-Configuration for {{LayerGroupInfo}} is contributed by a
+Configuration for `LayerGroupInfo` is contributed by a
 [LayerGroupConfigurationPanel|https://github.com/groldan/geoserver~~2.1.x/blob/GEOS~~4491/web/wms/src/main/java/org/geoserver/wms/web/publish/WMSLayerGroupConfig.java]:
 
 ![image](layergroup.png)
@@ -165,16 +165,16 @@ Finally, both the [WMS
 1.1.1|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/wms/src/main/java/org/geoserver/wms/capabilities/GetCapabilitiesTransformer.java\#L1366](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/wms/src/main/java/org/geoserver/wms/capabilities/GetCapabilitiesTransformer.java#L1366)]
 and [WMS
 1.3.0|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/wms/src/main/java/org/geoserver/wms/capabilities/Capabilities\_1\_3\_0\_Transformer.java\#L1286](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/wms/src/main/java/org/geoserver/wms/capabilities/Capabilities_1_3_0_Transformer.java#L1286)]
-GetCapabilities transformers are updated to output {{AuthorityURL}} and
-{{Identifier}} elements for the root Layer, and each specific
-{{LayerInfo}} and {{LayerGroupInfo}}.
+GetCapabilities transformers are updated to output `AuthorityURL` and
+`Identifier` elements for the root Layer, and each specific
+`LayerInfo` and `LayerGroupInfo`.
 
 Backwards Compatibility
 -----------------------
 
 On the stable 2.1.x series we don’t want to change the serialization
-format for {{wms.xml}}, {{layer.xml}} and
-{{layergroups/<layer group>.xml}}.
+format for `wms.xml`, `layer.xml` and
+`layergroups/<layer group>.xml`.
 
 The serialized form on the 2.2.x series would be:
 
@@ -188,7 +188,7 @@ The serialized form on the 2.2.x series would be:
       </identifiers>
 
 Now, common practice to keep backwards compatibility on the
-configuration files is to store new properties in the {{MetadataMap}}.
+configuration files is to store new properties in the `MetadataMap`.
 In this case we have multi-valued complex properties, so in order to
 store a list of authority URLs or Identifiers as a single map entry, a
 good option would be to use the serialized form of a JSON array instead
@@ -203,8 +203,8 @@ A sample pair of entries to the metadata map looks like:
      <entry key="identifiers">[{"authority":"auth 1","identifier":"id_1"},{"authority":"auth 2","identifier":"id_2"}]</entry>
     </metadata>
 
-Also, this doesn’t introduce any new dependency because the {{main}}
-module already depends on the {{net.sf.json-lib}} library.
+Also, this doesn’t introduce any new dependency because the `main`
+module already depends on the `net.sf.json-lib` library.
 
 The following two utility classes have been added in order to support
 marshaling and un-marshaling of these two lists in JSON array format:

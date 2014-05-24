@@ -50,10 +50,10 @@ The idea here is to have two exception base classes, one for checked and
 one for non-checked exceptions, that all localizable exceptions in
 GeoServer extend from. These subclasses add two additional properties:
 
--   {{id}} - An identifier for the exception
--   {{args}} - Arguments to pass to the localized exception message
+-   `id` - An identifier for the exception
+-   `args` - Arguments to pass to the localized exception message
 
-The following is an excerpt from the {{GeoServerException}} class:
+The following is an excerpt from the `GeoServerException` class:
 
     public class GeoServerException extends Exception {
 
@@ -75,8 +75,8 @@ The following is an excerpt from the {{GeoServerException}} class:
 
     }
 
-The {{getMessage ()}} method is overridden and a utility method,
-{{GeoServerExceptions.localize}}, is delegated to. The {{localize}}
+The `getMessage ()` method is overridden and a utility method,
+`GeoServerExceptions.localize`, is delegated to. The `localize`
 method does two things.
 
 \# Locates the bundle containing translated messages for the exception
@@ -110,7 +110,7 @@ found the non-qualified version is used.
 ### Locale and Lookup Order
 
 The lookup order of exception message bundles depends on the server
-locale. First the default locale of the server {{Locale.getDefault ()}}
+locale. First the default locale of the server `Locale.getDefault ()`
 is used to locate a message bundled using the two letter language code
 of the locale. For instance a server a default local of german would
 look for a file named “GeoServerException\_de.properties”. If no such

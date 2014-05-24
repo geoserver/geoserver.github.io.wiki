@@ -46,7 +46,7 @@ some limitations:
 At the time of this writing a build with tests of all the GeoServer core
 modules takes approximately
 48 minutes. And this did not include any of the extension modules, some
-of which (like {{wps}} and {{app-schema}}) also have a significant
+of which (like `wps` and `app-schema`) also have a significant
 number of system tests.
 
 This was measured on a machine with a 2.3GHz CPU and 7200RPM hard drive.
@@ -73,7 +73,7 @@ sufficient base for this proposal.
 
 The term **system test** refers to the form of testing that is employed
 by the majority of GeoServer test cases. That is classes that extend
-from the {{GeoServerTestSupport}} class. This base test classes uses
+from the `GeoServerTestSupport` class. This base test classes uses
 what is called a “mock setup”, which is not to be confused with what is
 traditionally known as “mocking” or “mock testing”.
 
@@ -114,12 +114,12 @@ recent data directory, forgoing any conversion that must now take place
 for every setup.
 
 Currently the task of creating the data directory on disk is delegates
-to the {{MockData}} class. Changing this will require major
+to the `MockData` class. Changing this will require major
 modifications to this class, more or less rewriting it. In addition this
 class provides hooks to test writers that need to create their own
 custom resources in the data directory for the specific test. This api
 is written in a way that exposes many of the implementation details of
-{{MockData}} and the underlying data directory structure so it will have
+`MockData` and the underlying data directory structure so it will have
 to be updated as well, along with tests that make use of it.
 
 #### Better Utilization of One Time Setup
@@ -138,7 +138,7 @@ test setup would be to simply re-initialize those resources that were
 affected by a test.
 
 The GeoServer modules that suffer the most from this issue are the
-{{wfs}} and {{restconfig}} modules. Not surprisingly they are among the
+`wfs` and `restconfig` modules. Not surprisingly they are among the
 modules that take the longest to build with tests, with times of
 approximately 5.5 minutes and 8.5 minutes respecitvely.
 
@@ -155,7 +155,7 @@ object may be complex to create so its often simplest to just write the
 test as a system test and get the depending component as needed. The
 problem is that the price of the full system test setup is paid just to
 get at the object. The most common case is when testing a class that
-requires the GeoServer {{Catalog}} to function.
+requires the GeoServer `Catalog` to function.
 
 A common and effective remedy to this is to use mocking to mock up
 whatever component we need and pass that into the object we actually
@@ -165,15 +165,15 @@ equivalent. While mocking is great often it is tedious and requires a
 great deal of work just to set up the mock that we need.
 
 The idea here is to make mock tests easier to write by creating a
-reusable “mock setup” (not to be confused with the current {{MockData}}
-that provides mocked up instances of common objects like the {{Catalog}}
-and {{GeoServer}} instances.
+reusable “mock setup” (not to be confused with the current `MockData`
+that provides mocked up instances of common objects like the `Catalog`
+and `GeoServer` instances.
 
 ##### Sample Improvement
 
 As a proof of concept of this approach a few tests in main were changed
-from system tests to mock tests. {{CatalogBuidlerTest}} that utilizes a
-one-time setup, and {{CascadeDeleteVisitorTest}} that repeats the test
+from system tests to mock tests. `CatalogBuidlerTest` that utilizes a
+one-time setup, and `CascadeDeleteVisitorTest` that repeats the test
 setup for every test case.
 
 -   CatalogBuilderTest went from 9.061 seconds to 2.032 seconds, a 450%
@@ -310,7 +310,7 @@ hierarchy.
 source|[https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/test/GeoServerBaseTestSupport.java](https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/test/GeoServerBaseTestSupport.java)]
 
 The base class for all test classes, playing the same role as the
-current {{GeoServerAbtractTestSupport}}. The primary responsibly of this
+current `GeoServerAbtractTestSupport`. The primary responsibly of this
 class is to control the basic life cycle (setup and teardown) of a test
 case. This includes abstracting away the details of a one time or
 repeated setup via support for a custom annotation. More to come on this
@@ -322,7 +322,7 @@ below.
 source|[https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/test/GeoServerSystemTestSupport.java](https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/test/GeoServerSystemTestSupport.java)]
 
 The base class for all system tests which is the equivalent of the
-current {{GeoServerTestSupport}}. This class creates the spring context
+current `GeoServerTestSupport`. This class creates the spring context
 and performs all the same tasks as its predecessor.
 
 ##### MockTestSupport Abstract Class
@@ -331,7 +331,7 @@ and performs all the same tasks as its predecessor.
 source|[https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/test/GeoServerMockTestSupport.java](https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/test/GeoServerMockTestSupport.java)]
 
 The base class for all mock tests. This class utilizes the
-{{MockTestData}} to create mock objects and as well provides utility
+`MockTestData` to create mock objects and as well provides utility
 methods to provide some convenience for creating mock objects.
 
 ##### TestData Interface
@@ -343,8 +343,8 @@ The same interface we have today, unmodified.
 [View
 source|[https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/data/test/SystemTestData.java](https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/data/test/SystemTestData.java)]
 
-Plays the same role as the current {{MockData}}. This test sets up the
-system test data directory the same way was {{MockData}} however does so
+Plays the same role as the current `MockData`. This test sets up the
+system test data directory the same way was `MockData` however does so
 with a structure that reflects the current data directory on disk
 format.
 
@@ -356,11 +356,11 @@ source|[https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/ja
 Test data that provides a relatively complete “mock setup”. This
 includes mocking up the Catalog and GeoServer interfaces with mock
 objects that mirror the data and configuration used by the
-{{SystemTestData}} class.
+`SystemTestData` class.
 
 ##### LegacyTestData Class
 
-The equivalent of what is now {{MockData}}, essentially just remained.
+The equivalent of what is now `MockData`, essentially just remained.
 Kept around to actually test migration from a pre 2.0 data directory
 format.
 
@@ -393,12 +393,12 @@ all state changes:
             revertLayer(SystemTestData.PRIMITIVEGEOFEATURE);
         }
 
-The {{removePdsStore}} method makes use of a utility method for deleting
+The `removePdsStore` method makes use of a utility method for deleting
 a store if it exists. This method is defined in
-{{GeoServerSystemTestSupport}}. Similar methods exists to remove
+`GeoServerSystemTestSupport`. Similar methods exists to remove
 workspaces, layers, styles, etc…
 
-Similarly The {{addPrimitiveGeoFeature}} makes use of a utility method
+Similarly The `addPrimitiveGeoFeature` makes use of a utility method
 for reverting a layer (and its resource) back to the original state.
 
 #### main CatalogBuilderTest
@@ -433,7 +433,7 @@ After:
     }
 
 This test requires that raster layers be included in the test setup. The
-{{MockTestData}} provides api similar to the existing {{MockData}} class
+`MockTestData` provides api similar to the existing `MockData` class
 for this.
 
 Before:
@@ -468,7 +468,7 @@ This examples illustrates porting a system test that employs a repeated
 test setup to a mock test.
 
 Like the last example the first step involves extending the
-{{GeoServerMockTestSupport}} class. And because one time setup is the
+`GeoServerMockTestSupport` class. And because one time setup is the
 default with this base class a repeated test setup must be explicitly
 set via annotation.
 
@@ -486,7 +486,7 @@ After:
     }
 
 The approach with this test class is create a different mock specific to
-each test case. For example taking the {{testCascadeStore}} method as an
+each test case. For example taking the `testCascadeStore` method as an
 example.
 
 Before:
@@ -549,7 +549,7 @@ After:
             verify(catalog, l);
          }
 
-The {{setMockCreator}} method is used to supply the mock setup with a
+The `setMockCreator` method is used to supply the mock setup with a
 customize object for creating the mock catalog, one specific to the test
 case. The remaining test classes make a similar call as the first line
 of the test.

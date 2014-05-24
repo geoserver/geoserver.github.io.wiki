@@ -34,7 +34,7 @@ For the quick version see the current
 [patch|[https://github.com/jdeolive/geoserver/commit/256f9037924bf6866495e2f72b3072cd443df0cf](https://github.com/jdeolive/geoserver/commit/256f9037924bf6866495e2f72b3072cd443df0cf)]
 
 Currently keywords are implemented as a single string. For instance
-consider the {{ServiceInfo}} interface:
+consider the `ServiceInfo` interface:
 
     interface ServiceInfo {
         ...
@@ -49,8 +49,8 @@ consider the {{ServiceInfo}} interface:
         ...
     }
 
-Similarly so does {{ResourceInfo}}. The idea is to change this from a
-string to a domain object named {{KeywordInfo}} that can model the
+Similarly so does `ResourceInfo`. The idea is to change this from a
+string to a domain object named `KeywordInfo` that can model the
 additional information:
 
     interface KeywordInfo {
@@ -64,7 +64,7 @@ additional information:
         String getVocabulary();
     }
 
-The {{ServiceInfo}} and {{ResourceInfo}} interfaces/classes will be
+The `ServiceInfo` and `ResourceInfo` interfaces/classes will be
 changed to contain list of KeywordInfo rather than list of String. See
 [\#backwardscompatibility] for details on how this affects the
 serialized representation.

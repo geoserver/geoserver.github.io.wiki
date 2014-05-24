@@ -79,17 +79,17 @@ in separate directories.
 The interface uses StringBuilder like URLMangler to allow path
 customization, the caller is free to append, modify or overwrite some
 bits of the paths. In particular:
-\* {{mapStorePath}} is used when creating a new store, and allows the
+\* `mapStorePath` is used when creating a new store, and allows the
 base path to be altered, while providing information about the workspace
 and store being created (implementors might decide to act in a different
 way for a mosaic and a directory of shapefiles)
-\* {{mapItemPath}} is used when adding a new file in an existing file
+\* `mapItemPath` is used when adding a new file in an existing file
 (harvest operation for structured grid readers at the moment, but we
 could have something similar for directory of shapefiles in the future
 for example) and allows also to control the location of the file inside
 the store directory
 
-REST wise, the {{StoreFileResource}} {{doFileUpload/handleFileUpload}}
+REST wise, the `StoreFileResource` `doFileUpload/handleFileUpload`
 methods will apply the RESTUploadPathMapper implementations found in the
 app context in sequence in order to get the final location of the store
 or of the file being uploaded.
@@ -99,7 +99,7 @@ always be:
 
       ${rootDir}/workspace/store[/${itemPath}]
 
-Where {{rootDir}} will be initially set to {{$GEOSERVER*DATA*DIR/data}}
+Where `rootDir` will be initially set to `$GEOSERVER*DATA*DIR/data`
 and itemPath, if present, to the file name.
 
 Implementation wise we believe a single RootPathMapper will be added to

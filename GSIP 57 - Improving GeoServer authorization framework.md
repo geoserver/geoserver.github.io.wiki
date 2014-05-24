@@ -23,7 +23,7 @@ Motivation
 ----------
 
 The current GeoServer authorization subsystem works, at the catalog
-level, by delegating to the {{DataAccessManager}} interface, which
+level, by delegating to the `DataAccessManager` interface, which
 decides if the use can access a certain layer in read or write mode. The
 interface has a default implementation relying on the built-in security
 configuration, but can be implemented by others to integrate with custom
@@ -105,13 +105,13 @@ the resources bypassing the layers (even though the user facing code
 just sees layers) because in theory the same resource could be published
 twice as two different layer (the GUI does not allow that, but working
 directly against the code may)
-\* the code returns an {{AccessLimits}} class, the root of a hierarchy
+\* the code returns an `AccessLimits` class, the root of a hierarchy
 of access limit related classes, one per resource type. The AccessLimits
 object would contain information to secure an object in both read and
 write modes (as the catalog does not know what kind of use the resources
 will be put through)
 
-The vector layers would be secured by {{VectorAccessLimits}}, which
+The vector layers would be secured by `VectorAccessLimits`, which
 contains the basics elements of two query objects, one for read, and one
 for write. This allows to secure the vector layers by shaving off
 unrequired attributes and by limiting the features to be presented or

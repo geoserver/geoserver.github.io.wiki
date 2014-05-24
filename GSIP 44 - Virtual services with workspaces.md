@@ -132,8 +132,8 @@ Now consider the following GetFeature request:
 The result of the above request would be the regular output of a
 GetFeature against topp:states. The only interesting aspect is that
 because the topp workspace is implicitly specified there is no need to
-qualify the {{typename}} with “topp”, and it can simply be specified as
-{{typename=states}}.
+qualify the `typename` with “topp”, and it can simply be specified as
+`typename=states`.
 
 However now consider the following request:
 
@@ -178,7 +178,7 @@ like:
 
 The context is essentially any additional path components that appear
 before the service. This context will be stored as an attribute on the
-{{org.geoserver.ows.Request}} class which is the class that stores all
+`org.geoserver.ows.Request` class which is the class that stores all
 the state of a request being processed by the dispatcher.
 
 #### Workspace Dispatcher Callback

@@ -207,7 +207,7 @@ readers, and styles. For an example see FeatureTypeInfo.getFeatureSource
     start implementing caching of resources.
 
 For this reason a class dedicated to loading resources is created called
-{{ResourcePool}}. It seperates all the source handling code away from
+`ResourcePool`. It seperates all the source handling code away from
 the configuration beans. Consider DataStoreInfo:
 
 BEFORE:
@@ -249,7 +249,7 @@ AFTER:
       }
     }
 
-The {{ResourcePool}} object is a singleton, and stays around for the
+The `ResourcePool` object is a singleton, and stays around for the
 life of the GeoServer instance.
 
 #### Configuration Loading

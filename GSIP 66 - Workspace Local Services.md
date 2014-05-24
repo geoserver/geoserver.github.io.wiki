@@ -46,7 +46,7 @@ A number of core configuration classes change with this proposal.
 
 #### ServiceInfo
 
-The {{ServiceInfo}} interface now contains a “workspace” property.
+The `ServiceInfo` interface now contains a “workspace” property.
 
 #### GeoServer
 
@@ -56,7 +56,7 @@ client code, much in the same way the existing virtual services work
 with the catalog.
 
 So now the service methods on GeoServer interface will consult the
-existing thread local instance {{LocalWorkspace}}, and when set will
+existing thread local instance `LocalWorkspace`, and when set will
 cause the service to be looked up by workspace. Naturally falling back
 to the global service when no workspace specific service exists.
 

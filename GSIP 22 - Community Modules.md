@@ -95,7 +95,7 @@ Getting Commit Status].
 
 *3. Add a New Module*
 
-Once you have commit access you can add the new module. All community modules live under the directory {{community}}, directly under the root of the source tree. The community modules on trunk can be found "here":http://svn.codehaus.org/geoserver/trunk/src/community .
+Once you have commit access you can add the new module. All community modules live under the directory `community`, directly under the root of the source tree. The community modules on trunk can be found "here":http://svn.codehaus.org/geoserver/trunk/src/community .
 
 For example, from the root of the GeoServer source tree:
 <pre>
@@ -107,7 +107,7 @@ For example, from the root of the GeoServer source tree:
 
 *4. Add a Maven POM*
 
-Every module in the build requires a maven pom file, {{pom.xml}}. Use the following as a template:
+Every module in the build requires a maven pom file, `pom.xml`. Use the following as a template:
 {code:title=pom.xml}
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
@@ -133,13 +133,13 @@ GeoServer version~~-\>
 </project>
 
 
-    Add the file to the root of your new module. IE {{myCommunityModule/pom.xml}}.
+    Add the file to the root of your new module. IE `myCommunityModule/pom.xml`.
 
     *5. Add a Build Profile*
 
     The final step involves adding the new module to the maven build, and in particular adding a *build profile* for it. To do this:
 
-    # Edit {{community/pom.xml}} and add the following inside of the {{<profiles>}} element:
+    # Edit `community/pom.xml` and add the following inside of the `<profiles>` element:
 
 <profiles>
  …
@@ -151,7 +151,7 @@ GeoServer version~~-\>
  </profile>
  </profiles>
 
-    # Edit {{web/pom.xml}} and add the following inside of the {{<profiles>}} element:
+    # Edit `web/pom.xml` and add the following inside of the `<profiles>` element:
 
 <profiles>
  …
@@ -230,7 +230,7 @@ module” myCommunityModule community/
 
     _Extensions_
 
-    Extension modules live under the {{extension}} directory, under the root of the source tree.
+    Extension modules live under the `extension` directory, under the root of the source tree.
 
 [geoserver]% svn move community/myCommunityModule extension
 [geoserver]% svn commit -m “promoting my community module to an
@@ -243,20 +243,20 @@ extension” extension community
 
     _Core Modules_
 
-    # Edit {{community/pom.xml}} and remove the profile for the community module
-    # Edit {{pom.xml}} under the root of the source tree and add a module entry
+    # Edit `community/pom.xml` and remove the profile for the community module
+    # Edit `pom.xml` under the root of the source tree and add a module entry
 
 <modules>
  …
  <module>myCommunityModule</module>
  </modules>
 
-    # Edit {{web/pom.xml}} and move the dependency on the community module into the main dependencies section of the pom. Then remove the profile.
+    # Edit `web/pom.xml` and move the dependency on the community module into the main dependencies section of the pom. Then remove the profile.
 
     _Extensions_
 
-    # Copy the profile for the community module from {{community/pom.xml}} to {{extension/pom.xml}}
-    # Remove the profile from {{community/pom.xml}}
+    # Copy the profile for the community module from `community/pom.xml` to `extension/pom.xml`
+    # Remove the profile from `community/pom.xml`
 
     *4. Update the Release Process*
 
@@ -264,7 +264,7 @@ extension” extension community
 
     _Core Modules_
 
-    # Edit {{release/src.xml}} and add an {{<include>}} for the module:
+    # Edit `release/src.xml` and add an `<include>` for the module:
 
 …
  <moduleSets>
@@ -278,12 +278,12 @@ extension” extension community
 
     _Extensions_
 
-    # Create a new directory under {{release/extensions}} which matches the name of the extension
+    # Create a new directory under `release/extensions` which matches the name of the extension
     # Add the following to new the directory:
     #* A license called '<module>-LICENSE.txt' which contains the license for the extension
     #* *{color:red}Don't skip this step!{color}* A readme called '<module>-README.txt' which contains instructions on how to install the extension
     #* Any "static" files that are required by the extension (example would be a proprietary driver not available for download via maven)
-    # Create a release descriptor called 'ext-<module>.xml' under the {{release}} directory which follows the following structure (where "%module%" is the name of the module):
+    # Create a release descriptor called 'ext-<module>.xml' under the `release` directory which follows the following structure (where "%module%" is the name of the module):
 
 <assembly>
  <id>%module%</id>
@@ -316,9 +316,9 @@ extension” extension community
  </fileSets>
 </assembly>
 
-    #* Add additional {{include}} elements in the second {{fileSet}} for the jar dependencies of the module
-    #* Add additional {{include}} elements in the third {{fileSet}} for the static file dependencies of the module
-    # Add a dependency from {{release/pom.xml}} to the extension module:
+    #* Add additional `include` elements in the second `fileSet` for the jar dependencies of the module
+    #* Add additional `include` elements in the third `fileSet` for the static file dependencies of the module
+    # Add a dependency from `release/pom.xml` to the extension module:
 
 <dependencies>
  …
@@ -331,7 +331,7 @@ extension” extension community
  …
  </dependencies>
 
-    # Add an entry for the release descriptor to the root {{pom.xml}} of the source tree (ie. one step up from the {{release}} directory):
+    # Add an entry for the release descriptor to the root `pom.xml` of the source tree (ie. one step up from the `release` directory):
 
 <!-- artifact assembly -->
 <plugin>
@@ -417,11 +417,11 @@ to see if anyone steps up to take on maintainership.
 If no one steps up to take on the maintainer role, reverse the steps
 described here, taken to promote the module. In summary:
 
-1.  Move the module back to the {{community}} directory.
+1.  Move the module back to the `community` directory.
 2.  Disable any of the modules release artifacts
-3.  Move the profile for the module from {{extension/pom.xml}} to
-    {{community/pom.xml}} in the case of an extension module
-4.  Move the dependency from {{web/pom.xml}} into a profile in the case
+3.  Move the profile for the module from `extension/pom.xml` to
+    `community/pom.xml` in the case of an extension module
+4.  Move the dependency from `web/pom.xml` into a profile in the case
     of a core module.
 
 ### Stepping Down from Module Maintainership

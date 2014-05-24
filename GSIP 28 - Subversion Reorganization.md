@@ -40,12 +40,12 @@ Examine the current structure:
          configuration/
          geoserver/
 
-The {{configuration}} directory is the directory that contains all the
+The `configuration` directory is the directory that contains all the
 well-known geoserver data directory configurations. The issues with this
 is that those directories do not contain just configuration, but data as
 well. A name that reflects this would be an improvement.
 
-The {{geoserver}} directory is the root of the source tree. It should be
+The `geoserver` directory is the root of the source tree. It should be
 renamed to something that reflects that it contains source code.
 
 ### No Directory for Documentation

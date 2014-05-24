@@ -58,9 +58,9 @@ Proposal
 
 ### GeoServerSecurityManager
 
-A new class named {{GeoServerSecurityManager}} is the facade for the new
-security subsystem and plays the same role that {{Catalog}} plays for
-the catalog subsystem, and {{GeoServer}} plays for the configuration
+A new class named `GeoServerSecurityManager` is the facade for the new
+security subsystem and plays the same role that `Catalog` plays for
+the catalog subsystem, and `GeoServer` plays for the configuration
 subsystem.
 
 The current version of the class can be found
@@ -75,7 +75,7 @@ The new security subsystem adds two entities:
     users and groups
 
 A user/group service provides a source user/group database and is a
-replacement for what is currently stored in the {{users.properties}}
+replacement for what is currently stored in the `users.properties`
 file. This service is explain in more detail
 [here](http://echobase.opengeo.org/~jdeolive/geoserver_docs/security/rolesystem/usergroupservices.html)
 .
@@ -83,7 +83,7 @@ file. This service is explain in more detail
 A role service provides a source for role information, including
 available roles and the users/group those roles are assigned to. This
 service also replaced information currently stored in
-{{users.properties}}. This service is documented in more detailed
+`users.properties`. This service is documented in more detailed
 [here](http://echobase.opengeo.org/~jdeolive/geoserver_docs/security/rolesystem/roleservices.html)
 .
 
@@ -95,8 +95,8 @@ latter providing the ability to modify.
 
 This proposal adds the ability to store passwords encrypted, rather than
 in plain text. This is supported for both user passwords (previously
-stored in {{users.properties}} and also configuration passwords for
-stores (ex. database passwords), stored in the {{store.xml}} for a
+stored in `users.properties` and also configuration passwords for
+stores (ex. database passwords), stored in the `store.xml` for a
 particular store.
 
 A variety of encryption methods are available, including:
@@ -156,11 +156,11 @@ The username for the root account is “root” and the password is the
 With the ability to do password encryption comes the requirement to
 store encryption keys in a secure way. This is achieved with a java
 [keystore](http://en.wikipedia.org/wiki/Keystore) . For this reason an
-internal keystore is maintained in the {{security}} directory under the
-data directory. The keystore is named {{geoserver.jceks}}.
+internal keystore is maintained in the `security` directory under the
+data directory. The keystore is named `geoserver.jceks`.
 
-As the name implies the type of keystore used is {{JCEKS}} rather than
-the default {{JKS}} type. This is because JCEKS is capable of storing
+As the name implies the type of keystore used is `JCEKS` rather than
+the default `JKS` type. This is because JCEKS is capable of storing
 secret keys as well as private keys. JKS can only do private keys. More
 information about the difference available in this
 [article](http://www.itworld.com/nl/java_sec/07202001) .
@@ -240,9 +240,9 @@ So it is important that code never do this:
       char[] masterpw = getSecurityManager().getMasterPassword();
       new String(masterpw);
 
-Lastly the {{GeoServerSecurityManager.getMasterPassword ()}} method is
+Lastly the `GeoServerSecurityManager.getMasterPassword ()` method is
 of package visibility meaning only code within the
-{{org.geoserver.security}} package has the ability to retrieve its value
+`org.geoserver.security` package has the ability to retrieve its value
 in plain text. Furthermore this package is sealed so that it is not
 possible for a third party extension to place itself within the same
 package.
@@ -254,7 +254,7 @@ More documentation regarding passwords and encryption is available
 ### New Data Directory Structure
 
 The new security subsystem comes with a new structure in the data
-directory under the {{security}} directory. The new file tree looks like
+directory under the `security` directory. The new file tree looks like
 the following:
 
     config.xml
@@ -269,28 +269,28 @@ the following:
     role
     usergroup
 
--   {{config.xml}} is the top level configuration file. It contains
+-   `config.xml` is the top level configuration file. It contains
     global security options.
--   {{geoserver.jceks}} is the keystore used for encryption keys.
+-   `geoserver.jceks` is the keystore used for encryption keys.
     Explained [above|\#keystore].
--   {{layers.properties}}, {{service.properties}}, and
-    {{rest.properties}} are unchanged.
--   {{auth}} is the root directory for authentication provider
+-   `layers.properties`, `service.properties`, and
+    `rest.properties` are unchanged.
+-   `auth` is the root directory for authentication provider
     configurations. Example [above|\#auth].
--   {{filter}} is the root directory for security filter configurations.
--   {{masterpw}} is the root directory for master password provider
+-   `filter` is the root directory for security filter configurations.
+-   `masterpw` is the root directory for master password provider
     configurations. Exampled [above|\#masterpw].
--   {{pwpolicy}} is the root directory for password policy
+-   `pwpolicy` is the root directory for password policy
     configurations.
--   {{role}} is the root directory for role service configurations.
+-   `role` is the root directory for role service configurations.
     Explained [above|\#ugroleservices].
--   {{usergroup}} is the root directory for user group service
+-   `usergroup` is the root directory for user group service
     configurations. Explained [above|\#ugroleservices].
 
-Under each of the individual directories, {{auth}}, {{filter}},
-{{masterpw}}, etc… can contain multiple configurations, each contained
+Under each of the individual directories, `auth`, `filter`,
+`masterpw`, etc… can contain multiple configurations, each contained
 within another subdirectory named the same as the configuration name.
-Under each directory contains a file named {{config.xml}} that contains
+Under each directory contains a file named `config.xml` that contains
 the persisted configuration itself as XML. Depending on the entity the
 directory will also contain other files, for instance a usergroup
 configuration directory can contain the xml files containing the actual
@@ -305,10 +305,10 @@ migrated to the new. This is similar to how the catalog and
 configuration are migrated upon upgrading from a pre geoserver 1.7.x
 configuration.
 
-The first part of the migration involves replacing {{users.properties}}
+The first part of the migration involves replacing `users.properties`
 with a user group service and role service configuration. Both of the
-configurations are named “default” and located under the {{usergroup}}
-and {{role}} directories respectively.
+configurations are named “default” and located under the `usergroup`
+and `role` directories respectively.
 
     usergroup/
        default/
@@ -322,7 +322,7 @@ and {{role}} directories respectively.
            roles.xsd
 
 Both services persist the user and role databases as xml. The default
-{{users.xml}} has the following contents:
+`users.xml` has the following contents:
 
     <userRegistry version="1.0" xmlns="http://www.geoserver.org/security/users">
         <users>
@@ -332,7 +332,7 @@ Both services persist the user and role databases as xml. The default
         </groups>
     </userRegistry>
 
-The default {{roles.xml}} has the following contents:
+The default `roles.xml` has the following contents:
 
     <roleRegistry version="1.0" xmlns="http://www.geoserver.org/security/roles">
         <roleList>
@@ -354,7 +354,7 @@ and verify passwords.
        default/
           config.xml
 
-The {{config.xml}} contains mainly the name of the usergroup service to
+The `config.xml` contains mainly the name of the usergroup service to
 use for the user lookup.
 
     <usernamePassword>
@@ -370,7 +370,7 @@ default master password is “geoserver”.
 
 A master password provider is an extension point for allowing different
 strategies for storing and retrieving the geoserver master password. The
-default provider uses a file named {{passwd}} inside of the
+default provider uses a file named `passwd` inside of the
 configuration directory that stores the encrypted master password.
 
     masterpw/

@@ -30,8 +30,8 @@ XML output, as a result some internal URL mangling strategy has been
 implemented to generate documents that can be readily used outside of
 the proxy.
 This process, called “proxyfication”, is carried on by
-{{RequestUtil.proxifiedBaseURL ()}} which works to just change the base
-URL. The code usually calls also {{ResponseUtils.appendPath}} to add
+`RequestUtil.proxifiedBaseURL ()` which works to just change the base
+URL. The code usually calls also `ResponseUtils.appendPath` to add
 path and query elements to the mangled base url.
 
 This process should be streamlined and generalized, providing a single
@@ -51,7 +51,7 @@ components:
      **/
     String buildURL(String baseURL, String path, Map kvp, URLType type);
 
-where {{URLMangler}} and {{URLType}} would be:
+where `URLMangler` and `URLType` would be:
 
     public interface URLMangler
     {
@@ -72,11 +72,11 @@ where {{URLMangler}} and {{URLType}} would be:
                               Map kvp, URLType type);
     }
 
-The {{RequestUtil.buildURL}} method will call in turn each of the
-{{URLMangler}} registered in the Spring context and assemble the final
+The `RequestUtil.buildURL` method will call in turn each of the
+`URLMangler` registered in the Spring context and assemble the final
 URL.
-The current “proxification” mechanism will be a a {{URLMangler}}
-changing only the {{baseURL}}.
+The current “proxification” mechanism will be a a `URLMangler`
+changing only the `baseURL`.
 
 The change per se does not introduce significant new API, but it’s
 deemed to require a GSIP in that it will affect the whole codebase and

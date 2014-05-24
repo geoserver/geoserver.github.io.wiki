@@ -29,7 +29,7 @@ chains can be configured but there are some common uses cases which are
 not supported.
 Example:
 
-The REST filter chain uses the ANT pattern: {{/rest/**\\**}}
+The REST filter chain uses the ANT pattern: `/rest/**\\**`
 
 Anonymous users should have access for HTTP POST and GET. Authenticated
 USERS should have access for all HTTP methods (PUT,DELETE,…). Since
@@ -37,8 +37,8 @@ basic authentication is used, SSL is required.
 
 Chains needed (the order is important):
 
--   {{/rest/**\\**}} (GET,POST)
--   {{/rest/**\\** (\\\*y)}} , SSL required
+-   `/rest/**\\**` (GET,POST)
+-   `/rest/**\\** (\\\*y)` , SSL required
 
 Proposal
 --------

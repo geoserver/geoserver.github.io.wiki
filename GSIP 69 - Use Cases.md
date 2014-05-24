@@ -11,15 +11,15 @@ Catalog’s ability to serve large amounts of configuration objects.
 
 \# [Secure Catalog
 Decorator](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Cases#GSIP69-UseCases-SecureCatalogImpl)
-: a full scan of {{Catalog}} resources is performed on each
-{{get\*():<List>}} request and a separate list is built for the current
-user’s accessible objects, even if the {{Catalog}} returns an immutable
+: a full scan of `Catalog` resources is performed on each
+`get\*():<List>` request and a separate list is built for the current
+user’s accessible objects, even if the `Catalog` returns an immutable
 list, affecting both memory consumption and processing time.
 \# [Wicket User
 Interface](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Cases#GSIP69-UseCases-wicket)
 : Home page gets the whole list of workspaces, stores, and layers only
-to get their size. {{Catalog}} resource list pages (e.g. {{LayerPage}},
-{{StorePage}}, etc) do so to a) return the iterator for the current page
+to get their size. `Catalog` resource list pages (e.g. `LayerPage`,
+`StorePage`, etc) do so to a) return the iterator for the current page
 of data, b) obtain the full list of objects, c) obtain the filtered list
 of objects, d) obtain the total number of objects, e) obtain the
 filtered number of objects.
@@ -27,10 +27,10 @@ filtered number of objects.
 GetCapabilities](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Cases#GSIP69-UseCases-wmscapabilities)
 : Generation of a WMS Capabilities document implies fetching the full
 list of layers multiple times, in order to a)filter the layer list based
-on the request’s {{NAMESPACE}} parameter, b)calculate the layer list’s
+on the request’s `NAMESPACE` parameter, b)calculate the layer list’s
 aggregated bounds, c) figure out a common CRS to all the layers, and d)
 build an in-memory layer tree in order to nest layers based on the
-{{LayerInfo}}’s wms “path” attribute;
+`LayerInfo`’s wms “path” attribute;
 .
 
 Use Cases
@@ -38,17 +38,17 @@ Use Cases
 
 ### SecureCatalogImpl
 
-{{org.geoserver.security.SecureCatalogImpl}} is a decorator around
-{{org.geoserver.catalog.Catalog}} that applies in-process filtering of
+`org.geoserver.security.SecureCatalogImpl` is a decorator around
+`org.geoserver.catalog.Catalog` that applies in-process filtering of
 restricted catalog resources based on the configured data security
 policies.
 
 Whenever the current list of some concrete catalog resource is requested
-(e.g. {{getLayers ():List<LayerInfo>}}), this in-process filtering
+(e.g. `getLayers ():List<LayerInfo>`), this in-process filtering
 consists of the following steps:
 
 1.  Obtain the original list of catalog objects from the decorated
-    {{Catalog}};
+    `Catalog`;
 2.  For each catalog object:
     1.  Check if the catalog object is accessible to the current user
     2.  Create a security decorator for the catalog object, if
@@ -57,37 +57,37 @@ consists of the following steps:
 3.  If accessible, add the security decorator to the return list
 4.  return the filtered list of catalog objects
 
-The problem with this approach is that a full scan of {{Catalog}}
+The problem with this approach is that a full scan of `Catalog`
 resources is performed on each request and a separate list is built for
-the accessible objects, even if the {{Catalog}} returns an immutable
+the accessible objects, even if the `Catalog` returns an immutable
 list, affecting both memory consumption and processing time.
 
 A more scalable approach would be:
 \# Create a query predicate that matches catalog objects based on
 current user’s credentials
-\# Query the decorated {{Catalog}} with that filter predicate
-\# Obtain the filtered and immutable list of {{Catalog}} objects
+\# Query the decorated `Catalog` with that filter predicate
+\# Obtain the filtered and immutable list of `Catalog` objects
 \# Return a list decorator that applies a secured decorator to each
 returned object on demand.
 
-In turn, the {{Catalog}} backend, besides returning only the list of
+In turn, the `Catalog` backend, besides returning only the list of
 matching objects, could be able of transforming the query predicate,or
 part of it, to the native backend’s query language.
 
 ### Wicket User Interface
 
 - The GeoServer **Home Page** presents a list of number of available
-workspaces, stores, and layers. To do so, it asks the {{Catalog}} for
-the list of each of those resources and calls the list’s {{size ():int}}
-method (e.g. {{getCatalog ().getLayers ().size ()}}. Having a large
+workspaces, stores, and layers. To do so, it asks the `Catalog` for
+the list of each of those resources and calls the list’s `size ():int`
+method (e.g. `getCatalog ().getLayers ().size ()`. Having a large
 number of resources (say, layers) means going through the
-{{SecureCatalog}} back to the actual {{Catalog}}, each of which returns
+`SecureCatalog` back to the actual `Catalog`, each of which returns
 a safe copy of the actual catalog objects, just to finally get the
 number of objects in the list.
 
-- The {{Catalog}} **resource list pages** (e.g.
-{{org.geoserver.web.data.layer.LayerPage}},
-{{org.geoserver.web.data.store.StorePage}} present even a more
+- The `Catalog` **resource list pages** (e.g.
+`org.geoserver.web.data.layer.LayerPage`,
+`org.geoserver.web.data.store.StorePage` present even a more
 challenging use case:
 
 They present the full list of catalog objects of a given type in a paged
@@ -97,7 +97,7 @@ They also display the total number of objects, as well as the number of
 objects that match the current filter, if any.
 
 In order to do so, the GeoServer wicket “framework”, through
-{{GeoServerDataProvider}} leverages on the following API and **default**
+`GeoServerDataProvider` leverages on the following API and **default**
 behavior, while being a “template method” class provides the hooks to
 optimize and avoid loading everything into memory:
 
@@ -159,13 +159,13 @@ optimize and avoid loading everything into memory:
         .....
     }
 
-Then, concrete resource list pages (e.g. {{LayerPage}}), use
-specializations of {{GeoServerDataProvider}} to fill in a
-{{GeoServerTablePanel}}, which in turn cares about the
-{{GeoServerDataProvider}}’s public API ({{size ():int}}, {{fullSize
-():int}}, iterator (int, int):Iterator<T>}}.
+Then, concrete resource list pages (e.g. `LayerPage`), use
+specializations of `GeoServerDataProvider` to fill in a
+`GeoServerTablePanel`, which in turn cares about the
+`GeoServerDataProvider`’s public API (`size ():int`, `fullSize
+():int`, iterator (int, int):Iterator<T>`.
 
-The protected {{List<T> getItems ()}} method is implemented by concrete
+The protected `List<T> getItems ()` method is implemented by concrete
 data providers such as:
 
     class LayerProvider extends GeoServerDataProvider<LayerInfo>{
@@ -188,9 +188,9 @@ increments.
 
 An approach that scales better should allow for:
 - Getting the number of matching objects, given a query predicate,
-directly from the {{Catalog}} with no need to traverse a list of
+directly from the `Catalog` with no need to traverse a list of
 results
-- Obtaining an iterator directly from the {{Catalog}} for the objects
+- Obtaining an iterator directly from the `Catalog` for the objects
 that match a query predicate.
 - Allows to specify and get the results sorted directly from the catalog
 
@@ -198,18 +198,18 @@ that match a query predicate.
 
 Performing a WMS GetCapabilities request when the number of layers is
 large enough (tested with 10.000 and 100.000) becomes quickly
-un-practicable as the {{Capabilities*1*3*0*Translator}} fetches the full
+un-practicable as the `Capabilities*1*3*0*Translator` fetches the full
 list of layers multiple times for some post processing:
- \# To filter the layer list based on the request’s {{NAMESPACE}}
+ \# To filter the layer list based on the request’s `NAMESPACE`
 parameter, if present;
  \# To calculate the layer list’s aggregated bounds;
  \# To build an in-memory layer tree in order to nest layers based on
-the {{LayerInfo}}’s wms “path” attribute;
+the `LayerInfo`’s wms “path” attribute;
 
 This makes for a capabilities request to potentially make GeoServer go
 out of memory, at least for the cases where the catalog storage is off
 heap; although the creation of a separate list of LayerInfo when there’s
-a namespace filter, and the creation of the in-memory {{LayerTree}}
+a namespace filter, and the creation of the in-memory `LayerTree`
 object holding all layers can also lead to problems even if the catalog
 is fully in memory.
 
@@ -219,7 +219,7 @@ almost any client (but perhaps a crawler), such an operation should not
 bring GeoServer down nonetheless.
 
 Now, a possible solution seems not to be completely tied to a better (or
-streaming) {{Catalog}} API, but also to improving the logic of the
+streaming) `Catalog` API, but also to improving the logic of the
 GetCapabilities translator itself:
 
 \# The namespace filter should be passed back to the catalog backend, so
@@ -236,11 +236,11 @@ layers to a temporary resource while at the same time building the
 aggregated bounds;
  \#\# Cache the results of the whole operation some place in order to
 return the cached document as long as some change indicator, such as the
-{{updateSequence}} has not changed. Although some thought should be put
+`updateSequence` has not changed. Although some thought should be put
 into this to account for the cases where the configuration changes at
 GeoServer’s back, such as a third process modifying the backend storage
 directly (could be even another GeoServer in a load-balanced set up,
-real clustering should take care of a shared {{updateSequence}}). But
+real clustering should take care of a shared `updateSequence`). But
 this may become even more complex as we’d need to take
 authentication/authorization into account. If at all, caching for the
 anonymous user would perhaps bring the higher benefit at the lower cost.

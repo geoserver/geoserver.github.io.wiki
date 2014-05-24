@@ -45,12 +45,12 @@ meant to signify administrative access privileges.
 
 The “admin” access mode is the highest level of access, and implies
 read/write, the same way write access implies read access. Admin access
-rules are specified in {{layers.properties}}. For example:
+rules are specified in `layers.properties`. For example:
 
     topp.*.a=ROLE_TOPP_ADMIN,ROLE_ADMINISTRATOR
 
-The above would grant administrative access to the {{topp}} workspace to
-any user granted the {{ROLE*TOPP*ADMIN}} role, and to the full
+The above would grant administrative access to the `topp` workspace to
+any user granted the `ROLE*TOPP*ADMIN` role, and to the full
 administrator.
 
 {note}
@@ -66,7 +66,7 @@ services, and not to administrative scenarios such as access via the web
 app or via the REST config api. In order to determine how security rules
 should be applied GeoServer must be able to tell if a request is an
 administrative one, or a “normal” service request. To do this we
-introduce a thread local variable named {{AdminRequest}} that is used to
+introduce a thread local variable named `AdminRequest` that is used to
 flag the current request as an administrative one.
 
 The class is a simple one:
@@ -146,9 +146,9 @@ In the wicket web ui components such as menu items and pages are
 protected by an authorizer that allow for access control to the
 component based on the current authenticated user. Most pages use the
 “admin” component authorizer, meaning that the component is accessible
-to a user with the role {{ROLE\_ADMINISTRATOR}}.
+to a user with the role `ROLE\_ADMINISTRATOR`.
 
-A new type of {{ComponentAuthorizer}} is added that simply checks if the
+A new type of `ComponentAuthorizer` is added that simply checks if the
 user authenticated.
 
     /**
@@ -163,7 +163,7 @@ user authenticated.
     }
 
 For convenience an instance of the authorizer is made available as a
-static constant on the {{ComponentAuthorizer}} itself.
+static constant on the `ComponentAuthorizer` itself.
 
     public interface ComponentAuthorizer extends Serializable {
 
@@ -211,7 +211,7 @@ the authenticated component authorizer. For example:
 
 With that a non administrative user sees a limited view of the catalog
 based on the rules allowing/disallowing admin accesss in
-{{layers.properties}}.
+`layers.properties`.
 
 Feedback
 --------
@@ -231,7 +231,7 @@ Backwards Compatibility
 -----------------------
 
 In terms of configuration format work is backward compatible but changes
-the format of {{layers.properties}}. However going back to an older data
+the format of `layers.properties`. However going back to an older data
 directory those rules that use an admin access mode should simply be
 ignored, so this should be forward compatible as well.
 

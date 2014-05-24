@@ -5,14 +5,14 @@ Summary
 -------
 
 In essence, the proposal lays down to a **two method addition** to the
-{{Catalog}} interface: one to obtain the **count** and another one to
-obtain a **stream** of {{Catalog}} configuration objects, both allowing
+`Catalog` interface: one to obtain the **count** and another one to
+obtain a **stream** of `Catalog` configuration objects, both allowing
 to specify a **filtering criteria** through an OGC Filter predicate, as
 well as the ability to do **paging** and **sorting**.
 
 \# [Iterable or
 Iterator](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#iterable_or_iterator)
-: Use {{java.util.Iterator}} instead of {{java.lang.Iterable}} as query
+: Use `java.util.Iterator` instead of `java.lang.Iterable` as query
 return type. It is better suited to represent a single stream of
 contents and helps keep the API changes to a minimum.
 \#
@@ -26,7 +26,7 @@ contents and helps keep the API changes to a minimum.
 
 \# [Full Text
 Search](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#GSIP69-APIProposal-FullTextSearch)
-: Use a special property named {{AnyText}} to indicate a query predicate
+: Use a special property named `AnyText` to indicate a query predicate
 is to be performed against all text properties of a given object type.
 The concept and approach is taken from the OGC CSW specification.
 \# [OGC
@@ -35,8 +35,8 @@ Filter](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#GSIP69-APIPropo
 catalog subsystem’s query model.
 \# [Predicates utility factory
 methods](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#GSIP69-APIProposal-predicates)
-: Static factory methods utility to build well known types of {{Filter}}
-instances, that {{Catalog}} backends can easily identify and translate
+: Static factory methods utility to build well known types of `Filter`
+instances, that `Catalog` backends can easily identify and translate
 to their native query language, and provide a convenient way of creating
 the most common filters through static imports.
 
@@ -64,9 +64,9 @@ the most common filters through static imports.
 
 \# [Catalog
 Extensions](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#GSIP69-APIProposal-catalog)
-: augment the {{Catalog}} interface with the following four methods, two
+: augment the `Catalog` interface with the following four methods, two
 of which are pure convenience ones, to enable counting the number, and
-obtaining a stream of {{Catalog}} objects for a given query predicate,
+obtaining a stream of `Catalog` objects for a given query predicate,
 and to enable paged queries.
 
     public interface Catalog {
@@ -96,7 +96,7 @@ and to enable paged queries.
 
 \# [CatalogFacade
 Extensions](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#GSIP69-APIProposal-catalogfacade)
-: augment the {{CatalogFacade}} interface with three methods in order to
+: augment the `CatalogFacade` interface with three methods in order to
 cope up with the three main interface use cases in a generic way: a) get
 a single object, b) get a filtered and possibly paged list of objects,
 and c) compute the number of objects that satisfy a query criteria.
@@ -122,40 +122,40 @@ Proposed API additions
 
 In order to gracefully scale to hundreds of thousands of catalog
 resources, we need to facilitate streaming. Both the
-{{java.util.Iterator}} and {{java.lang.Iterable}} interfaces are well
+`java.util.Iterator` and `java.lang.Iterable` interfaces are well
 suited to streaming idioms at the code level. Although it is practical
-to use the Java enhanced for loop with {{Iterable}} objects, the extra
-burden in using {{Iterator.hasNext ()}} and {{Iterator.next ()}} is very
+to use the Java enhanced for loop with `Iterable` objects, the extra
+burden in using `Iterator.hasNext ()` and `Iterator.next ()` is very
 small.
-We’ll chose to return an {{Iterator}} for the {{Catalog}} query results,
+We’ll chose to return an `Iterator` for the `Catalog` query results,
 since it better represents a single *stream* of contents, and it’ll make
 things easier to work with and implement due to:
-- The {{Iterable}} interface represents an unbounded collection of
-objects to which an {{Iterator}} over its contents can be requested
+- The `Iterable` interface represents an unbounded collection of
+objects to which an `Iterator` over its contents can be requested
 multiple times. As we’ll be returning the results of a specific query,
-returning {{Iterable}} would mean an extra burden for implementors if
-results are to be streamed, as somehow the returned {{Iterable}} should
+returning `Iterable` would mean an extra burden for implementors if
+results are to be streamed, as somehow the returned `Iterable` should
 contain state to perform the originating query every time an
-{{Iterator}} is requested. {{Iterable}} also assumes it is cheap to
-request a new {{Iterator}}, while keeping our query return type as
-{{Iterator}} makes the API more clear in that you’re performing a
+`Iterator` is requested. `Iterable` also assumes it is cheap to
+request a new `Iterator`, while keeping our query return type as
+`Iterator` makes the API more clear in that you’re performing a
 potentially expensive query *and* that it could fail. 
-- As we’ll use a specific subclass of {{Iterator}} - as we’ll see in the
-next section - returning {{Iterable}} would also mean we need to return
-an extra specialization of the {{Iterable}} with it’s {{iterator ()}}
+- As we’ll use a specific subclass of `Iterator` - as we’ll see in the
+next section - returning `Iterable` would also mean we need to return
+an extra specialization of the `Iterable` with it’s `iterator ()`
 method type narrowed, adding unnecessary cluttering to the API.
 
 ### CloseableIterator
 
-Streaming comes at a cost: {{Catalog}} backends (i.e. {{CatalogFacade}}
+Streaming comes at a cost: `Catalog` backends (i.e. `CatalogFacade`
 implementations} might need to make some concessions to provide such a
 service, like keeping some sort of connection open to the actual storage
-system for the life time of the returned {{Iterator}}. Hence the
-introduction of the {{CloseableIterator extends Closeable, Iterator}}
+system for the life time of the returned `Iterator`. Hence the
+introduction of the `CloseableIterator extends Closeable, Iterator`
 interface serves (at least until Java 7 and its
-[{{AutoCloseable}}](http://docs.oracle.com/javase/7/docs/api/java/lang/AutoCloseable.html)
+[`AutoCloseable`](http://docs.oracle.com/javase/7/docs/api/java/lang/AutoCloseable.html)
 wonders are adopted as a minimum platform requirement) as a measure for
-the {{Catalog}} client code to be conscious those those resources may
+the `Catalog` client code to be conscious those those resources may
 need to be closed.
 
     package org.geoserver.platform;
@@ -189,13 +189,13 @@ such as title, abstract, SRS, etc.
 Another benefit of full text search support may come at the
 implementation side of the fence. The current approach at searching on
 the UI is so that the same criteria is applied to a short handful of
-attributes as an OR filter (e.g. {{name like ‘%some text%’ OR
+attributes as an OR filter (e.g. `name like ‘%some text%’ OR
 resource.store.workspace.name like ‘%some text%’ OR resource.store.name
-like ‘%some text%’}}), but it’s likely that an implementation can make a
-more efficient search with a shorter filter such as {{AnyText like
-‘%some text%’}}.
+like ‘%some text%’`), but it’s likely that an implementation can make a
+more efficient search with a shorter filter such as `AnyText like
+‘%some text%’`.
 Actually, that’s the approach (Filter API wise) adopted by the CSW
-specification: to use a special property name, named {{AnyText}}, that’s
+specification: to use a special property name, named `AnyText`, that’s
 not part of the object model, but serves as a placeholder for an OGC
 Filter to express that the criteria matches any textual property on the
 queried objects.
@@ -209,29 +209,29 @@ that work with them are already in place, such as filter simplifiers,
 encoders to SQL, splitters into back-end’s supported and unsupported
 bits, and so on.
 
-The one thing where {{Filter}} falls a bit short is in support for
+The one thing where `Filter` falls a bit short is in support for
 run-time defined criteria, such as through anonymous inner classes, for
 the cases where a needed criteria is too constrained to code logic that
 it can’t be expressed through the pre-existing and closed set of Filter
 interfaces, nor any of the available functions.
 
-Now, as {{org.opengis.filter.expression.Function}} is the only
+Now, as `org.opengis.filter.expression.Function` is the only
 “extension point” provided by the API, and creating a special function
 that registers itself through the SPI lookup mechanism would not only be
 a bit overkill, but would also bloat the list of available functions
 with domain specific ones, whilst they’re supposed to be generic, we’ve
-proposed a new {{Function}} subinterface to the GeoTools Filter API,
-namely {{InternalFunction}}, whose purpose is to instruct collaborators
+proposed a new `Function` subinterface to the GeoTools Filter API,
+namely `InternalFunction`, whose purpose is to instruct collaborators
 (such as the various types of visitors), that such a function deviates
 from the usual SPI lookup mechanism, and hence an attempt to create it
-through {{FilterFactory}} would fail.
+through `FilterFactory` would fail.
 
 #### Custom PropertyAccessor
 
-A custom {{PropertyAccessor}} is in place, specific to
-{{org.geoserver.catalog.\*Info}} objects, so that we can use the desired
+A custom `PropertyAccessor` is in place, specific to
+`org.geoserver.catalog.\*Info` objects, so that we can use the desired
 property name syntax at runtime and it works with both POJO properties
-as well as {{MetadataMap}} entries, and resolves nested collection
+as well as `MetadataMap` entries, and resolves nested collection
 properties properly.
 
     package org.geoserver.catalog.impl;
@@ -590,7 +590,7 @@ properties properly.
          * {@code prop3} are list or array properties, {@code M} is the index of the
          * {@code prop2} element to retrieve from {@code prop1}, and {@code N} is
          * the index of array or list property {@code prop3} to retrieve. Indexed
-         * access to {{java.util.Set}} properties is <b>not</b> supported.
+         * access to `java.util.Set` properties is <b>not</b> supported.
          * <p>
          * Evaluation of nested properties for <b>any</b> member of a collection
          * property (including Array, List, and Set properties) is supported through
@@ -749,8 +749,8 @@ properties properly.
 
 ### Catalog Extensions
 
-The {{Catalog}} interface is augmented with two methods in order to
-enable counting the number, and obtaining a stream of {{Catalog}}
+The `Catalog` interface is augmented with two methods in order to
+enable counting the number, and obtaining a stream of `Catalog`
 objects for a given query predicate, as well as to enable paged queries.
 
     @ParametersAreNonnullByDefault
@@ -917,7 +917,7 @@ objects for a given query predicate, as well as to enable paged queries.
 
 ### CatalogFacade
 
-The {{CatalogFacade}} interface is augmented by the following three
+The `CatalogFacade` interface is augmented by the following three
 methods in order to cope up with the three main interface use cases in a
 generic way: a) get a single object, b) get a filtered and possibly
 paged list of objects, and c) compute the number of objects that satisfy

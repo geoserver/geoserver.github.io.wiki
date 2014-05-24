@@ -38,7 +38,7 @@ workspaces, stores, layers, etc.
 
 Regardless of the Catalog’s backend ability to scale up, GeoServer
 itself doesn’t gracefully scale as the number of config objects in the
-catalog increases, since given the way the current {{Catalog}} API is
+catalog increases, since given the way the current `Catalog` API is
 designed, assumptions are made that full scans and defensive copies of
 lists of catalog resources are cheap both in processing time and memory
 consumption.
@@ -52,7 +52,7 @@ Scope
 
 ### In Scope
 
-Given a relatively large number of {{Catalog}} configuration objects:
+Given a relatively large number of `Catalog` configuration objects:
 
 - Identify [some exemplary use cases|\#use\_cases] that result in
 scalability/performance bottle necks throughout the GeoServer code
@@ -63,7 +63,7 @@ satisfactorily solve the problems described in the use cases;
 requirements;
 - To **validate the API design** by providing more than one [concrete
 backend implementation|\#api\_validation], and to upgrade the
-{{Catalog}} client code from the exemplary use cases.
+`Catalog` client code from the exemplary use cases.
 - To provide [general guidelines|\#adoption\_guidelines] on how and when
 to progressively adopt the new API methods.
 
@@ -71,7 +71,7 @@ to progressively adopt the new API methods.
 
 - It is not in this proposal’s scope to allow applications outside
 GeoServer to directly edit the backend’s (RDBMS or other) configuration
-objects. {{CatalogFacade}} and {{GeoServerFacade}} implementations are
+objects. `CatalogFacade` and `GeoServerFacade` implementations are
 free to use whatever storage format and mechanisms they see fit. That
 said, this proposal also doesn’t forbid Catalog/Config backend
 implementations to allow for applications outside GeoServer to directly
@@ -88,14 +88,14 @@ Requirements
 ------------
 
 In attention to the above use cases, the following list of high level
-requirements and QA goals shall be met by {{Catalog}} API change
+requirements and QA goals shall be met by `Catalog` API change
 proposal:
 
 1.  **Filtering**: Shall allow for filtering of catalog objects through
     arbitrary query criteria;
 2.  **Streaming**: Shall allow for a streamed approach to catalog
     objects retrieval;
-3.  **Paging**: Shall allow for paged queries. {{Catalog}} backends
+3.  **Paging**: Shall allow for paged queries. `Catalog` backends
     shall provide a consistent “natural order” of resources. Doesn’t
     need to be based on id or any other prescribed property.
 4.  **Leverage query engines**: Shall allow to move any in-process
@@ -123,10 +123,10 @@ Proposal] page for further detail.
 API Validation
 --------------
 
-In this section two ways of validating the {{Catalog}} API extension
+In this section two ways of validating the `Catalog` API extension
 from this proposal is presented. First, we’ll migrate the code from the
 use cases to the new API to verify its usability and correctness. Then
-we’ll provide a couple {{Catalog}} back end implementations to verify
+we’ll provide a couple `Catalog` back end implementations to verify
 its implementability and effectiveness.
 
 ### Migration of identified sample offending code
@@ -156,13 +156,13 @@ XStream persistence code for both the on-disk and database back ends.
 API Adoption Guidelines
 -----------------------
 
-\# If you need to get a count of Catalog objects, use the {{count}}
-method instead of {{getXXX ().size ()}}:
+\# If you need to get a count of Catalog objects, use the `count`
+method instead of `getXXX ().size ()`:
 
      int allLayers = catalog.count(LayerInfo.class, Predicates.acceptAll());
      int workspaceLayers = catalog.count(LayerInfo.class, Predicates.equal("resource.workspace.id", workspaceId);
 
-\# If only a subset of objects is needed, consider using a {{Filter}}
+\# If only a subset of objects is needed, consider using a `Filter`
 instead of in-process filtering:
 
      //BAD:

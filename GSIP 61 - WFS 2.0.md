@@ -142,7 +142,7 @@ may be carried out.
 ### Paging
 
 WFS 2.0 adds the ability to page results of a GetFeature request via the
-{{startIndex}} and {{maxFeatures}} parameters. The WFS specification
+`startIndex` and `maxFeatures` parameters. The WFS specification
 actually implies that a service must maintain consistent paging results
 in the light of transactions, but such a restriction is very difficult
 to implement and implies that the server be able to store large results
@@ -190,7 +190,7 @@ are 4 new operations that come to manage stored queries:
 3.  CreateStoredQuery
 4.  DropStoredQuery
 
-As an example, consider the following {{CreateStoredQuery}} request:
+As an example, consider the following `CreateStoredQuery` request:
 
     <wfs:CreateStoredQuery>
      <wfs:StoredQueryDefinition id='myStoredBBOXQuery'>
@@ -263,7 +263,7 @@ a SOAP envelope. An example request would be:
 
 When the dispatcher recognizes the SOAP request it does the following
 
-\# Set a flag on the {{Request}} object:
+\# Set a flag on the `Request` object:
 
     class Request {
         ...
@@ -303,7 +303,7 @@ However if another content type such as an image is returned then the
 dispatcher needs more information to proceed. For example, WFS 2.0
 mandates that a SOAP encoded DescribeFeatureType response be the xml
 schema for the feature type be encoded in base64. For cases such as
-these an additional interface named {{SOAPAwareResponse}} is implemented
+these an additional interface named `SOAPAwareResponse` is implemented
 the Response object.
 
     public interface SOAPAwareResponse {

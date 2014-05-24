@@ -5,8 +5,8 @@ Overview
 --------
 
 Run a deprecation cycle to save about **63** superfluous methods from
-{{CatalogFacade}} by making it more generic, and optionally remove the
-**8** dettach methods from {{Catalog}}. Depends on [GSIP 69|GSIP 69 -
+`CatalogFacade` by making it more generic, and optionally remove the
+**8** dettach methods from `Catalog`. Depends on [GSIP 69|GSIP 69 -
 Catalog scalability enhancements].
 
 #### Proposed By
@@ -31,10 +31,10 @@ Explain in decent detail why you are putting forth the proposal.
 Proposal
 --------
 
-The following proposal aims to reduce the {{CatalogFacade}} API, as long
+The following proposal aims to reduce the `CatalogFacade` API, as long
 as reducing the number of methods in an interface is considered a good
 thing.
-Plan is to apply the following {{CatalogFacade}} API changes and through
+Plan is to apply the following `CatalogFacade` API changes and through
 a one release deprecation cycle applying the proposed method removal.
 
 Method Math: total methods added: 7 (2 to CatalogInfo, 5 to
@@ -44,33 +44,33 @@ with.
 
 ### API reduction by generifying CRUD methods:
 
-Currently, the {{CatalogFacade}} interface matches almost 1 - 1 the
-{{Catalog}} interface in terms of “CRUD” (Create, Read, Update, Delete)
+Currently, the `CatalogFacade` interface matches almost 1 - 1 the
+`Catalog` interface in terms of “CRUD” (Create, Read, Update, Delete)
 methods:
-\* 8 {{add (XInfo)}} methods could be synthesized into a single {{add
-(CatalogInfo)}}
-\* 8 {{remove (XInfo)}} methods could be synthesized into a single
-{{remove (CatalogInfo)}}
-\* 8 {{save (XInfo)}} methods could be synthesized into a single {{save
-(CatalogInfo)}}
+\* 8 `add (XInfo)` methods could be synthesized into a single `add
+(CatalogInfo)`
+\* 8 `remove (XInfo)` methods could be synthesized into a single
+`remove (CatalogInfo)`
+\* 8 `save (XInfo)` methods could be synthesized into a single `save
+(CatalogInfo)`
 \* 18 query methods that return a single result could be reduced to the
-new {{<T extends CatalogInfo> get (Class<T> type, Predicate<T> filter)}}
+new `<T extends CatalogInfo> get (Class<T> type, Predicate<T> filter)`
 method. This includes:
 **\* All the } methods;
-**\* All the {{getXByName (String name)}} methods;
+**\* All the `getXByName (String name)` methods;
 **\* Others like }, };
-** 13 query methods that return a {{List}} of catalog info objects could
-be reduced to the new {{<T extends CatalogInfo> Iterator<T> list
-(Class<T> of, Predicate<T> filter, Integer offset, Integer count)}}
+** 13 query methods that return a `List` of catalog info objects could
+be reduced to the new `<T extends CatalogInfo> Iterator<T> list
+(Class<T> of, Predicate<T> filter, Integer offset, Integer count)`
 method.
 
-This would reduce the {{CatalogFacade}} interface by **50** methods,
+This would reduce the `CatalogFacade` interface by **50** methods,
 making it more compact and scaling to the possible introduction of new
-{{CatalogInfo}} objects in the future without the need to expand the
-{{CatalogFacade}} interface for the general add/save/remove and query
+`CatalogInfo` objects in the future without the need to expand the
+`CatalogFacade` interface for the general add/save/remove and query
 methods.
 
-So, being a lower level API than {{Catalog}}, it would be good to
+So, being a lower level API than `Catalog`, it would be good to
 *reduce* its API (i.e. going through a deprecation cycle) to the most
 basic and compact:
 
@@ -112,7 +112,7 @@ basic and compact:
         WorkspaceInfo getDefaultWorkspace();
     }
 
-{{CatalogFacade}} client code would need to be updated as follows:
+`CatalogFacade` client code would need to be updated as follows:
 
     import static org.geoserver.catalog.Predicates.*;
     class CatalogImpl{
@@ -249,11 +249,11 @@ basic and compact:
         // and so forth
     }
 
-### Get Rid of {{CatalogFacade.dettach (\*Info)}} methods:
+### Get Rid of `CatalogFacade.dettach (\*Info)` methods:
 
-It +*seems to me*+ that the {{CatalogFacade.dettach
+It +*seems to me*+ that the `CatalogFacade.dettach
 (LayerGroupInfo|LayerInfo|MapInfo|NamespaceInfo|WorkSpaceInfo|? extends
-StoreInfo|? extends ResourceInfo)}} family of methods were added in
+StoreInfo|? extends ResourceInfo)` family of methods were added in
 order to enable the [*Hibernate based dbconfig module*|DBConfig Module]
 to “dettach” a catalog object from the underlying storage mechanism so
 that it can be used when no Hibernate session is around for the current
@@ -261,7 +261,7 @@ thread.
 
 I’ve only seen this used on Wicket UI detachable models, and IMHO makes
 programming against the API more painful and error prone, as in my
-understanding, {{dettach ()}} should be called by any {{Catalog}} client
+understanding, `dettach ()` should be called by any `Catalog` client
 code that doesn’t fit on the Hibernate’s “session-per-request”
 implementation pattern (to mind come WPS async processes and GWC tile
 requests, or any other piece of code that is not triggered by the same
@@ -269,8 +269,8 @@ thread than an origin HTTP request?).
 
 So, if this reasoning is correct, and the dbconfig module is to be kept
 around, perhaps a different approach could be taken by it in order to
-both scale well and deliver dettached objects, so that the {{Catalog}}
-and {{CatalogFacade}} {{dettach (…)}} methods are no longer needed.
+both scale well and deliver dettached objects, so that the `Catalog`
+and `CatalogFacade` `dettach (…)` methods are no longer needed.
 
 Such an approach could possibly be to query for the list of object ids
 to return, then then returning a decorating/transforming list that

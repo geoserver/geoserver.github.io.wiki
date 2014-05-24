@@ -148,7 +148,7 @@ causes the LoggingStartupContextListener to begin redirection of all
 “org.geotools” “org.geoserver” and “org.vfny.geoserver” log streams to
 commons logging as soon as the geoserver context is loaded.
 
-This ContextLoaderListener is specified in the {{web.xml}} file of a web
+This ContextLoaderListener is specified in the `web.xml` file of a web
 application. ( This is the same way the spring context is loaded and
 initialized ):
 {code:title=web.xml}
@@ -170,8 +170,8 @@ initialized ):
 </web-app>
 
 <pre>
-A complete implementation of the {{LoggingStartupContextListener}} would
-also involve an implementation of {{contextDestroyed}} which would
+A complete implementation of the `LoggingStartupContextListener` would
+also involve an implementation of `contextDestroyed` which would
 persist out the logging configuration.
 
 See the initial implementation of

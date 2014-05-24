@@ -97,8 +97,8 @@ assume SLD 1.0. Changing this will require the following changes.
 The GetMap operation allows a user to specify a style directly via the
 SLD and SLD*BODY parameters. The SLD*VERSION parameter has been added
 which allows the user to specify which version of SLD is being used.
-Also the SLD schema requires the root {{StyledLayerDescriptor}} element
-to specify the version with a {{version}} attribute.
+Also the SLD schema requires the root `StyledLayerDescriptor` element
+to specify the version with a `version` attribute.
 
 The approach is to change the GetMap operation to recognize the version
 of SLD being specified and use the appropriate parser. In cases where
@@ -113,7 +113,7 @@ operation being requested.
 The OWS dispatching framework already supports the notion of choosing
 the appropriate parser / xml reader depending on the content of a POST
 request. So supporting GetMap POST for WMS 1.3/SLD 1.1 will involve
-implementing a new {{GetMapXmlRequestReader}}.
+implementing a new `GetMapXmlRequestReader`.
 
 #### PutStyles/GetStyles
 
@@ -125,7 +125,7 @@ content specified by the client.
 
 The current StyleInfo configuration object also assumes the underlying
 style is encoded as SLD 1.0. In order to support multiple SLD versions a
-new property, {{sldVersion}} must be added to the interface.
+new property, `sldVersion` must be added to the interface.
 
     interface StyleInfo {
 
@@ -137,7 +137,7 @@ new property, {{sldVersion}} must be added to the interface.
     }
 
 This attribute will be used by all code (currently living the
-{{ResourcePool}} class) do determine which SLD parser/encoder to invoke
+`ResourcePool` class) do determine which SLD parser/encoder to invoke
 when attempting to serialize/deserialize a style object.
 
 ### Parsing/Encoding Multiple SLD Versions
@@ -157,7 +157,7 @@ capability.
 
 The approach is to add a new extension point that allows plugins to
 contribute to the capabilities document. The extension point is called
-{{ExtendedCapabilitiesProvider}}. The current interface can be found
+`ExtendedCapabilitiesProvider`. The current interface can be found
 [here|https://github.com/jdeolive/geoserver/blob/wms13/wms/src/main/java/org/geoserver/wms/ExtendedCapabilitiesProvider.java].
 
 ### CITE Compliance

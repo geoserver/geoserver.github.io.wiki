@@ -41,7 +41,7 @@ adding a (simple) new user interface component usually boils down to :
 
 -   adding 1 jsp
 -   adding 2 java classes (1 form, 1 action)
--   editing the {{sruts-config.xml}} file
+-   editing the `sruts-config.xml` file
 
 Quite a bit of work when all you want to do is add a simple form.
 
@@ -94,10 +94,10 @@ The following class diagram illustrates the major classes of the web application
 #### GeoServerApplication
 
 In any Wicket application a subclass of
-{{org.apache.wicket.Application}}. It is the central class for the
-application. {{SpringWebApplication}} is a subclass of {{Application}}
+`org.apache.wicket.Application`. It is the central class for the
+application. `SpringWebApplication` is a subclass of `Application`
 designed specifically for Spring applications. It provides access to the
-Spring {{ApplicationContext}} making it available for all the components
+Spring `ApplicationContext` making it available for all the components
 in the web application.
 
     class GeoServerApplication extends SpringWebApplication {
@@ -133,7 +133,7 @@ in the web application.
     }
 
 The class is quite basic. It provides the home page for the application,
-{{GeoServerHomePage}}, and a few of the major GeoServer components like
+`GeoServerHomePage`, and a few of the major GeoServer components like
 the configuration, the catalog, and the resource loader.
 
 #### GeoServerHomePage
@@ -151,7 +151,7 @@ The home page of the application which contains:
       ...
     }
 
-\(i) Note that this page does not extend from {{GeoServerBasePage}}.
+\(i) Note that this page does not extend from `GeoServerBasePage`.
 
 #### GeoServerBasePage
 
@@ -214,7 +214,7 @@ page or some other container is “building itself” it delegates out to
 the Spring context to load meta data about “child components” of which
 it is composed. This is best explained with an example.
 
-Consider the home page of the application, {{GeoServerHomePage}}. This
+Consider the home page of the application, `GeoServerHomePage`. This
 page provides a list of links to the main pages of the application.
 Producing a static list of these pages would look like the following:
 
@@ -230,7 +230,7 @@ Producing a static list of these pages would look like the following:
 
 Now lets assume for the moment that instead of hard coding this list of
 links we want to instead make it extensible. To do this we first come up
-with an interface called {{MainPageInfo}} which will contain information
+with an interface called `MainPageInfo` which will contain information
 or metadata about a main page in the application:
 
     class MainPageInfo {
@@ -263,7 +263,7 @@ or metadata about a main page in the application:
     }
 
 Now instead of manually creating each link we delegate to the
-{{MapPageInfo}} extension point:
+`MapPageInfo` extension point:
 
     //constructor
     public GeoServerHomePage() {
@@ -305,7 +305,7 @@ Consider the following class diagram:
 )ext.png!
 
 To define a page extension point we create a subclass of
-{{WebPageInfo}}:
+`WebPageInfo`:
 
     class MainPageInfo extends WebPageInfo<GeoServerBasePage> {
 

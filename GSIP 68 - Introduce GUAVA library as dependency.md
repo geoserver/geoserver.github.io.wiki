@@ -94,9 +94,9 @@ utilities in GeoServer, and focus only on the bits that I got to use so
 far.
 
 #### Caches.
- We use a lot of caches. Specially in core classes like {{CatalogImpl}} and {{ResourcePool}}.
- Some are plain {{HashMap}}, some others are custom crafted specializations of {{SoftValueHashMap}} . Some need to do additional clean up when a resource is evicted from the cache.
- So in {{ResourcePool}} we have all these cases. Replacing those HashMaps and custom classes by Guava {{Cache}} makes for doing more with less code:
+ We use a lot of caches. Specially in core classes like `CatalogImpl` and `ResourcePool`.
+ Some are plain `HashMap`, some others are custom crafted specializations of `SoftValueHashMap` . Some need to do additional clean up when a resource is evicted from the cache.
+ So in `ResourcePool` we have all these cases. Replacing those HashMaps and custom classes by Guava `Cache` makes for doing more with less code:
  - Set cache capacity bound;
  - Entry expiration based on last access time or last read time;
  - Ability to use weak keys and/or soft value references
@@ -167,7 +167,7 @@ instead of
 
 Here’s a [complete
 patch|[https://github.com/groldan/geoserver/commit/b66df1c84ffd43846c12432255617cbdb3d85816\#diff-1](https://github.com/groldan/geoserver/commit/b66df1c84ffd43846c12432255617cbdb3d85816#diff-1)]
-for using guava {{Cache}} in {{ResourcePool}}, and the [clean
+for using guava `Cache` in `ResourcePool`, and the [clean
 version|[https://github.com/groldan/geoserver/blob/guava\_resourcepool/src/main/src/main/java/org/geoserver/catalog/ResourcePool.java\#L159](https://github.com/groldan/geoserver/blob/guava_resourcepool/src/main/src/main/java/org/geoserver/catalog/ResourcePool.java#L159)]
 of it.
 

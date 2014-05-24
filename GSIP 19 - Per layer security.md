@@ -64,8 +64,8 @@ Rules:
 \* Each entry must have a unique combination of namespace, layer, and
 permission values.
 \* If a permission at the global level is not specified, global
-permissions are assumed to allow read/write access, i.e. {{**.**.r=\\\*
-and/or **.**.w=\\**}}
+permissions are assumed to allow read/write access, i.e. `**.**.r=\\\*
+and/or **.**.w=\\**`
 ** If a permission for a namespace is not specified, it inherits
 permissions from the global specification.
 \* If a permission for a layer is not specified, it inherits permissions
@@ -171,7 +171,7 @@ Proposal, implementation
 The current security integration uses an Acegi based filter to perform
 authentication, Acegi then puts the result of the authentication in a
 ThreadLocal variable that can be accessed using
-{{SecurityContextHolder.getContext ().getAuthentication ()}}. This is
+`SecurityContextHolder.getContext ().getAuthentication ()`. This is
 already leveraged by the dispatcher, that performs the necessary service
 level checks.
 
@@ -202,7 +202,7 @@ GeoServer 1.6.0\\+ sports service level security as described in the
 [user guide](http://geoserver.org/display/GEOSDOC/2.5) Security
 subsystem .
 The data level security builds on top of it, reusing user and role
-definitions found in {{$GEOSERVER*DATA*DIR/security/users.properties}}.
+definitions found in `$GEOSERVER*DATA*DIR/security/users.properties`.
 Each request will be subject to both security checks, according to the
 following workflow:
 \* the user gets authenticated using Acegi integration (at the moment,

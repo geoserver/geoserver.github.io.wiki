@@ -46,7 +46,7 @@ Proposal
 
 #### StyleInfo
 
-Workspace property added to {{StyleInfo}}.
+Workspace property added to `StyleInfo`.
 
         /**
          * The workspace the style is part of, or <code>null</code> if the style is global.
@@ -60,7 +60,7 @@ Workspace property added to {{StyleInfo}}.
 
 #### LayerGroupInfo
 
-Workspace property added to {{LayerGroupInfo}}.
+Workspace property added to `LayerGroupInfo`.
 
         /**
          * The workspace the layer group is part of, or <code>null</code> if the layer group is global.
@@ -74,7 +74,7 @@ Workspace property added to {{LayerGroupInfo}}.
 
 #### StyleAccessLimits
 
-New subclass of {{AccessLimits}} for styles.
+New subclass of `AccessLimits` for styles.
 
     /**
      * Access limits to a style.
@@ -88,7 +88,7 @@ New subclass of {{AccessLimits}} for styles.
 
 #### LayerGroupAccessLimits
 
-New subclass of {{AccessLimits}} for layer groups.
+New subclass of `AccessLimits` for layer groups.
 
     /**
      * Access limits to a layer group.
@@ -104,7 +104,7 @@ New subclass of {{AccessLimits}} for layer groups.
 
 #### ResourceAccessManager
 
-Two methods added to the {{ResourceAccessManager}} for the two new
+Two methods added to the `ResourceAccessManager` for the two new
 access limits classes.
 
         /**
@@ -119,10 +119,10 @@ access limits classes.
 
 ### Global vs Local
 
-The workspace property added to {{StyleInfo}} and {{LayerGroupInfo}} is
+The workspace property added to `StyleInfo` and `LayerGroupInfo` is
 allowed to be {
 
-    } This is unlike stores which must be contained within a workspace. A {{null}} workspace specifies that the style / layer group is global, and is "inherited" all workspaces. This is more clearly explained with an example.
+    } This is unlike stores which must be contained within a workspace. A `null` workspace specifies that the style / layer group is global, and is "inherited" all workspaces. This is more clearly explained with an example.
 
     Consider two workspaces, "foo" and "bar". And 3 styles "point", "line", and "poly":
 
@@ -130,9 +130,9 @@ allowed to be {
     * "line" references the "foo" workspace
     * "poly" references the "bar" workspace
 
-    Now consider a *global* WMS GetCapabilities request, {{/geoserver/wms?request=GetCapabilities}}. Global services request contain only global entities, so the resulting document would contain only the "point" style.
+    Now consider a *global* WMS GetCapabilities request, `/geoserver/wms?request=GetCapabilities`. Global services request contain only global entities, so the resulting document would contain only the "point" style.
 
-    Considering the request against the virtual "foo" endpoint, {{/geoserver/foo.wms?request=GetCapabilities}} would result in all the global styles, plus the ones local to foo, which includes "point", and "line". 
+    Considering the request against the virtual "foo" endpoint, `/geoserver/foo.wms?request=GetCapabilities` would result in all the global styles, plus the ones local to foo, which includes "point", and "line". 
 
     Similarly the request against the "bar" endpoint would contain the styles "point" and "poly".
 

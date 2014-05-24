@@ -106,11 +106,11 @@ needed to run cite testing and releasing at their fingertips.
 
 Second step is to modify the maven config plugin to copy the data
 directory from an arbitrary disk location, with two parameters:
-\* the {{configurationsDir}}, pointing at the root of all data directory
+\* the `configurationsDir`, pointing at the root of all data directory
 configuration
-\* the {{configId}}, pointing at the chosen configuration
+\* the `configId`, pointing at the chosen configuration
 
-The {{configurationsDir}} should be set by the developer as an
+The `configurationsDir` should be set by the developer as an
 environment variable once for all, allowing the mvn install to behave
 just like now.
 

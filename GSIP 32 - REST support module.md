@@ -38,8 +38,8 @@ trend not just in the geo world, but in the IT world itself.
 Proposal
 --------
 
-The proposal is simply to upgrade the {{rest}} module from community to
-core. The new module will serve a similar purpose as the {{ows}} module,
+The proposal is simply to upgrade the `rest` module from community to
+core. The new module will serve a similar purpose as the `ows` module,
 except it is intended for RESTful services rather than OGC services.
 
 The module meets all the requirements for an upgrade. The module meets

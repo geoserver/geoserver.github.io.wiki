@@ -40,27 +40,27 @@ following describes the patch changes in some details.
 
 ### Catalog level
 
-The catalog sees two new {{CatalogInfo}} subclasses, {{WMSStoreInfo}}
-and {{WMSLayerInfo}}.
+The catalog sees two new `CatalogInfo` subclasses, `WMSStoreInfo`
+and `WMSLayerInfo`.
 
-{{WMSStoreInfo}}, a {{StoreInfo}} subinterface, describes a WMS server
+`WMSStoreInfo`, a `StoreInfo` subinterface, describes a WMS server
 connection such as the capabilities link, and could contain other
 information such as authentication credentials and http timeout.
 
-{{WMSLayerInfo}}, which extends {{ResourceInfo}} contains the layer name
+`WMSLayerInfo`, which extends `ResourceInfo` contains the layer name
 and eventually will be be place to host the cascaded named style list as
 well as cascading image format and other eventual vendor parameter to be
 used during the cascading.
 
-The {{ResourcePool}} has been modified to cache the {{WebMapServer}}
+The `ResourcePool` has been modified to cache the `WebMapServer`
 object used during the cascading operations so that the capabilities
 request gets cached as a result.
 
 The persistence subsystem (XStream, loader and persister) have been
 modified to store the new objects following the same conventions as the
 other stores and resources, the main difference being that the store is
-described in a {{wmssstore.xml}} file whilst the the cascaded WMS layer
-is described in a {{wmslayer.xml}} file.
+described in a `wmssstore.xml` file whilst the the cascaded WMS layer
+is described in a `wmslayer.xml` file.
 
 Example XML file contents for WMS stores:
 
@@ -123,9 +123,9 @@ Example XML file contents for WMS stores:
 
     </wmsLayer>
 
-The {{CatalogBuilder}} has been extended to deal with the new objects,
+The `CatalogBuilder` has been extended to deal with the new objects,
 as a bonus the builder feeds all metadata coming from the WMS server
-capabilities document into the {{WMSLayerInfo}} ones.
+capabilities document into the `WMSLayerInfo` ones.
 
 ### User interface
 
@@ -153,7 +153,7 @@ capabilities document**
 ### WMS module
 
 Cascading has been implemented by using the GeoTools WMS client, and in
-particular the {{WMSMapLayer}} class, a {{MapLayer}} that makes most of
+particular the `WMSMapLayer` class, a `MapLayer` that makes most of
 the work making the renderer think it’s dealing with a coverage.
 
 Supported features:
@@ -163,7 +163,7 @@ the remote server should the SRS be included among the remote server
 supported list, otherwise the request is passed down in a supported SRS,
 adjusting the image ratio accordingly, and reprojecting client side
 - GetFeatureInfo cascading for servers that do support the
-{{application/vnd.ogc.gml}} feature info format. Works in both standard
+`application/vnd.ogc.gml` feature info format. Works in both standard
 and reprojected case.
 
 The following screenshot shows a topp:states layer cascaded from

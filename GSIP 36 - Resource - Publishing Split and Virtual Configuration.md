@@ -144,7 +144,7 @@ Wether these methods are actually needed is still under a bit of
 discussion.
 {note}
 
-After the {{MapInfo}} interface looks like how we want it, methods must
+After the `MapInfo` interface looks like how we want it, methods must
 be added to the Catalog to qualify layer lookups with a map. In other
 words, all getLayer…() methods need to be overloaded with methods that
 take MapInfo as a parameter.
@@ -217,7 +217,7 @@ Current the GeoServer interface looks like:
       Collection<ConfigurationListener> getListeners();
     }
 
-This step involves coming up with a new interface {{GeoServerProfile}}
+This step involves coming up with a new interface `GeoServerProfile`
 and copying many of the methods from GeoServer to it, namely:
 
 -   getGlobal ()
@@ -273,7 +273,7 @@ details).
       GeoServerProfile getActiveProfile();
     }
 
-The method {{getActiveProfile ()}} is defined as follows:
+The method `getActiveProfile ()` is defined as follows:
 
     public GeoServerProfile getActiveProfile() {
       if ( getLocalProfile() != null ) {
@@ -284,7 +284,7 @@ The method {{getActiveProfile ()}} is defined as follows:
     }
 
 Basically any client code (service code, ui code, etc…) should always
-call {{getActiveProfile ()}}.
+call `getActiveProfile ()`.
 
 ### UI Work
 
@@ -301,7 +301,7 @@ involves de-coupling services from resources directly and instead
 working from layers.
 
 The first part of this step is to move all metadata that currently lives
-on the {{ResourceInfo}} to the {{LayerInfo}} interface. This includes:
+on the `ResourceInfo` to the `LayerInfo` interface. This includes:
 
 -   ReferencedEnvelope boundingBox ();
 -   String getPrefixedName ();
@@ -405,7 +405,7 @@ secure catalog works.
         ...
     }
 
-The class {{ProfileCatalogView}} will be similar in nature. The two may
+The class `ProfileCatalogView` will be similar in nature. The two may
 share a common super class, but that is left as an implementation
 detail.
 
@@ -462,7 +462,7 @@ the org.geoserver.config.GeoServer singleton instance:
 
 Setting the local catalog for a request can be achieved a number of
 ways. The most direct would be 
-via a servlet {{Filter}}. The following is a simplified example:
+via a servlet `Filter`. The following is a simplified example:
 
     class CatalogViewFilter implements Filter {
 
@@ -494,7 +494,7 @@ via a servlet {{Filter}}. The following is a simplified example:
       }
     }
 
-The above could also be implemented as a spring {{HandlerInterceptor}}.
+The above could also be implemented as a spring `HandlerInterceptor`.
 The benefit of which would be access to dependency injection like a
 regular spring bean.
 

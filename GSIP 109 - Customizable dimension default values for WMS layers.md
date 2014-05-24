@@ -97,34 +97,34 @@ The implementation available as
 contains changes in three Geoserver core modules:
 
 -   **gs-wms**: The new dimension selection logic implemented as
-    Strategies (package {{org.geoserver.wms.dimension}}), changes for
+    Strategies (package `org.geoserver.wms.dimension`), changes for
     using these strategies via a Factory in class
-    {{org.geoserver.wms.WMS}} and changes for exposing the resolved
+    `org.geoserver.wms.WMS` and changes for exposing the resolved
     default values in the capabilities document in class
-    {{org.geoserver.wms.capabilities.DimensionHelper}}.
+    `org.geoserver.wms.capabilities.DimensionHelper`.
 -   **gs-main**: The new class
-    {{org.geoserver.catalog.DimensionDefaultValueSetting}} used for
+    `org.geoserver.catalog.DimensionDefaultValueSetting` used for
     persisting the user-defined default value settings for a layer,
-    changes for classes {{org.geoserver.catalog.DimensionInfo}} and
-    {{org.geoserver.catalog.impl.DimensionInfoImpl}} for adding support
+    changes for classes `org.geoserver.catalog.DimensionInfo` and
+    `org.geoserver.catalog.impl.DimensionInfoImpl` for adding support
     for the new property “defaultValue” in DimensionInfo catalog
     entries.
 -   **gs-web-core**: The UI changes for DimensionEditor panel for
     implementing selection fields for the selection strategy and the
     reference value (if applicable) in class
-    {{org.geoserver.web.data.resource.DimensionEditor}}, the HTML
+    `org.geoserver.web.data.resource.DimensionEditor`, the HTML
     template
-    {{src/main/java/org/geoserver/web/data/resource/DimensionEditor.html}}
+    `src/main/java/org/geoserver/web/data/resource/DimensionEditor.html`
     and localization file
-    {{src/main/resources/GeoServerApplication.properties}})
+    `src/main/resources/GeoServerApplication.properties`)
 
 The default implementation classes for the different strategies (the
-{{org.geoserver.wms.dimension.impl}} package) are initialized in the
+`org.geoserver.wms.dimension.impl` package) are initialized in the
 application context and injected into the
-{{dimensionDefaultValueStrategyFactory}} bean. For the strategies
+`dimensionDefaultValueStrategyFactory` bean. For the strategies
 requiring a reference value, the factories able to provide a customized
 strategy objects are injected instead of the strategies. The
-{{dimensionDefaultValueStrategyFactory}} bean is then used for returning
+`dimensionDefaultValueStrategyFactory` bean is then used for returning
 the appropriate strategy based on the user settings, the resource type
 (vector/raster), and the given dimension. The returned strategy then
 provides the default value and the capabilities document representation

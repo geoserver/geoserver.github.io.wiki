@@ -71,7 +71,7 @@ template:
 request at each step. Could be anything from layers, cql*filter, bbox,
 style and so on. In case it is a nested parameter, like for the
 format*options, env and view\_param case, it will take the form of
-{{container:name}}, for example, {{view\_params:year}}
+`container:name`, for example, `view\_params:year`
 \* **avalues**: a comma separated list of the values the parameter will
 take.
 
@@ -88,7 +88,7 @@ variable would be instead:
     wms/animate?layers=topp:states,topp:states&styles=polygon,selection&aparam=env:color&avalues=FF0000,00FF00,0000FF
 
 which would generate an animated map whose selection color (coming from
-the color parameter and used in the {{selection}} style) would iterate
+the color parameter and used in the `selection` style) would iterate
 between red, green and blue.
 
 The animator would unpack the values, build the replacement parameter,
@@ -101,8 +101,8 @@ The animator modification is a core one, **}** would have a new method:
 
       WebMap animate(GetMapRequest request) 
 
-and the {{GetMapRequest}} would have two additional optional fields,
-{{aparam}} and {{avalues}}.
+and the `GetMapRequest` would have two additional optional fields,
+`aparam` and `avalues`.
 
 ### Configuration
 

@@ -37,7 +37,7 @@ deleting all the resources in those stores, which involves deleting any
 layers referencing those resources.
 
 Quite a burden on the client. The idea is to add a flag called
-{{recurse}}, that when set to true will recursively delete resources.
+`recurse`, that when set to true will recursively delete resources.
 For example:
 
 {noformat}
@@ -61,7 +61,7 @@ conversion as required.
 
 With the current api when the user uploads into a store that already
 exists the previous data is overwritten. This proposal also introduces
-the ability to control this with a new parameter called {{update}} which
+the ability to control this with a new parameter called `update` which
 can have the values “append”, or “overwrite”. The default is “overwrite”
 to maintain api backwards compatibility. Examples:
 

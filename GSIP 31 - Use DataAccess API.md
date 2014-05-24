@@ -53,8 +53,8 @@ Proposal
 Goals
 -----
 
--   Support detection of any {{DataAccessFactory}} and loading into
-    {{ResourcePool}}.
+-   Support detection of any `DataAccessFactory` and loading into
+    `ResourcePool`.
 -   Update core resource management infrastructure to support DAFFT.
     -   Once this work is in place, service modules can be incrementally
         improved to support DataAccess providers. This is outside the
@@ -68,12 +68,12 @@ Scope
 -----
 
 -   This proposal aims to rework the global GeoServer plumbing to
-    facilitate ongoing development of {{DataAccess}}-based providers and
+    facilitate ongoing development of `DataAccess`-based providers and
     their integration into GeoServer.
 -   This proposal does **not** aim to prove that any useful work can be
-    done with GeoServer {{DataAccess}} support, merely to fix the
+    done with GeoServer `DataAccess` support, merely to fix the
     infrastructure so that future incremental development can be made.
--   Getting {{DataAccess}} implementations to work with service modules
+-   Getting `DataAccess` implementations to work with service modules
     is outside the scope of this proposal. Please see Gabriel’s email
     linked below.
 -   No DataAccess support will be provided at this time for:
@@ -87,9 +87,9 @@ Approach
 
 It is proposed that GeoServer be migrated to use the DAFFT API.
 Migration consists principally of widening interfaces:
-\* {{DataStore}} becomes {{DataAccess}}
-\* {{SimpleFeature}} becomes {{Feature}}
-\* {{SimpleFeatureType}} becomes {{FeatureType}}
+\* `DataStore` becomes `DataAccess`
+\* `SimpleFeature` becomes `Feature`
+\* `SimpleFeatureType` becomes `FeatureType`
 
 Note that in each case, the refactored type is the supertype of the
 original type.
@@ -99,11 +99,11 @@ Modules affected
 
 Because the proposed API changes affect global resource management, they
 have global impact, and require changes to the following modules.
-\* {{main}}
-\* {{data}}
-\* {{web}}
-\* {{wfs}}
-\* {{wms}}
+\* `main`
+\* `data`
+\* `web`
+\* `wfs`
+\* `wms`
 
 There are also minor changes required to GeoTools, but these are outside
 the scope of this proposal.
@@ -111,8 +111,8 @@ the scope of this proposal.
 Changes to org.geoserver.catalog.ResourceInfo interface
 -------------------------------------------------------
 
-DAFFT makes use of qualified names throughout, so the {{ResourceInfo}}
-interface will be extended to include qualified {{Name}} forms of the
+DAFFT makes use of qualified names throughout, so the `ResourceInfo`
+interface will be extended to include qualified `Name` forms of the
 published and native names:
 
     interface ResourceInfo {
@@ -144,7 +144,7 @@ AFTER:
 Changes to org.geoserver.catalog.DataStoreInfo interface
 --------------------------------------------------------
 
-Because we will support {{DataAccess}}, not just the {{DataStore}}
+Because we will support `DataAccess`, not just the `DataStore`
 subset, this interface must be widened. All implementations in the
 GeoServer codebase will likewise be modified.
 
@@ -163,7 +163,7 @@ AFTER:
 Changes to org.geoserver.catalog.ResourcePool interface
 -------------------------------------------------------
 
-We also widen the {{ResourcePool}} interface:
+We also widen the `ResourcePool` interface:
 
 BEFORE:
 
@@ -187,22 +187,22 @@ AFTER:
 Changes to org.geoserver.catalog.ResourcePool implementation
 ------------------------------------------------------------
 
--   {{ResourcePool}} will be updated to use {{DataAccessFinder}} so that
-    both {{DataStoreFactorySpi}} and {{DataAccessFactory}}
+-   `ResourcePool` will be updated to use `DataAccessFinder` so that
+    both `DataStoreFactorySpi` and `DataAccessFactory`
     implementations are detected via SPI.
--   {{ResourcePool}} caching of feature types will be updates to support
-    {{FeatureType}}.
+-   `ResourcePool` caching of feature types will be updates to support
+    `FeatureType`.
 
 Consequential changes throughout the codebase.
 ----------------------------------------------
 
-\* Because of the widespread use {{FeatureTypeInfo}}, {{DataStoreInfo}},
-and {{ResourcePool}}, many classes will change. Most of these cases will
+\* Because of the widespread use `FeatureTypeInfo`, `DataStoreInfo`,
+and `ResourcePool`, many classes will change. Most of these cases will
 be small type widenings. Where this cannot be accommodated, judicious
-use of {{instanceof}} will be made to preserve existing functionality.
-\* The main change between {{Feature}} and {{SimpleFeature}} is the
+use of `instanceof` will be made to preserve existing functionality.
+\* The main change between `Feature` and `SimpleFeature` is the
 style of iteration of descriptors. Code may be updated from the
-{{SimpleFeature}} API (often found with pre-foreach \\[i.e. Java 4\\]
+`SimpleFeature` API (often found with pre-foreach \\[i.e. Java 4\\]
 iteration):
 
     SimpleFeatureType sft = ...
@@ -211,7 +211,7 @@ iteration):
           AttributeDescriptor ad = descriptors.get(i);
           ... do something with ad ...
 
-to use the {{Feature}} API:
+to use the `Feature` API:
 
     FeatureType ft = ...
     Collection<PropertyDescriptor> descriptors = ft.getDescriptors();
@@ -229,11 +229,11 @@ Tasks
 -   (/) GeoTools patches submitted. (Ben)
 -   (/) GeoTools patches reviewed, tested, and submitted to svn .(Jody
     has volunteered to assist as needed.)
--   (/) Port {{main}} to DAFFT. (Ben)
--   (/) Port {{data}} to DAFFT. (Ben)
--   (/) Port {{web}} to DAFFT. (Ben)
--   (/) Port {{wfs}} to DAFFT. (Ben)
--   (/) Port {{wms}} to DAFFT. (Ben)
+-   (/) Port `main` to DAFFT. (Ben)
+-   (/) Port `data` to DAFFT. (Ben)
+-   (/) Port `web` to DAFFT. (Ben)
+-   (/) Port `wfs` to DAFFT. (Ben)
+-   (/) Port `wms` to DAFFT. (Ben)
 -   (/) Get all GeoServer unit tests to pass. (Ben)
 -   (/) Submit changes as patches, one per module. (Ben)
 -   (/) Code review of patches. (Justin Deoliveira)

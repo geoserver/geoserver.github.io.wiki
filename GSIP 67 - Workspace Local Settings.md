@@ -45,7 +45,7 @@ The current patch is available
 
 ### Core configuration api changes
 
-The {{GeoServerInfo}} interface encompasses what are referred to as
+The `GeoServerInfo` interface encompasses what are referred to as
 “global geoserver settings”. This includes things like logging
 configuration, JAI settings, server proxy url, etc… Its properties can
 be organized into two groups.
@@ -86,24 +86,24 @@ interface are deprecated.
 
 A new method [getSettings
 ()|[https://github.com/jdeolive/geoserver/blob/workspace\_settings/src/main/src/main/java/org/geoserver/config/GeoServer.java\#L72](https://github.com/jdeolive/geoserver/blob/workspace_settings/src/main/src/main/java/org/geoserver/config/GeoServer.java#L72)]
-is added to the {{GeoServer}} facade. Along with some new methods for
-adding,saving, and removing a {{SettingsInfo}} instance.
+is added to the `GeoServer` facade. Along with some new methods for
+adding,saving, and removing a `SettingsInfo` instance.
 
 The get settings method uses the same thread local instance,
-{{LocalWorkspace}}, in order to choose the correct settings based on the
+`LocalWorkspace`, in order to choose the correct settings based on the
 current virtual service.
 
 #### GeoServerInfo.getSettings () vs GeoServer.getSettings ()
 
-It is important that all client code call {{GeoServer.getSettings ()}},
-and not {{GeoServerInfo.getSettings ()}} in order to obtain the correct
+It is important that all client code call `GeoServer.getSettings ()`,
+and not `GeoServerInfo.getSettings ()` in order to obtain the correct
 settings based on the local workspace / virtual service. The latter
 method will always return the true global settings.
 
 ### Data Directory
 
 Workspace specific settings are stored in the workspace directory in a
-file named {{settings.xml}}
+file named `settings.xml`
 
     data_dir/
        global.xml   (global)
@@ -113,9 +113,9 @@ file named {{settings.xml}}
            settings.xml   (workspace specific)
            ...
 
-No {{settings.xml}} is introduced at the top level, rather the settings
-are serialized “inline” in the existing {{global.xml}} file. The
-contents of {{global.xml}} change from:
+No `settings.xml` is introduced at the top level, rather the settings
+are serialized “inline” in the existing `global.xml` file. The
+contents of `global.xml` change from:
 
     <global>
       <contact>
@@ -180,7 +180,7 @@ Backwards Compatibility
 -----------------------
 
 The configuration changes are backward compatible but not forward
-compatible as the {{global.xml}} format is changed.
+compatible as the `global.xml` format is changed.
 
 Voting
 ------
