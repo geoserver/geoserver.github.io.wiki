@@ -119,9 +119,9 @@ potential features are evaluated by the community and assigned to the
 release by the PSC. The prerequisites for adding features to the road
 map are:
 
-\# The feature has a sponsor. This means either a developer willing to
+* The feature has a sponsor. This means either a developer willing to
 carry out the work or a customer who is paying for it.
- \# The feature has has gone through the GSIP process **if necessary**.
+ * The feature has has gone through the GSIP process **if necessary**.
 Whether a feature needs a GSIP can be decided by the PSC when the
 feature is proposed.
 
@@ -147,11 +147,11 @@ map is updated accordingly.
 
 So to sum up:
 
-\# At weekly IRC the road map is presented as an agenda item
- \# Any proposed changes are discussed and a list of “candidate changes”
+* At weekly IRC the road map is presented as an agenda item
+ * Any proposed changes are discussed and a list of “candidate changes”
 is generated
- \# Candidate changes are emailed to the developer list
- \# IF no objections are brought forth the road map is updated
+ * Candidate changes are emailed to the developer list
+ * IF no objections are brought forth the road map is updated
 
 Proposed changes might include:
 * new features someone wishes to implement

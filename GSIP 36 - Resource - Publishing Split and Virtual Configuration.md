@@ -420,7 +420,7 @@ Which makes a WMS GetCapabilities request against a single map.
 In the case of a profile, the profile can be specified in a couple of
 ways:
 
-\# As a request parameter, similar to the map example given above.
+* As a request parameter, similar to the map example given above.
 Example:
 
     http://.../geoserver/wms?profile=bar&request=getcapabilities

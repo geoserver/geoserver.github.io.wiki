@@ -79,9 +79,9 @@ The `getMessage ()` method is overridden and a utility method,
 `GeoServerExceptions.localize`, is delegated to. The `localize`
 method does two things.
 
-\# Locates the bundle containing translated messages for the exception
+* Locates the bundle containing translated messages for the exception
 class
- \# Looks up the message key based on exception id
+ * Looks up the message key based on exception id
 
 ### Exception Bundles
 

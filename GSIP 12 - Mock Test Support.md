@@ -51,7 +51,7 @@ Proposal
 Develop base classes which create a mock geoserver instance and make it
 available to test cases. Such base classes would provide the following:
 
-\# API which allows tests to simulate requests from a client. Example:
+* API which allows tests to simulate requests from a client. Example:
 
     public class GetFeatureMockTest extends GeoServerMockTest {
 
@@ -75,7 +75,7 @@ available to test cases. Such base classes would provide the following:
       }
     }
 
-\# Provide an instance of the spring context which is used in a live
+* Provide an instance of the spring context which is used in a live
 GeoServer instance, and access to the components inside of it. Example:
 
     public class DataTest extends GeoServerMockTest {

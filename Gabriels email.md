@@ -82,17 +82,17 @@ this out. It does not contains transitive deps nor direct redundant ones
 for the sake of clarity.
 
 ![image](geoserver_depgraph.png)
-\# get rid of as many deprecated classes as possible. Yes, there’re a
+* get rid of as many deprecated classes as possible. Yes, there’re a
 lot yet. Starting with the old style, servlet based services and
 friends.
-\# port Catalog to DataAccess/Feature/FeatureType (DAFFT from now on :-)
+* port Catalog to DataAccess/Feature/FeatureType (DAFFT from now on :-)
 ). This will force for changes both in geotools and in the geoserver
 classes using DataStoreInfo/FeatureTypeInfo etc, and may provide for a
 good sens of the actual effort required.
-\# port the rest of the main module
-\# port validation and wfs
-\# port wcs and wms
-\# port web (the new one, get rid of the old one)
+* port the rest of the main module
+* port validation and wfs
+* port wcs and wms
+* port web (the new one, get rid of the old one)
 
 As you can see, this is not going to be a cheap process to accomplish.
 Yet, one that’s worth going for imho. But I’m sure I’m missing a lot of

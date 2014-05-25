@@ -9,19 +9,19 @@ should cover most situations where the main scalability and/or
 performance bottle neck is in the Catalog’s client code and not in the
 Catalog’s ability to serve large amounts of configuration objects.
 
-\# [Secure Catalog Decorator](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Cases#GSIP69-UseCases-SecureCatalogImpl)
+* [Secure Catalog Decorator](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Cases#GSIP69-UseCases-SecureCatalogImpl)
 : a full scan of `Catalog` resources is performed on each
 `get\*():<List>` request and a separate list is built for the current
 user’s accessible objects, even if the `Catalog` returns an immutable
 list, affecting both memory consumption and processing time.
-\# [Wicket User Interface](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Cases#GSIP69-UseCases-wicket)
+* [Wicket User Interface](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Cases#GSIP69-UseCases-wicket)
 : Home page gets the whole list of workspaces, stores, and layers only
 to get their size. `Catalog` resource list pages (e.g. `LayerPage`,
 `StorePage`, etc) do so to a) return the iterator for the current page
 of data, b) obtain the full list of objects, c) obtain the filtered list
 of objects, d) obtain the total number of objects, e) obtain the
 filtered number of objects.
-\# [WMS GetCapabilities](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Cases#GSIP69-UseCases-wmscapabilities)
+* [WMS GetCapabilities](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Cases#GSIP69-UseCases-wmscapabilities)
 : Generation of a WMS Capabilities document implies fetching the full
 list of layers multiple times, in order to a)filter the layer list based
 on the request’s `NAMESPACE` parameter, b)calculate the layer list’s
@@ -60,11 +60,11 @@ the accessible objects, even if the `Catalog` returns an immutable
 list, affecting both memory consumption and processing time.
 
 A more scalable approach would be:
-\# Create a query predicate that matches catalog objects based on
+* Create a query predicate that matches catalog objects based on
 current user’s credentials
-\# Query the decorated `Catalog` with that filter predicate
-\# Obtain the filtered and immutable list of `Catalog` objects
-\# Return a list decorator that applies a secured decorator to each
+* Query the decorated `Catalog` with that filter predicate
+* Obtain the filtered and immutable list of `Catalog` objects
+* Return a list decorator that applies a secured decorator to each
 returned object on demand.
 
 In turn, the `Catalog` backend, besides returning only the list of
@@ -175,9 +175,9 @@ data providers such as:
 
 So in this case, a full scan and defensive copy of catalog resources is
 being built for each of:
-\# Getting the total number of objects
-\# Getting the filtered number of objects
-\# Getting the filtered list of objects to return an Iterator
+* Getting the total number of objects
+* Getting the filtered number of objects
+* Getting the filtered list of objects to return an Iterator
 
 Making for a catalog objects list page very resource (memory and
 processing) intensive, up to impractical as the number of resources
@@ -197,10 +197,10 @@ Performing a WMS GetCapabilities request when the number of layers is
 large enough (tested with 10.000 and 100.000) becomes quickly
 un-practicable as the `Capabilities*1*3*0*Translator` fetches the full
 list of layers multiple times for some post processing:
- \# To filter the layer list based on the request’s `NAMESPACE`
+ * To filter the layer list based on the request’s `NAMESPACE`
 parameter, if present;
- \# To calculate the layer list’s aggregated bounds;
- \# To build an in-memory layer tree in order to nest layers based on
+ * To calculate the layer list’s aggregated bounds;
+ * To build an in-memory layer tree in order to nest layers based on
 the `LayerInfo`’s wms “path” attribute;
 
 This makes for a capabilities request to potentially make GeoServer go
@@ -219,19 +219,19 @@ Now, a possible solution seems not to be completely tied to a better (or
 streaming) `Catalog` API, but also to improving the logic of the
 GetCapabilities translator itself:
 
-\# The namespace filter should be passed back to the catalog backend, so
+* The namespace filter should be passed back to the catalog backend, so
 that the translator gets only the matching layers with no need to
 in-process filtering
- \# Building an in-memory tree of all the layers for the rather rare
+ * Building an in-memory tree of all the layers for the rather rare
 case of layers configured with the wms path attribute is non practical.
 It would be better if all the layers that are not nested through the wms
 path attribute are encoded in a streamed way, while the in-memory tree
 is built only for those that do have the wms path set.
- \# Furthermore, it would be possible/desirable to:
- \#\# Do a single pass over the resulting list of layers, encoding the
+ * Furthermore, it would be possible/desirable to:
+ *\# Do a single pass over the resulting list of layers, encoding the
 layers to a temporary resource while at the same time building the
 aggregated bounds;
- \#\# Cache the results of the whole operation some place in order to
+ *\# Cache the results of the whole operation some place in order to
 return the cached document as long as some change indicator, such as the
 `updateSequence` has not changed. Although some thought should be put
 into this to account for the cases where the configuration changes at

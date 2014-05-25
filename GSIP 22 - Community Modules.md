@@ -373,11 +373,11 @@ For one reason or another a module is neglected and becomes
 unmaintained. When this happens the GeoServer PSC essentially becomes
 the maintainer and may decide to do one of two things:
 
-\# Assume Maintainership
+* Assume Maintainership
 In this case someone (may be more than one person) on the PSC agrees to
 take on maintainership duties responsibilities for the module, such as
 bug fixing.
-\# Demote the Module
+* Demote the Module
 If no one steps up to maintain the module it **may** be demoted back to
 community status. If and when a module is demoted depends on the
 circumstances. If the module is relatively “quiet” in that it just works

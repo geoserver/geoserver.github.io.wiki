@@ -76,13 +76,13 @@ approaches:
 ###### &nbsp;Proposal summary
 
 The proposal basically is comprised of four different parts:
-\# Creation of&nbsp; the WCS 1.0.0 EMF model and merge into the GeoTools
+* Creation of&nbsp; the WCS 1.0.0 EMF model and merge into the GeoTools
 net.opengis.wcs module.
-\# Creation of WCS 1.0.0 and WCS 1.1.1 bindings and configuration as
+* Creation of WCS 1.0.0 and WCS 1.1.1 bindings and configuration as
 GeoTools xsd extension module.
-\# Refactoring of the GeoServer WCS 1.0.0 request parsing subystem in
+* Refactoring of the GeoServer WCS 1.0.0 request parsing subystem in
 order to align it with the WCS 1.1.1.
-\# Merge of the GeoServer WCS 1.0.0 and WCS 1.1.1 modules.
+* Merge of the GeoServer WCS 1.0.0 and WCS 1.1.1 modules.
 
 ###### How we will proceed
 

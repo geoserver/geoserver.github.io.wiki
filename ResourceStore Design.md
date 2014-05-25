@@ -157,7 +157,7 @@ from file access:
 
 Integration:
 
-\# (/) In GeoServer 2.4 resource access is handled by
+* (/) In GeoServer 2.4 resource access is handled by
 GeoServerResourceLoader:
 
     class GeoServerResourceLoader {
@@ -167,7 +167,7 @@ GeoServerResourceLoader:
       ...
     }
 
-\# (/) Inject ResourceStore from the application context and update
+* (/) Inject ResourceStore from the application context and update
 GeoServerResourceLoader to delegate to ResourceStore.
 
     class GeoServerResourceLoader {
@@ -180,7 +180,7 @@ GeoServerResourceLoader to delegate to ResourceStore.
       ...
     }
 
-\# (/) Provide easy access to ResourceStore methods:
+* (/) Provide easy access to ResourceStore methods:
 
     class GeoServerResourceLoader implements ResourceStore {
       setResourceStore(ResourceStore);
@@ -196,7 +196,7 @@ GeoServerResourceLoader to delegate to ResourceStore.
       ...
     }
 
-\# Deprecated methods for direct file access (client code to use
+* Deprecated methods for direct file access (client code to use
 Resource instead).
 
     class GeoServerResourceLoader implements ResourceStore {

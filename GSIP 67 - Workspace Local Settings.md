@@ -49,7 +49,7 @@ The `GeoServerInfo` interface encompasses what are referred to as
 configuration, JAI settings, server proxy url, etc… Its properties can
 be organized into two groups.
 
-\# those that are truly global, including:
+* those that are truly global, including:
  **\* logging
 **\* jai
  **\* coverage access
@@ -58,7 +58,7 @@ be organized into two groups.
 **\* feature type cache size
  **\* xml post request log buffer size
 **\* global services flag
-\# those that could be made specific to a virtual service, including:
+* those that could be made specific to a virtual service, including:
  **\* contact information
 **\* title
  **\* number of decimals

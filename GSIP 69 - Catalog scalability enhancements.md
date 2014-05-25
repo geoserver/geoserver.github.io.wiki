@@ -147,13 +147,13 @@ XStream persistence code for both the on-disk and database back ends.
 API Adoption Guidelines
 -----------------------
 
-\# If you need to get a count of Catalog objects, use the `count`
+* If you need to get a count of Catalog objects, use the `count`
 method instead of `getXXX ().size ()`:
 
      int allLayers = catalog.count(LayerInfo.class, Predicates.acceptAll());
      int workspaceLayers = catalog.count(LayerInfo.class, Predicates.equal("resource.workspace.id", workspaceId);
 
-\# If only a subset of objects is needed, consider using a `Filter`
+* If only a subset of objects is needed, consider using a `Filter`
 instead of in-process filtering:
 
      //BAD:
@@ -175,7 +175,7 @@ instead of in-process filtering:
       CloseableIteratorAdapter.close(layers);
     }
 
-\# Push sorting to the backend:
+* Push sorting to the backend:
 
      //BAD:
      List<StyleInfo> styles = new ArrayList<StyleInfo>(catalog.getStyles());
@@ -192,7 +192,7 @@ instead of in-process filtering:
      SortBy sortOrder = Predicates.sortBy("name", ascending);
      Iterator<StyleInfo> styles = catalog.list(StyleInfo.class, acceptAll(), null, null, sortOrder);
 
-\# Use catalog backend’s paging, even if what you really want is a List
+* Use catalog backend’s paging, even if what you really want is a List
 and not an Iterator:
 
      int startIndex = 50;

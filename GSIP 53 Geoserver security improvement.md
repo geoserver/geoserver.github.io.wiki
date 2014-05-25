@@ -44,10 +44,10 @@ Security](http://static.springsource.org/spring-security/site/":Spring)
 Security home page . The actual version of Spring Security is 3.x
 requiring Spring Framework 3.0. At the time of writing this
 proposal,&nbsp; Geoserver uses Spring 2.x. There are 2 possibilities
-\# Using Spring Security 2.x and defer migration to Spring 3.x ( [GSIP
+* Using Spring Security 2.x and defer migration to Spring 3.x ( [GSIP
 54](http://geoserver.org/display/GEOS/GSIP+54+Upgrade+Geoserver+security+to+Spring+Security+2.0)
 )
-\# Migrating Geoserver to Spring 3.x and use Spring Security 3.x
+* Migrating Geoserver to Spring 3.x and use Spring Security 3.x
 
 The first step is to find a solution for access control specific for
 geographical data. At a minimum, it should be possible to add a GeoXACML

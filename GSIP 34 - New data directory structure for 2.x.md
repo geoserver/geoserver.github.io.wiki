@@ -506,10 +506,10 @@ provide a listener api. This api is used to listen to catalog and
 configuration events, and persist them out as they occur. The process is
 as follows:
 
-\#. On server start up after the catalog is read, a listener is attached
+*. On server start up after the catalog is read, a listener is attached
 to it. Similar for the configuration. This happens in the
 GEoServerLoader class
-\#. Every time an object is changed (ie any of the Catalog.save () or
+*. Every time an object is changed (ie any of the Catalog.save () or
 GeoServer.save () methods are called), an event is fired. The listener
 takes the object and uses xstream to persist the change.
 

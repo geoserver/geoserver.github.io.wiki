@@ -62,16 +62,16 @@ LegendOptions.
 
 The following work is expected:
 
-\# Parse additional GetMap parameters
-\#\* Establish bounds (using BBOX and SRS)
-\#\* Calculate SCALE (or use user supplied value)
-\# For each Layer:
-\#\# Short List Rules
-\#\#\* Process Rules according to SCALE
-\#\#\* Construct a Query for Each remaining Rule
-\#\#\* Check if resulting FeatureCollection isEmpty ()
-\#\# Cut down the style to only list the short-listed rules
-\# Pass the Resulting Layers+Styles to the normal GetLegendGraphics code
+* Parse additional GetMap parameters
+*\* Establish bounds (using BBOX and SRS)
+*\* Calculate SCALE (or use user supplied value)
+* For each Layer:
+*\# Short List Rules
+*\#\* Process Rules according to SCALE
+*\#\* Construct a Query for Each remaining Rule
+*\#\* Check if resulting FeatureCollection isEmpty ()
+*\# Cut down the style to only list the short-listed rules
+* Pass the Resulting Layers+Styles to the normal GetLegendGraphics code
 
 And update the documentation with an example:
 

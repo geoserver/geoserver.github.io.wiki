@@ -16,11 +16,11 @@ anecdotal implementation detail here. No such requirement exists at the
 API level. 
 {quote}
 
-\# [Solving Use Case
+* [Solving Use Case
 1](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Case+Code+Migration#GSIP69-UseCaseCodeMigration-usecase1)
 : Lower the memory footprint and CPU utilization of
 `SecureCatalogImpl`
-\#\# [Implement new
+*\# [Implement new
 methods](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Case+Code+Migration#GSIP69-UseCaseCodeMigration-implementnewmethods)
 : Implement new methods in `SecureCatalogImpl` in a way that the
 **filtering** of catalog objects not accessible to the current user is
@@ -88,7 +88,7 @@ Short version:
         }
     }
 
-\#\# [Leverage new
+*\# [Leverage new
 API](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Case+Code+Migration#GSIP69-UseCaseCodeMigration-leveragenewapi)
 : Leverage new API in `SecureCatalogImpl’s` existing code so that
 current **bulk query** methods **avoid double creation of a } and

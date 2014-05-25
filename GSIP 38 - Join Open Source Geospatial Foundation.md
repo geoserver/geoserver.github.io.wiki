@@ -74,62 +74,62 @@ Andrea
 {panel}
 
 Proposal updated 2012 to reflect new incubation checklist:
-\# (/) Get direction from PSC
-\# (/) Review incubation process:
-\#\*
+* (/) Get direction from PSC
+* (/) Review incubation process:
+*\*
 [http://www.osgeo.org/incubator/process/process.html](http://www.osgeo.org/incubator/process/process.html)
-\# (/) Apply for the incubation process
-\#\* (/) Fill in the [OSGEO incubation questionnaire]
-\#\* (/) Create a TRAC issue: [ticket
+* (/) Apply for the incubation process
+*\* (/) Fill in the [OSGEO incubation questionnaire]
+*\* (/) Create a TRAC issue: [ticket
 423](http://trac.osgeo.org/osgeo/ticket/423) 
-\# Wait for the incbation committee to accept us and assign a mentor
-\#\* (/) Landon Blake has contacted us, and will review above materials
-\#\* (/) Go over graduation requirements with mentor and ask any
+* Wait for the incbation committee to accept us and assign a mentor
+*\* (/) Landon Blake has contacted us, and will review above materials
+*\* (/) Go over graduation requirements with mentor and ask any
 questions we have
-\# Incubation progress
-\#\* (/) AA: Initial code providence review leading into initial
+* Incubation progress
+*\* (/) AA: Initial code providence review leading into initial
 application
-\#\* (/) JG: License
+*\* (/) JG: License
 [clarification](http://docs.geoserver.org/latest/en/user/introduction/license.html)
 for docs (also [geotools
 license](http://docs.geotools.org/latest/userguide/welcome/license.html)
 page).
-\# Initial pass of [GeoServer Provenance Review] done by OSGeo FOSS4G-Au
+* Initial pass of [GeoServer Provenance Review] done by OSGeo FOSS4G-Au
 code sprint!
-\#\* Short list issues in JIRA, not required to fix!
-\#\* Thanks!
-\# Code sprint held at FOSSS4G-au
-\#\* (/) [GeoServer Provenance Review] completed!
-\# Short list of issues raised during review
-\#\* (/) 90% handled by Jody shortly after they were discovered
-\#\* (/) Documentation License? Handled by GSIP - changed to CCbyA
-\#\* (/) Data review is stuck on a few old datasets (states, tasmania).
+*\* Short list issues in JIRA, not required to fix!
+*\* Thanks!
+* Code sprint held at FOSSS4G-au
+*\* (/) [GeoServer Provenance Review] completed!
+* Short list of issues raised during review
+*\* (/) 90% handled by Jody shortly after they were discovered
+*\* (/) Documentation License? Handled by GSIP - changed to CCbyA
+*\* (/) Data review is stuck on a few old datasets (states, tasmania).
 Now sourced.
-\# Review [OSGeo Graduation
+* Review [OSGeo Graduation
 Checklist](http://www.osgeo.org/incubator/process/project_graduation_checklist.html)
 :
-\#\* (/) JG: Open
-\#\* (/) JG: Copyright and License
-\#\* (/) JG: Process (github, jira, GSIP, meetings and email)
-\#\* (/) JG: Documentation (user docs, developer docs with release
+*\* (/) JG: Open
+*\* (/) JG: Copyright and License
+*\* (/) JG: Process (github, jira, GSIP, meetings and email)
+*\* (/) JG: Documentation (user docs, developer docs with release
 procedure)
-\#\* (/) JG: Release Procedure (defined procedure, automated testing,
+*\* (/) JG: Release Procedure (defined procedure, automated testing,
 and CITE testing)
-\#\* (!) Board: need a project officer when we get that far
-\#\* (/) IT: Marketing IanT has filled in the OSGeo-Live page
-\#\* (/) JG: Testing
-\#\* (/) SAC: Need to set up
+*\* (!) Board: need a project officer when we get that far
+*\* (/) IT: Marketing IanT has filled in the OSGeo-Live page
+*\* (/) JG: Testing
+*\* (/) SAC: Need to set up
 [http://geoserver.osgeo.org](http://geoserver.osgeo.org) redirect? No
 direct link is fine…
-\# Confirm with mentor we are ready
-\#\* (/) Quickly create a [GeoServer Incubation Status]
-\# Graduation
-\#\* (/) Be on hand to answer questions from the incubation committee
-\#\* (/) Select a PSC member represent the project to the OSGeo board:
+* Confirm with mentor we are ready
+*\* (/) Quickly create a [GeoServer Incubation Status]
+* Graduation
+*\* (/) Be on hand to answer questions from the incubation committee
+*\* (/) Select a PSC member represent the project to the OSGeo board:
 Andrea (who already follows the board list) has accepted the nomination
-\# Post Grad
-\#\* Update Logo
-\#\* Blog Anouncement
+* Post Grad
+*\* Update Logo
+*\* Blog Anouncement
 
 Feedback
 --------

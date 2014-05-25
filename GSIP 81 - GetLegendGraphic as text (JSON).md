@@ -27,11 +27,11 @@ GeoServer should be able to create an interactive and configurable
 legend on the client side.
 
 Some of the advantages which can be achieved are:
-\# Get filters (intervals and comparators), colors or graphics on the
+* Get filters (intervals and comparators), colors or graphics on the
 client side **as individual objects** to apply css, layout and modify
 the shape of the legend accordingly with the site style and layout.
-\# Get labels as texts (so they can be **localized** client side).
-\# In combination with the json outputFormat getFeatureInfo (or
+* Get labels as texts (so they can be **localized** client side).
+* In combination with the json outputFormat getFeatureInfo (or
 [imageMap](http://docs.geoserver.org/latest/en/user/extensions/imagemap.html)
 )&nbsp;can be used to **highlight the element of the legend**
 representing that value into the map and vice versa (see
@@ -54,31 +54,31 @@ in text json format.
 
 My intension is to provide a textual representation of the rules for a
 target layer/style (in an OpenLayer like format) including:
-\# names, title, …
-\# filter (as structured object)
-\# symbolizers (also with graphic objects)
+* names, title, …
+* filter (as structured object)
+* symbolizers (also with graphic objects)
 
 #### External resources
 
 **Embedded URL**
 
 *advantages:*
-\# Small and quick response body.
-\# You can selectively download only really needed graphical resources.
+* Small and quick response body.
+* You can selectively download only really needed graphical resources.
 
 *disadvantages:*
-\# To show the graphic resources into the legend, multiple
+* To show the graphic resources into the legend, multiple
 getLegendGraphic (filtered) requests to the GeoServer should be
 performed.
 
 **Embedded&nbsp;graphic resource**
 
 *advantages:*
-\# Get all the legend resources in one shot.
-\# No other request are needed.
+* Get all the legend resources in one shot.
+* No other request are needed.
 
 *disadvantages:*
-\# For some style you may have many external resources in some case this
+* For some style you may have many external resources in some case this
 may result in a really big response.
 
 So depending on the style you are using and the legend you want to

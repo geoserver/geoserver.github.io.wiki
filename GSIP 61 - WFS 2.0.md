@@ -263,7 +263,7 @@ a SOAP envelope. An example request would be:
 
 When the dispatcher recognizes the SOAP request it does the following
 
-\# Set a flag on the `Request` object:
+* Set a flag on the `Request` object:
 
     class Request {
         ...

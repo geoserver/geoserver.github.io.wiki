@@ -35,21 +35,21 @@ Proposal
 --------
 
 There are two basic components of this proposal:
-\# Support digest storage of user passwords. This implies
+* Support digest storage of user passwords. This implies
 non-recoverable passwords for users but provides higher security than
 recoverable passwords.
-\# Support encrypted passwords for datastore credentials. These
+* Support encrypted passwords for datastore credentials. These
 passwords must be decryptable to allow plaintext transmission to
 authentication systems. A master password is used to encrypt these.
 
 Additional features include:
-\# Opt-in only. To enabled the system, a configuration property must be
+* Opt-in only. To enabled the system, a configuration property must be
 set.
-\# Configurable digest and encryption algorithms and JCE security
+* Configurable digest and encryption algorithms and JCE security
 provider.
-\# Default provider and SPI for custom provider.
-\# JMX bean supports changing master password.
-\# User docs\\!
+* Default provider and SPI for custom provider.
+* JMX bean supports changing master password.
+* User docs\\!
 
 Other Notes:
 * Currently using the [Jasypt](http://www.jasypt.org/) library. This

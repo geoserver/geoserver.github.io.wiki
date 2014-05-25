@@ -10,12 +10,12 @@ obtain a **stream** of `Catalog` configuration objects, both allowing
 to specify a **filtering criteria** through an OGC Filter predicate, as
 well as the ability to do **paging** and **sorting**.
 
-\# [Iterable or
+* [Iterable or
 Iterator](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#iterable_or_iterator)
 : Use `java.util.Iterator` instead of `java.lang.Iterable` as query
 return type. It is better suited to represent a single stream of
 contents and helps keep the API changes to a minimum.
-\#
+*
 [CloseableIterator](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#GSIP69-APIProposal-closeableiterator)
 
 
@@ -24,16 +24,16 @@ contents and helps keep the API changes to a minimum.
         public void close();
     }
 
-\# [Full Text
+* [Full Text
 Search](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#GSIP69-APIProposal-FullTextSearch)
 : Use a special property named `AnyText` to indicate a query predicate
 is to be performed against all text properties of a given object type.
 The concept and approach is taken from the OGC CSW specification.
-\# [OGC
+* [OGC
 Filter](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#GSIP69-APIProposal-predicate)
 : leverage the well known GeoTools OGC Filter constructs as GeoServer
 catalog subsystem’s query model.
-\# [Predicates utility factory
+* [Predicates utility factory
 methods](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#GSIP69-APIProposal-predicates)
 : Static factory methods utility to build well known types of `Filter`
 instances, that `Catalog` backends can easily identify and translate
@@ -62,7 +62,7 @@ the most common filters through static imports.
         public static SortBy sortBy(String propertyName, boolean ascending) {...}
     }
 
-\# [Catalog
+* [Catalog
 Extensions](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#GSIP69-APIProposal-catalog)
 : augment the `Catalog` interface with the following four methods, two
 of which are pure convenience ones, to enable counting the number, and
@@ -94,7 +94,7 @@ and to enable paged queries.
 
     }
 
-\# [CatalogFacade
+* [CatalogFacade
 Extensions](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#GSIP69-APIProposal-catalogfacade)
 : augment the `CatalogFacade` interface with three methods in order to
 cope up with the three main interface use cases in a generic way: a) get
