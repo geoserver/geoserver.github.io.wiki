@@ -201,7 +201,8 @@ You will get something like:
 
 ### Raster colormap
 
-{noformat}{
+````
+{
  getLegendGraphic:[
  {
  description:null,
@@ -266,8 +267,12 @@ You will get something like:
  }
  ]
 }
-{noformat}This is the matching style:
-{noformat} <?xml version="1.0" encoding="ISO-8859-1"?>
+````
+
+This is the matching style:
+
+````
+<?xml version="1.0" encoding="ISO-8859-1"?>
 <StyledLayerDescriptor version="1.0.0" xmlns="http://www.opengis.net/sld" xmlns:ogc="http://www.opengis.net/ogc"
   xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://www.opengis.net/sld http://schemas.opengis.net/sld/1.0.0/StyledLayerDescriptor.xsd">
@@ -301,7 +306,7 @@ Simple DEM style
  </UserStyle>
  </NamedLayer>
 </StyledLayerDescriptor>
-{noformat}
+````
 
 ### Filter Example (1):
 
