@@ -79,7 +79,7 @@ edit the configuration objects.
 Use Case Drivers
 ----------------
 
-Check the [GSIP 69 - Use Cases] page for further detail.
+Check the [GSIP 69 - Use Cases](GSIP 69 - Use Cases) page for further detail.
 
 Requirements
 ------------
