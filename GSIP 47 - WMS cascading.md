@@ -64,22 +64,22 @@ is described in a `wmslayer.xml` file.
 
 Example XML file contents for WMS stores:
 
-{code:xml}<wmsStore>
- <id>WMSStoreInfoImpl~~4d27aabd:1285e50e612:~~7fd4</id>
- <name>Atlas of Canada</name>
- <type>WMS</type>
- <enabled>true</enabled>
- <workspace>
- <id>WorkspaceInfoImpl—570ae188:124761b8d78:–7ff3</id>
+    <wmsStore>
+     <id>WMSStoreInfoImpl~~4d27aabd:1285e50e612:~~7fd4</id>
+     <name>Atlas of Canada</name>
+     <type>WMS</type>
+     <enabled>true</enabled>
+     <workspace>
+     <id>WorkspaceInfoImpl—570ae188:124761b8d78:–7ff3</id>
 
-</workspace>
+    </workspace>
 
-<capabilitiesURL>[http://atlas.gc.ca/cgi-bin/atlaswms\_en?VERSION=1.1.0&amp;request=GetCapabilities](http://atlas.gc.ca/cgi-bin/atlaswms_en?VERSION=1.1.0&amp;request=GetCapabilities)</capabilitiesURL>
-</wmsStore>
+    <capabilitiesURL>[http://atlas.gc.ca/cgi-bin/atlaswms\_en?VERSION=1.1.0&amp;request=GetCapabilities](http://atlas.gc.ca/cgi-bin/atlaswms_en?VERSION=1.1.0&amp;request=GetCapabilities)</capabilitiesURL>
+    </wmsStore>
 
-    and for a WMS layer:
+and for a WMS layer:
 
-    {code:xml}<wmsLayer>
+    <wmsLayer>
       <id>WMSLayerInfoImpl-4d27aabd:1285e50e612:-7fd3</id>
       <name>cirpolar_bound</name>
       <nativeName>cirpolar_bound</nativeName>
