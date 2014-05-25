@@ -10,13 +10,12 @@ for the latest project logos {info}
 
 &nbsp;The basic logo is:
 ![image](GeoServer_300.png)
-&nbsp;Several different sizes are attached for use.
+
+Several different sizes are attached for use.
 
 There are also ‘powered by’ buttons and logos:
 ![image](pbGS_80x31glow.png)
-&nbsp;
 ![image](pbGS-Bttn228x68.png)
-&nbsp;
 And buttons (various sizes also attached):
 
 ![image](GS-Bttn300.png)
