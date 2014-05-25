@@ -306,8 +306,7 @@ hierarchy.
 
 ##### BaseTestSupport Abstract Class
 
-[View
-source|[https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/test/GeoServerBaseTestSupport.java](https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/test/GeoServerBaseTestSupport.java)]
+[View source](https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/test/GeoServerBaseTestSupport.java)
 
 The base class for all test classes, playing the same role as the
 current `GeoServerAbtractTestSupport`. The primary responsibly of this
@@ -318,8 +317,7 @@ below.
 
 ##### SystemTestSupport Abstract Class
 
-[View
-source|[https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/test/GeoServerSystemTestSupport.java](https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/test/GeoServerSystemTestSupport.java)]
+[View source](https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/test/GeoServerSystemTestSupport.java)
 
 The base class for all system tests which is the equivalent of the
 current `GeoServerTestSupport`. This class creates the spring context
@@ -327,8 +325,7 @@ and performs all the same tasks as its predecessor.
 
 ##### MockTestSupport Abstract Class
 
-[View
-source|[https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/test/GeoServerMockTestSupport.java](https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/test/GeoServerMockTestSupport.java)]
+[View source](https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/test/GeoServerMockTestSupport.java)
 
 The base class for all mock tests. This class utilizes the
 `MockTestData` to create mock objects and as well provides utility
@@ -340,8 +337,7 @@ The same interface we have today, unmodified.
 
 ##### SystemTestData Class
 
-[View
-source|[https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/data/test/SystemTestData.java](https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/data/test/SystemTestData.java)]
+[View source](https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/data/test/SystemTestData.java)
 
 Plays the same role as the current `MockData`. This test sets up the
 system test data directory the same way was `MockData` however does so
@@ -350,8 +346,7 @@ format.
 
 ##### MockTestData Class
 
-[View
-source|[https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/data/test/MockTestData.java](https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/data/test/MockTestData.java)]
+[View source](https://github.com/jdeolive/geoserver/blob/fasttest/src/main/src/test/java/org/geoserver/data/test/MockTestData.java)
 
 Test data that provides a relatively complete “mock setup”. This
 includes mocking up the Catalog and GeoServer interfaces with mock

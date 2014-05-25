@@ -32,10 +32,8 @@ Proposal
 
 ### Quick Info
 
--   [current
-    patch](http://jira.codehaus.org/secure/attachment/58940/GEOS-4963.patch)
--   [github
-    branch|[https://github.com/jdeolive/geoserver/tree/security\_admin](https://github.com/jdeolive/geoserver/tree/security_admin)]
+-   [current patch](http://jira.codehaus.org/secure/attachment/58940/GEOS-4963.patch)
+-   [github branch](https://github.com/jdeolive/geoserver/tree/security_admin)
 
 The current security subsystem allows for an administrator to lock down
 access to an entire workspace, or a subset of layers within that
@@ -216,7 +214,8 @@ based on the rules allowing/disallowing admin accesss in
 Feedback
 --------
 
-||Issue/Concern||Resolution||
+|Issue/Concern|Resolution|
+|-------------|----------|
 |WorkspaceAccessLimits broken constructor, add an additional constructor
 coming up with a good default for the “adminable” flag| Came up with
 default for adminable flag by checking for admin role in current

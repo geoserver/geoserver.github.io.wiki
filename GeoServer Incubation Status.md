@@ -142,8 +142,7 @@ page of our developer documentation.
 **How many active developers are there? Are they from multiple
 organizations?**
 
-The complete list is on our github [members
-page|https://github.com/geoserver?tab=members]. We have 22 comitters
+The complete list is on our github [members page](https://github.com/geoserver?tab=members). We have 22 comitters
 listed, and more developers making contributions via github pull
 requests.
 

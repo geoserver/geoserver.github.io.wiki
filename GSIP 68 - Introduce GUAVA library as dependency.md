@@ -165,10 +165,8 @@ instead of
         return foo;
      }
 
-Here’s a [complete
-patch|[https://github.com/groldan/geoserver/commit/b66df1c84ffd43846c12432255617cbdb3d85816\#diff-1](https://github.com/groldan/geoserver/commit/b66df1c84ffd43846c12432255617cbdb3d85816#diff-1)]
-for using guava `Cache` in `ResourcePool`, and the [clean
-version|[https://github.com/groldan/geoserver/blob/guava\_resourcepool/src/main/src/main/java/org/geoserver/catalog/ResourcePool.java\#L159](https://github.com/groldan/geoserver/blob/guava_resourcepool/src/main/src/main/java/org/geoserver/catalog/ResourcePool.java#L159)]
+Here’s a [complete patch](https://github.com/groldan/geoserver/commit/b66df1c84ffd43846c12432255617cbdb3d85816#diff-1)
+for using guava `Cache` in `ResourcePool`, and the [clean version](https://github.com/groldan/geoserver/blob/guava_resourcepool/src/main/src/main/java/org/geoserver/catalog/ResourcePool.java#L159)
 of it.
 
 Although that patch is not strictly part of this proposal, it would be a

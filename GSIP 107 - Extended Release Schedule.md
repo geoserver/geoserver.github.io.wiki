@@ -65,8 +65,7 @@ Feedback
 --------
 
 Discussion looked at making stable releases more often, and less
-frequently for the maintenance phase. The [alternate
-scheduling|[https://docs.google.com/spreadsheet/ccc?key=0Aq3GF1EnUyHEdE9sVG54VzFpWHpXMmNlNkV0QjZVblE&usp=sharing](https://docs.google.com/spreadsheet/ccc?key=0Aq3GF1EnUyHEdE9sVG54VzFpWHpXMmNlNkV0QjZVblE&usp=sharing)]
+frequently for the maintenance phase. The [alternate scheduling](https://docs.google.com/spreadsheet/ccc?key=0Aq3GF1EnUyHEdE9sVG54VzFpWHpXMmNlNkV0QjZVblE&usp=sharing)
 resulted in the occasionally month with three releases and the idea was
 dropped.
 

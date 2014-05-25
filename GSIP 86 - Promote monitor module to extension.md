@@ -141,7 +141,6 @@ Jukka Rahkonen: +1
 Links
 -----
 
-[JIRA
-Task|[https://jira.codehaus.org/browse/GEOS-5538](https://jira.codehaus.org/browse/GEOS-5538)]
+[JIRA Task](https://jira.codehaus.org/browse/GEOS-5538)
 Email Discussion
 Wiki Page

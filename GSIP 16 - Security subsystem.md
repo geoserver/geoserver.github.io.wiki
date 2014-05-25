@@ -25,18 +25,9 @@ Change to various existing modules
 ({color:gray} being discussed, in progress, {color} **complete**,
 {color:gray} rejected, deferred {color})
 
-#### Links
-
-[Framework research page|GEOSDEV:Geoserver authentication and
-authorization subsystem]
-[Prototype description page|GEOSDEV:Geoserver security implementation,
-initial version]
-
 #### Email discussion/Other wiki discussions
 
 [http://www.nabble.com/GSIP-16%2C-Geoserver-security.-Feedback-required-tf3679752.html\#a10283409](http://www.nabble.com/GSIP-16%2C-Geoserver-security.-Feedback-required-tf3679752.html#a10283409)
-[GEOSDEV:Geoserver authentication and authorization subsystem]
-[GEOSDEV:Geoserver security implementation, initial version]
 [http://www.nabble.com/GSIP-16%2C-security-framework.-Call-for-vote-tf3753211.html](http://www.nabble.com/GSIP-16%2C-security-framework.-Call-for-vote-tf3753211.html)
 
 #### Voting History

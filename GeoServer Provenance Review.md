@@ -5,24 +5,15 @@ GeoServer code providence review, covering issues raised for each module
 in GeoServer. The goal here is to check the headers (fill them in if
 needed) and confirm that the information is correct. We can also list
 JIRA issues against any inconsistencies discouvered.
-{section}
-{column}
-**Table of Contents**
 
-{toc}
-
-{column}
-{column}
-**Key**
+|**Key**| Definition |
+|-------|------------|
 | | not checked yet |
 | (!) | check in progress |
-| (!)(x) | check is stuck, header or license requires developer
-attention |
+| (!)(x) | check is stuck, header or license requires developer attention |
 | (/)(/) | checked, all clear |
 | (/)(!) | checked, warning (missing information) |
 | (/)(x) | checked, fix me! requires developer attention |
-{column}
-{section}
 
 Manual Review
 =============

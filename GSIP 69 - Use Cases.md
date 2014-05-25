@@ -9,22 +9,19 @@ should cover most situations where the main scalability and/or
 performance bottle neck is in the Catalog’s client code and not in the
 Catalog’s ability to serve large amounts of configuration objects.
 
-\# [Secure Catalog
-Decorator](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Cases#GSIP69-UseCases-SecureCatalogImpl)
+\# [Secure Catalog Decorator](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Cases#GSIP69-UseCases-SecureCatalogImpl)
 : a full scan of `Catalog` resources is performed on each
 `get\*():<List>` request and a separate list is built for the current
 user’s accessible objects, even if the `Catalog` returns an immutable
 list, affecting both memory consumption and processing time.
-\# [Wicket User
-Interface](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Cases#GSIP69-UseCases-wicket)
+\# [Wicket User Interface](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Cases#GSIP69-UseCases-wicket)
 : Home page gets the whole list of workspaces, stores, and layers only
 to get their size. `Catalog` resource list pages (e.g. `LayerPage`,
 `StorePage`, etc) do so to a) return the iterator for the current page
 of data, b) obtain the full list of objects, c) obtain the filtered list
 of objects, d) obtain the total number of objects, e) obtain the
 filtered number of objects.
-\# [WMS
-GetCapabilities](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Cases#GSIP69-UseCases-wmscapabilities)
+\# [WMS GetCapabilities](http://geoserver.org/display/GEOS/GSIP+69+-+Use+Cases#GSIP69-UseCases-wmscapabilities)
 : Generation of a WMS Capabilities document implies fetching the full
 list of layers multiple times, in order to a)filter the layer list based
 on the request’s `NAMESPACE` parameter, b)calculate the layer list’s
@@ -250,6 +247,5 @@ anonymous user would perhaps bring the higher benefit at the lower cost.
 <hr/>
 {html}
 {quote}
-Return to the [main proposal page|GSIP 69 - Catalog scalability
-enhancements]
+Return to the (main proposal page)[GSIP 69 - Catalog scalability enhancements)
 {quote}

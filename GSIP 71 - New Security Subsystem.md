@@ -46,14 +46,11 @@ Proposal
 
 ### Quick Info
 
--   [github
-    branch|[https://github.com/jdeolive/geoserver/tree/security](https://github.com/jdeolive/geoserver/tree/security)]
--   [derived
-    patch](http://jira.codehaus.org/secure/attachment/58935/GEOS-4554.patch.gz)
+-   [github branch](https://github.com/jdeolive/geoserver/tree/security)
+-   [derived patch](http://jira.codehaus.org/secure/attachment/58935/GEOS-4554.patch.gz)
 -   [documentation](http://echobase.opengeo.org/~jdeolive/geoserver_docs/)
-    -   [backend](http://echobase.opengeo.org/~jdeolive/geoserver_docs/security/index.html)
-        ,
-        [ui](http://echobase.opengeo.org/~jdeolive/geoserver_docs/webadmin/security/index.html)
+-   [backend](http://echobase.opengeo.org/~jdeolive/geoserver_docs/security/index.html)
+-   [ui](http://echobase.opengeo.org/~jdeolive/geoserver_docs/webadmin/security/index.html)
 
 ### GeoServerSecurityManager
 
@@ -395,14 +392,6 @@ password. The only constraint it places is a minimum length of 8
 characters, which is required in order to password protect the keystore.
 
 Password policies explained in more detail above.
-
-Feedback
---------
-
-||Issue/Concern||Resolution||
-|Developer docs| |
-|User doc tweaks| |
-|JCE policy jars not available everywhere, state that| |
 
 Backwards Compatibility
 -----------------------

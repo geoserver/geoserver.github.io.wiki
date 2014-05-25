@@ -61,8 +61,7 @@ base;
 satisfactorily solve the problems described in the use cases;
 - Design Catalog API enhancements that fulfill the
 requirements;
-- To **validate the API design** by providing more than one [concrete
-backend implementation|\#api\_validation], and to upgrade the
+- To **validate the API design** by providing more than one concrete backend implementation, and to upgrade the
 `Catalog` client code from the exemplary use cases.
 - To provide general guidelines on how and when
 to progressively adopt the new API methods.
@@ -79,8 +78,6 @@ edit the configuration objects.
 
 Use Case Drivers
 ----------------
-
-{excerpt-include:GSIP 69 - Use Cases|nopanel=true}
 
 Check the [GSIP 69 - Use Cases] page for further detail.
 
@@ -113,12 +110,7 @@ proposal:
 Proposed Catalog API extensions
 -------------------------------
 
-{quote}
-The following is a summary of the API proposal. Check the [GSIP 69 - API
-Proposal] page for further detail.
-{quote}
-
-{excerpt-include:GSIP 69 - API Proposal|nopanel=true}
+Check the [GSIP 69 - API Proposal](GSIP 69 - API Proposal) page for further detail.
 
 API Validation
 --------------
@@ -131,7 +123,7 @@ its implementability and effectiveness.
 
 ### Migration of identified sample offending code
 
-{excerpt-include:GSIP 69 - Use Case Code Migration|nopanel=true}
+[GSIP 69 - Use Case Code Migration](GSIP 69 - Use Case Code Migration)
 
 ### Multiple Back-End Implementations
 
@@ -139,8 +131,7 @@ In addition to the [default Catalog
 implementation](http://geoserver.org/display/GEOS/GSIP+69+-+API+Proposal#GSIP69-APIProposal-DefaultImplementation)
 , a JDBC based catalog and configuration storage has been developed.
 
-The current prototype for the JDBC backend is located at [this github
-branch|https://github.com/groldan/geoserver/tree/GSIP69/src/community/jdbcconfig].
+The current prototype for the JDBC backend is located at [this github branch](https://github.com/groldan/geoserver/tree/GSIP69/src/community/jdbcconfig).
 The *jdbcconfig* community module is based on the *spring-jdbc*
 framework, and utilizes a RDBMS (either H2 or PostgreSQL at the time of
 writing) as a key/value store with extra indices for Catalog objects
@@ -256,5 +247,4 @@ Links
  **\* 
 **\*
 [[http://osgeo-org.1560.n6.nabble.com/Re-GSIP-69-Catalog-scalability-enhancements-proof-of-concept-tc4936635.html](http://osgeo-org.1560.n6.nabble.com/Re-GSIP-69-Catalog-scalability-enhancements-proof-of-concept-tc4936635.html)]
-* [Current development
-branch|[https://github.com/groldan/geoserver/tree/GSIP69/](https://github.com/groldan/geoserver/tree/GSIP69/)]
+* [Current development branch](https://github.com/groldan/geoserver/tree/GSIP69/)

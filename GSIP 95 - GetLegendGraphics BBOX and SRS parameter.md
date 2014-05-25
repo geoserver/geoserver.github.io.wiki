@@ -25,7 +25,8 @@ When dealing with complicated styles (1000 line+) the GetLegendGraphic
 response becomes un-usable due to the large number of Rules involved.
 While there is some support for a SCALE parameter to automatically
 filter Rules, this is still not sufficient for complicated styles. 
-|| Example ||
+| Example |
+|---------|
 | ![image](GeolUnitGetLegendGraphic.png|thumbnail) |
 
 This proposal is to cut down the GetLegendGraphic result reflect only
@@ -41,7 +42,8 @@ This proposal intends to treat GetLegendGraphics in a similar fashion to
 GetFeatureInfo (providing additional parameters from the associated
 GetMapRequest to allow the result to more accurately be determined).
 
-|| BEFORE || AFTER |
+| BEFORE | AFTER |
+|--------|-------|
 | ![image](TigerNY.png) ]( ![image)(TigerNYFiltered.png) |
 
 The above style can be simplified using the SCALE parameter, however

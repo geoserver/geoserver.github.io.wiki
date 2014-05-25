@@ -83,8 +83,7 @@ interface are deprecated.
 
 #### GeoServer
 
-A new method [getSettings
-()|[https://github.com/jdeolive/geoserver/blob/workspace\_settings/src/main/src/main/java/org/geoserver/config/GeoServer.java\#L72](https://github.com/jdeolive/geoserver/blob/workspace_settings/src/main/src/main/java/org/geoserver/config/GeoServer.java#L72)]
+A new method [getSettings](https://github.com/jdeolive/geoserver/blob/workspace_settings/src/main/src/main/java/org/geoserver/config/GeoServer.java#L72)
 is added to the `GeoServer` facade. Along with some new methods for
 adding,saving, and removing a `SettingsInfo` instance.
 

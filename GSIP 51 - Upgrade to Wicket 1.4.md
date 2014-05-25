@@ -40,8 +40,7 @@ Backwards Compatibility
 -----------------------
 
 Wicket 1.4 will undoubtedly break any code written against wicket 1.3.
-The changes are mechanical and described in the wicket [migration
-guide|https://cwiki.apache.org/WICKET/migrating-to-wicket–14.html].
+The changes are mechanical and described in the wicket [migration guide](https://cwiki.apache.org/WICKET/migrating-to-wicket–14.html).
 
 Voting
 ------

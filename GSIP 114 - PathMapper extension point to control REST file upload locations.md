@@ -127,8 +127,7 @@ Feedback
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
 
--   [geoserver-devel
-    discussion|[https://www.mail-archive.com/geoserver-devel@lists.sourceforge.net/msg24915.html](https://www.mail-archive.com/geoserver-devel@lists.sourceforge.net/msg24915.html)]
+-   [geoserver-devel discussion](https://www.mail-archive.com/geoserver-devel@lists.sourceforge.net/msg24915.html)
 
 Backwards Compatibility
 -----------------------

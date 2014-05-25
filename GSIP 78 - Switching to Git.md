@@ -96,7 +96,6 @@ Simone Giannecchini: +1
 Links
 -----
 
-[JIRA
-Task|[https://jira.codehaus.org/browse/GEOS-5200](https://jira.codehaus.org/browse/GEOS-5200)]
+[JIRA Task](https://jira.codehaus.org/browse/GEOS-5200)]
 Email Discussion
 Wiki Page

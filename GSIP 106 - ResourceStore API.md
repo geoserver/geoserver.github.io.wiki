@@ -95,8 +95,7 @@ watcher? A: Yes events are scheduled for phase 2.
 similar approach will be needed to ensure we do not check the database
 100 times in a second.
 
-Feedback on [pull request
-531|[https://github.com/geoserver/geoserver/pull/531](https://github.com/geoserver/geoserver/pull/531)]
+Feedback on [pull request 531](https://github.com/geoserver/geoserver/pull/531)]
 ResourceStore:
 * Can resource be null? ResourceStore should return a Resource, throw
 IllegalArgumentException when faced with an invalid path.
@@ -105,30 +104,27 @@ no!
 * Resources.EMPTY is confusing. Replaced with ResourceStore.EMPTY
 * Variable names: hard to at a glance if a **res** variable is Resource
 or ResourceInfo.
-|| local varaible || Type || Note ||
+| local variable | Type | Note |
+|----------------|------|------|
 | resource | Resource | |
 | directory | Resource | |
 | location | String | File location (used in GeoServerResourceLoader) |
 | path | String | Resource path |
 
-Feedback on [pull request
-538|[https://github.com/geoserver/geoserver/pull/538](https://github.com/geoserver/geoserver/pull/538)]
+Feedback on [pull request 538](https://github.com/geoserver/geoserver/pull/538)]
 Lock:
 * lack of GWC header? Andrea clarified code created in 2012
 * user interface for changing lock strategy? done
 
-Feedback on [pull request
-562|[https://github.com/geoserver/geoserver/pull/562](https://github.com/geoserver/geoserver/pull/562)]
+Feedback on [pull request 562](https://github.com/geoserver/geoserver/pull/562)]
 ResourceListener:
 * aaime: simplify Content and Content.Read
 
-Feedback on [pull request
-568|[https://github.com/geoserver/geoserver/pull/568](https://github.com/geoserver/geoserver/pull/568)]
+Feedback on [pull request 568](https://github.com/geoserver/geoserver/pull/568)]
 Migrate GeoserverDataDirectory:
 * kevin: Make GeoServerExtensions as easy to use as
 GeoserverDataDirectory
-* [GeoServerExtensionsHelper
-discussion](http://osgeo-org.1560.x6.nabble.com/GeoServerExtensions-and-testing-tt5136336.html)
+* [GeoServerExtensionsHelper discussion](http://osgeo-org.1560.x6.nabble.com/GeoServerExtensions-and-testing-tt5136336.html)
 * (fixed) [GEOS–6461](http://jira.codehaus.org/browse/GEOS-6461)
 GeoServerPersister stray namespace and workspace files
 

@@ -26,9 +26,8 @@ Links
 
 #### Proposed By
 
-[Alessio Fabiani|Andrea Aime
-
-[Simone Giannecchini| Andrea Aime
+Alessio Fabiani
+Simone Giannecchini
 
 #### Assigned to Release
 

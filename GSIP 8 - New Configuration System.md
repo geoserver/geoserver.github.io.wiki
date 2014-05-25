@@ -157,7 +157,8 @@ AFTER:
 This process is repeated for all config objects. The following mappings
 are made:
 
-||old||new||
+|old|new|
+|---|---|
 |org.geoserver.vfny.global.Data|org.geoserver.catalog.Catalog|
 |org.geoserver.vfny.global.DataStoreInfo|org.geoserver.catalog.DataStoreInfo|
 |org.geoserver.vfny.global.FeatureTypeInfo|org.geoserver.catalog.FeatureTypeInfo|
@@ -180,7 +181,7 @@ automatically persists the configuration beans.
 See the following page for details:
 * [Configuration Persistence]
 *
-[[http://docs.codehaus.org/display/GEOS/Configuration+Persistance](http://docs.codehaus.org/display/GEOS/Configuration+Persistance)]
+[http://docs.codehaus.org/display/GEOS/Configuration+Persistance](http://docs.codehaus.org/display/GEOS/Configuration+Persistance)
 (old website)
 
 ### Summary of Changes

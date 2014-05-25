@@ -52,8 +52,7 @@ core development team are becoming more frequent.
 Like GeoTools, we should have a formal way to handle community modules
 that strikes a good balance between the will of being open to the world
 and the need to keep version control access controlled and code quality
-acceptable. For reference, here is the GeoTools way to [create a new
-module|GEOT:Creating your own Module].
+acceptable. 
 
 Proposal
 --------
@@ -76,8 +75,7 @@ module, failure to comply with this requirement will be addressed by the
 PSC and svn access may be temporarily or definitively suspended.
 * If the new module is meant to become a part of the standard GeoServer
 distribution the following extra steps must be followed:
-* the mantainer shall sign a [CLA|GSIP 15 - Contributor Agreements and
-Supporting Documentation]
+* the mantainer shall sign a [CLA](GSIP 15 - Contributor Agreements and Supporting Documentation)
 * the PSC should express a positive vote on the module inclusion
 
 Implementation
@@ -97,4 +95,4 @@ None found so far.
 Participants
 ------------
 
-[Andrea Aime|Andrea Aime
+Andrea Aime

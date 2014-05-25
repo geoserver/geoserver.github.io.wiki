@@ -37,10 +37,8 @@ Proposal
 
 ### Quick Info
 
--   [current
-    patch](http://jira.codehaus.org/secure/attachment/58937/GEOS-4962.patch)
--   [github
-    branch|[https://github.com/jdeolive/geoserver/tree/workspace\_stylelg](https://github.com/jdeolive/geoserver/tree/workspace_stylelg)]
+-   [current patch](http://jira.codehaus.org/secure/attachment/58937/GEOS-4962.patch)
+-   [github branch](https://github.com/jdeolive/geoserver/tree/workspace_stylelg)
 
 ### API Changes
 
@@ -162,7 +160,8 @@ layergroups/
 Feedback
 --------
 
-||Issue/Concern||Resolution||
+|Issue/Concern|Resolution|
+|-------------|----------|
 |Breaking ResourceAccessManager api, since there are some depending
 projects implementing the interface| Added abstract base class for
 ResourceAccessManagers |
@@ -196,7 +195,6 @@ Simone Giannecchini:
 Links
 -----
 
-[JIRA
-Task|[https://jira.codehaus.org/browse/GEOS-4962](https://jira.codehaus.org/browse/GEOS-4962)]
+[JIRA Task](https://jira.codehaus.org/browse/GEOS-4962)
 Email Discussion
 Wiki Page

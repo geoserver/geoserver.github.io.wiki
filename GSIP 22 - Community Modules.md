@@ -87,9 +87,7 @@ users or developers.
 **2. Get Version Control Access**
 
 The next step is to create the community module in the subversion
-repository. To do this you need to be granted commit status. The process
-for signing up for version control access is defined [here|GEOSDOC:1
-Getting Commit Status].
+repository. To do this you need to be granted commit status. 
 
 (![image]() It is important to note that once you are granted commit status it is limited to the community module only.
 

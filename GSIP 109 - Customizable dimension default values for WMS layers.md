@@ -193,14 +193,9 @@ Simone Giannecchini: +1
 Links
 -----
 
--   [Jira task
-    GEOS–6383|[https://jira.codehaus.org/browse/GEOS-6383](https://jira.codehaus.org/browse/GEOS-6383)]
--   [Geoserver pull request
-    \#503|[https://github.com/geoserver/geoserver/pull/530](https://github.com/geoserver/geoserver/pull/530)]
--   [Email
-    Discussion](http://osgeo-org.1560.x6.nabble.com/Managing-default-value-in-wms-dimensions-starting-to-get-a-number-of-ad-hoc-solutions-td5095644.html#a5095689)
--   [Examples of DimensionInfo XStream serializations with default
-    value|[https://github.com/ilkkarinne/geoserver/wiki/DimensionInfo-examples-with-default-dim-value](https://github.com/ilkkarinne/geoserver/wiki/DimensionInfo-examples-with-default-dim-value)]
--   [Excerpts of the capabilities documents with the exposed default
-    values|[https://github.com/ilkkarinne/geoserver/wiki/Default-attribute-value-in-WMS-Capabilities](https://github.com/ilkkarinne/geoserver/wiki/Default-attribute-value-in-WMS-Capabilities)]
+-   [Jira task GEOS–6383](https://jira.codehaus.org/browse/GEOS-6383)
+-   [Geoserver pull request #530](https://github.com/geoserver/geoserver/pull/530)
+-   [Email Discussion](http://osgeo-org.1560.x6.nabble.com/Managing-default-value-in-wms-dimensions-starting-to-get-a-number-of-ad-hoc-solutions-td5095644.html#a5095689)
+-   [Examples of DimensionInfo XStream serializations with default value](https://github.com/ilkkarinne/geoserver/wiki/DimensionInfo-examples-with-default-dim-value)
+-   [Excerpts of the capabilities documents with the exposed default values](https://github.com/ilkkarinne/geoserver/wiki/Default-attribute-value-in-WMS-Capabilities)
 

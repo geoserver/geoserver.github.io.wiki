@@ -158,23 +158,17 @@ Configuration for `LayerGroupInfo` is contributed by a
 
 ![image](layergroup.png)
 
-The three of them sharing the same [Wicket
-panel|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/web/wms/src/main/java/org/geoserver/wms/web/publish/LayerAuthoritiesAndIdentifiersPanel.java](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/web/wms/src/main/java/org/geoserver/wms/web/publish/LayerAuthoritiesAndIdentifiersPanel.java)]
+The three of them sharing the same [Wicket panel](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/web/wms/src/main/java/org/geoserver/wms/web/publish/LayerAuthoritiesAndIdentifiersPanel.java)
 
-Finally, both the [WMS
-1.1.1|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/wms/src/main/java/org/geoserver/wms/capabilities/GetCapabilitiesTransformer.java\#L1366](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/wms/src/main/java/org/geoserver/wms/capabilities/GetCapabilitiesTransformer.java#L1366)]
-and [WMS
-1.3.0|[https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/wms/src/main/java/org/geoserver/wms/capabilities/Capabilities\_1\_3\_0\_Transformer.java\#L1286](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/wms/src/main/java/org/geoserver/wms/capabilities/Capabilities_1_3_0_Transformer.java#L1286)]
-GetCapabilities transformers are updated to output `AuthorityURL` and
-`Identifier` elements for the root Layer, and each specific
-`LayerInfo` and `LayerGroupInfo`.
+Finally, both the [WMS 1.1.1](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/wms/src/main/java/org/geoserver/wms/capabilities/GetCapabilitiesTransformer.java#L1366)
+and [WMS 1.3.0](https://github.com/groldan/geoserver-2.1.x/blob/GEOS-4491/wms/src/main/java/org/geoserver/wms/capabilities/Capabilities_1_3_0_Transformer.java#L1286)
+GetCapabilities transformers are updated to output `AuthorityURL` and `Identifier` elements for the root Layer, and each specific`LayerInfo` and `LayerGroupInfo`.
 
 Backwards Compatibility
 -----------------------
 
 On the stable 2.1.x series we don’t want to change the serialization
-format for `wms.xml`, `layer.xml` and
-`layergroups/<layer group>.xml`.
+format for `wms.xml`, `layer.xml` and `layergroups/<layer group>.xml`.
 
 The serialized form on the 2.2.x series would be:
 
