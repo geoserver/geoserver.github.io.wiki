@@ -106,7 +106,8 @@ For example, from the root of the GeoServer source tree:
 *4. Add a Maven POM*
 
 Every module in the build requires a maven pom file, `pom.xml`. Use the following as a template:
-{code:title=pom.xml}
+
+````
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
   <modelVersion>4.0.0</modelVersion>
@@ -129,16 +130,17 @@ GeoServer version~~-\>
 <!-- add any dependencies your module has here -->
 </dependencies>
 </project>
+````
 
+Add the file to the root of your new module. IE `myCommunityModule/pom.xml`.
 
-    Add the file to the root of your new module. IE `myCommunityModule/pom.xml`.
+*5. Add a Build Profile*
 
-    *5. Add a Build Profile*
+The final step involves adding the new module to the maven build, and in particular adding a *build profile* for it. To do this:
 
-    The final step involves adding the new module to the maven build, and in particular adding a *build profile* for it. To do this:
+* Edit `community/pom.xml` and add the following inside of the `<profiles>` element:
 
-    # Edit `community/pom.xml` and add the following inside of the `<profiles>` element:
-
+````
 <profiles>
  …
  <profile>
@@ -148,9 +150,11 @@ GeoServer version~~-\>
  </modules>
  </profile>
  </profiles>
+````
 
-    # Edit `web/pom.xml` and add the following inside of the `<profiles>` element:
+* Edit `web/pom.xml` and add the following inside of the `<profiles>` element:
 
+````
 <profiles>
  …
  <profile>
@@ -164,106 +168,110 @@ GeoServer version~~-\>
  </dependencies>
  </profile>
  </profiles>
+````
+
+(!) If your community module depends on any other community modules, they too should be included in the profile definition
+(!) Ensure that the name of the profile matches the name of the community module
 
 
-    (!) If your community module depends on any other community modules, they too should be included in the profile definition
-    (!) Ensure that the name of the profile matches the name of the community module
 
+h3. Promoting a Community Module
 
+Once a community modules becomes "stable", it may be promoted to a core or extension module. Which depends on the nature of the community module. If the module is plug-in based (ie. it provides functionality that some users may want, but others may not) then it should become an extension. Otherwise it should become a core module.
 
-    h3. Promoting a Community Module
+h4. Requirements
 
-    Once a community modules becomes "stable", it may be promoted to a core or extension module. Which depends on the nature of the community module. If the module is plug-in based (ie. it provides functionality that some users may want, but others may not) then it should become an extension. Otherwise it should become a core module.
+The following properties must hold true in order to promote a community module:
 
-    h4. Requirements
+*1. The module has at least a "handful" of users.*
 
-    The following properties must hold true in order to promote a community module:
+In order to avoid cluttering the main code base, only those community modules which are of interest to at least 3 users (this may include the maintainer) are promoted.
 
-    *1. The module has at least a "handful" of users.*
+*2. The module has a designated and active maintainer.* 
 
-    In order to avoid cluttering the main code base, only those community modules which are of interest to at least 3 users (this may include the maintainer) are promoted.
+Every core and extension module requires a module maintainer. The job of the maintainer is to fix bugs and address issues which arise with the module. If a community module is promoted and the maintainer "drops off", the module is in danger of being demoted back to community status. See Demoting a Community Module for more details.
 
-    *2. The module has a designated and active maintainer.* 
+*3. The module is considered "stable" by the majority of the PSC.*
 
-    Every core and extension module requires a module maintainer. The job of the maintainer is to fix bugs and address issues which arise with the module. If a community module is promoted and the maintainer "drops off", the module is in danger of being demoted back to community status. See Demoting a Community Module for more details.
+A module will only be promoted if it is deemed "stable" by the majority of the PSC. Those PSC members deeming it "unstable" must provide a reasonable justification for the assertion. 
 
-    *3. The module is considered "stable" by the majority of the PSC.*
+*4. The module maintains 40% test coverage.*
 
-    A module will only be promoted if it is deemed "stable" by the majority of the PSC. Those PSC members deeming it "unstable" must provide a reasonable justification for the assertion. 
+A minimum of 40% test coverage must be maintained by the module in order to be promoted. Of course higher coverage is encouraged. The more test coverage a community module the more credibility it gets.
 
-    *4. The module maintains 40% test coverage.*
+*5. The module has no IP violations.*
 
-    A minimum of 40% test coverage must be maintained by the module in order to be promoted. Of course higher coverage is encouraged. The more test coverage a community module the more credibility it gets.
+The module must not contain any code with a license or copyright that violates the GPL.
 
-    *5. The module has no IP violations.*
+*6. The module has a page on the Wiki.*
 
-    The module must not contain any code with a license or copyright that violates the GPL.
+Each module needs a page on the wiki documenting its function and usage. Tutorials and walk-throughs are encouraged.
 
-    *6. The module has a page on the Wiki.*
+*7. The maintainer has signed the GeoServer Contributor Agreement.*
 
-    Each module needs a page on the wiki documenting its function and usage. Tutorials and walk-throughs are encouraged.
+The Open Planning Project (TOPP) retains all copyright on code released as part of GeoServer. Since core and extension modules are released along with the rest of GeoServer, the maintainer of said modules must agree to assign copyright of code to TOPP.
 
-    *7. The maintainer has signed the GeoServer Contributor Agreement.*
+h4. Process
 
-    The Open Planning Project (TOPP) retains all copyright on code released as part of GeoServer. Since core and extension modules are released along with the rest of GeoServer, the maintainer of said modules must agree to assign copyright of code to TOPP.
+*1. Submit a GeoServer Improvement Proposal*
 
-    h4. Process
+To promote a community module the contributor must create a [GeoServer Improvement Proposal](GEOSDOC:2 GeoServer Improvement Proposal) (GSIP). The proposal must then go through the regular feedback and voting process. 
 
-    *1. Submit a GeoServer Improvement Proposal*
+*2. Move the Module*
 
-    To promote a community module the contributor must create a [GeoServer Improvement Proposal](GEOSDOC:2 GeoServer Improvement Proposal) (GSIP). The proposal must then go through the regular feedback and voting process. 
+Once the proposal is accepted, the next step is to move the module out of the community space. Where the module ends up depends on wether it is being promoted to a core module, or an extension.
 
-    *2. Move the Module*
+_Core Modules_
 
-    Once the proposal is accepted, the next step is to move the module out of the community space. Where the module ends up depends on wether it is being promoted to a core module, or an extension.
+Core modules live under the root of the source tree. 
 
-    _Core Modules_
-
-    Core modules live under the root of the source tree. 
-
+````
 [geoserver]% svn move community/myCommunityModule .
 [geoserver]% svn commit -m “promoting my community module to a core
 module” myCommunityModule community/
+````
 
+_Extensions_
 
-    _Extensions_
-
-    Extension modules live under the `extension` directory, under the root of the source tree.
+Extension modules live under the `extension` directory, under the root of the source tree.
 
 [geoserver]% svn move community/myCommunityModule extension
 [geoserver]% svn commit -m “promoting my community module to an
 extension” extension community
 
 
-    *3. Update the Build*
+*3. Update the Build*
 
-    Once the module has been moved, the maven build must be updated.
+Once the module has been moved, the maven build must be updated.
 
-    _Core Modules_
+_Core Modules_
 
-    # Edit `community/pom.xml` and remove the profile for the community module
-    # Edit `pom.xml` under the root of the source tree and add a module entry
+* Edit `community/pom.xml` and remove the profile for the community module
+* Edit `pom.xml` under the root of the source tree and add a module entry
 
+````
 <modules>
  …
  <module>myCommunityModule</module>
  </modules>
+```
 
-    # Edit `web/pom.xml` and move the dependency on the community module into the main dependencies section of the pom. Then remove the profile.
+* Edit `web/pom.xml` and move the dependency on the community module into the main dependencies section of the pom. Then remove the profile.
 
-    _Extensions_
+_Extensions_
 
-    # Copy the profile for the community module from `community/pom.xml` to `extension/pom.xml`
-    # Remove the profile from `community/pom.xml`
+* Copy the profile for the community module from `community/pom.xml` to `extension/pom.xml`
+* Remove the profile from `community/pom.xml`
 
-    *4. Update the Release Process*
+*4. Update the Release Process*
 
-    The next step is to include the new module in the release process.
+The next step is to include the new module in the release process.
 
-    _Core Modules_
+_Core Modules_
 
-    # Edit `release/src.xml` and add an `<include>` for the module:
+* Edit `release/src.xml` and add an `<include>` for the module:
 
+````
 …
  <moduleSets>
  <moduleSet>
@@ -272,17 +280,18 @@ extension” extension community
  </moduleSet>
  </moduleSets>
  …
+````
 
+_Extensions_
 
-    _Extensions_
+* Create a new directory under `release/extensions` which matches the name of the extension
+* Add the following to new the directory:
+* A license called '<module>-LICENSE.txt' which contains the license for the extension
+* **Don't skip this step!** A readme called '<module>-README.txt' which contains instructions on how to install the extension
+* Any "static" files that are required by the extension (example would be a proprietary driver not available for download via maven)
+* Create a release descriptor called 'ext-<module>.xml' under the `release` directory which follows the following structure (where "%module%" is the name of the module):
 
-    # Create a new directory under `release/extensions` which matches the name of the extension
-    # Add the following to new the directory:
-    #* A license called '<module>-LICENSE.txt' which contains the license for the extension
-    #* *{color:red}Don't skip this step!{color}* A readme called '<module>-README.txt' which contains instructions on how to install the extension
-    #* Any "static" files that are required by the extension (example would be a proprietary driver not available for download via maven)
-    # Create a release descriptor called 'ext-<module>.xml' under the `release` directory which follows the following structure (where "%module%" is the name of the module):
-
+````
 <assembly>
  <id>%module%</id>
  <formats>
@@ -313,11 +322,13 @@ extension” extension community
  </fileSet>
  </fileSets>
 </assembly>
+```
 
-    #* Add additional `include` elements in the second `fileSet` for the jar dependencies of the module
-    #* Add additional `include` elements in the third `fileSet` for the static file dependencies of the module
-    # Add a dependency from `release/pom.xml` to the extension module:
+* Add additional `include` elements in the second `fileSet` for the jar dependencies of the module
+* Add additional `include` elements in the third `fileSet` for the static file dependencies of the module
+* Add a dependency from `release/pom.xml` to the extension module:
 
+````
 <dependencies>
  …
 
@@ -347,8 +358,8 @@ extension” extension community
  </descriptors>
  </configuration>
  </plugin>
+````
 
-<pre>
 **5. Update the Documentation**
 
 The final step in the process is to add the wiki page for the module to
@@ -359,12 +370,11 @@ documentation revamp occurs update this section.
 
 *Core Modules*
 
-\_Extensions
+_Extensions
 
 **6. Download the Contributor Agreement**
 
-Download and fill out the [GeoServer Contributor Agreement
-Form](http://geoserver.org/download/attachments/819262/assignment_agreement.pdf?version=1)
+Download and fill out the [GeoServer Contributor Agreement Form](http://geoserver.org/download/attachments/819262/assignment_agreement.pdf?version=1)
 . To submit it follow the instructions on the form itself.
 
 ### Demoting a Community Module
