@@ -56,7 +56,7 @@ used to indicate all layers in the namespace.
 * *permission* indicates the type of access permission
 **\* ‘r’ - indicates read access permission
 **\* ‘w’ - indicates write access permission
-* *ROLE*\\\#\\\_ are the names of roles (defined in the user.properties
+* *ROLE*\#\_ are the names of roles (defined in the user.properties
 file). The wildcard \* is used to indicate the permission is applied to
 all users, including anonymous users.
 
@@ -64,8 +64,8 @@ Rules:
 * Each entry must have a unique combination of namespace, layer, and
 permission values.
 * If a permission at the global level is not specified, global
-permissions are assumed to allow read/write access, i.e. `**.**.r=\\\*
-and/or **.**.w=\\**`
+permissions are assumed to allow read/write access, i.e. `**.**.r=\*
+and/or **.**.w=**`
 ** If a permission for a namespace is not specified, it inherits
 permissions from the global specification.
 * If a permission for a layer is not specified, it inherits permissions
@@ -92,35 +92,38 @@ purposes.
 
 The following entries demonstrate configuring GeoServer so that it is
 primarily a read-only server.
-{code:title=GEOSERVER*DATA*DIR/security/layers.properties}
+
+````
 **.**.r=\*
 **.**.w=NO*ONE
 private.**.r=TRUSTED*ROLE
 private.\*.w=TRUSTED*ROLE
 topp.congress*district.w=STATE*LEGISLATORS
-<pre\>
+````
+
 in this scenario here is the map of roles to permissions:
-|| || private.\\** \\\\ || topp.\\\* || topp.congress*district || (all
-other namespaces) \\\\ ||
+| | private.*  || topp.\* || topp.congress*district || (all
+other namespaces)  ||
 | NO*ONE |*(no access)\_ | w | *\_ | w |
 | TRUSTED*ROLE | r/w | r | *r* | r |
-| STATE*LEGISLATURES \\\\ |*(no access)\_ | r | r/w | r |
-| (all other users) \\\\ | \_(no access)\_ | r | r | r |
+| STATE*LEGISLATURES  |*(no access)\_ | r | r/w | r |
+| (all other users)  | \_(no access)\_ | r | r | r |
 
 ### Example configuration for locking down GeoServer
 
 The following entries demonstrate configuring GeoServer so that it is
 locked down.
-{code:title=GEOSERVER*DATA*DIR/security/layers.properties}
+
+````
 **.**.r=TRUSTED*ROLE
 **.**.w=TRUSTED*ROLE
 topp.**.r=**
 army.**.r=MILITAR*ROLE,TRUSTED*ROLE
 army.**.w=MILITAR*ROLE,TRUSTED*ROLE
+````
 
-</pre>
 in this scenario here is the map of roles to permissions:
-|| || topp.\\\* || army.\\\* || (all other namespaces) \\\\ ||
+|| || topp.\* || army.\* || (all other namespaces)  ||
 | TRUSTED*ROLE | r/w | r/w | r/w |
 | MILITAR*ROLE | r | r/w | *\_ |
 | | r |*(no access)\_ | \_(no access)\_ |
@@ -129,7 +132,8 @@ in this scenario here is the map of roles to permissions:
 
 The following entries demonstrate configuring GeoServer with global~~,
 namepace~~, and layer-level permissions.
-{code:title=GEOSERVER*DATA*DIR/security/layers.properties}
+
+````
 **.**.r=TRUSTED*ROLE
 **.**.w=NO*ONE
 topp.**.r=**
@@ -138,7 +142,8 @@ topp.states.w=NO*ONE
 topp.poly*landmarks.w=LAND*MANAGER*ROLE
 topp.militar*bases.r=MILITAR*ROLE
 topp.militar*bases.w=MILITAR*ROLE
-<pre\>
+````
+
 in this scenario here is the map of roles to permissions:
 || || topp.states || topp.poly*landmarks || topp.militar*bases || topp.
 || ||
@@ -148,23 +153,24 @@ in this scenario here is the map of roles to permissions:
 | USA*CITIZEN*ROLE | r |*r\_ | *\_ | r |*(no access)\_ |
 | LAND*MANAGER*ROLE | r | r/w | *\_ | r |*(no access)\_ |
 | (all other users) | *\_ |*r\_ | *\_ | r |*(no access)\_ |
+
 Note: The topp.states.w=NO*ONE is not needed, because this permission
 would be inherited from the global level, i.e.
 
-**.**.w=NO*ONE
-{noformat}
-\\\
+````
+*.*.w=NO*ONE
+```
 
 ### Example of an Invalid Configuration File
 
 The following set of entries would not be valid because the namespace,
 layer, permission combinations of the entries are not unique.
 
-</pre>
+````
 topp.state.rw=ROLE1
 topp.state.rw=ROLE2,ROLE3
+````
 
-<pre>
 Proposal, implementation
 ------------------------
 
@@ -198,7 +204,7 @@ be implemented as soon as the new configuration proposal lands on trunk
 Relationship with service layer security
 ----------------------------------------
 
-GeoServer 1.6.0\\+ sports service level security as described in the
+GeoServer 1.6.0+ sports service level security as described in the
 [user guide](http://geoserver.org/display/GEOSDOC/2.5) Security
 subsystem .
 The data level security builds on top of it, reusing user and role
