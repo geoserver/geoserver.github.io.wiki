@@ -39,50 +39,49 @@ We propose to create a new interface, tentatively called
 that is, to follow and manipulate the internal lifecycle of a GetMap
 request:
 
-{code:java}interface GetMapCallback {
+    interface GetMapCallback {
 
-/**\*
-** Marks the beginning of a GetMap request internal processing
-*/
- WebMapRequest initRequest (WebMapRequest request);
+    /**\*
+    ** Marks the beginning of a GetMap request internal processing
+    */
+     WebMapRequest initRequest (WebMapRequest request);
 
-/**\*
-** Called when the WMSMapContent is created (at this point the
-WMSMapContent 
-* is empty) On multidimensional requests against
-* multi-frame output formats (e.g. animated GIF) this method can be
-called 
-* multiple times, once per generated frame
-*/
- void initMapContent (WMSMapContent content);
+    /**\*
+    ** Called when the WMSMapContent is created (at this point the
+    WMSMapContent 
+    * is empty) On multidimensional requests against
+    * multi-frame output formats (e.g. animated GIF) this method can be
+    called 
+    * multiple times, once per generated frame
+    */
+     void initMapContent (WMSMapContent content);
 
-/**\*
-** Called before a layer gets added to the map content, allows the layer
-to be 
-* modified. If the returned value is null the layer will not be added
-to the 
-* map content
-*/
- Layer beforeLayer (WMSMapContent content, Layer layer);
+    /**\*
+    ** Called before a layer gets added to the map content, allows the layer
+    to be 
+    * modified. If the returned value is null the layer will not be added
+    to the 
+    * map content
+    */
+     Layer beforeLayer (WMSMapContent content, Layer layer);
 
-/**\*
-** Inspects and eventually manipulates the WMSMapContent, returning
-* a WMSMapContent that will be used for map rendering. 
-* In case of multi-frame output formats this method will be called
-* once per frame.
-*/
- WMSMapContent beforeRender (WMSMapContent mapContent);
+    /**\*
+    ** Inspects and eventually manipulates the WMSMapContent, returning
+    * a WMSMapContent that will be used for map rendering. 
+    * In case of multi-frame output formats this method will be called
+    * once per frame.
+    */
+     WMSMapContent beforeRender (WMSMapContent mapContent);
 
-/**\*
-** Called once when the rendering is completed, allows the output WebMap
-to be 
-* inspected, modified or replaced altogheter
-*/
- WebMap finished (WebMap map);
+    /**\*
+    ** Called once when the rendering is completed, allows the output WebMap
+    to be 
+    * inspected, modified or replaced altogheter
+    */
+     WebMap finished (WebMap map);
 
-}
+    }
 
-<pre>
 With the above callback the implementor is allowed to:
 * inspect and modify the `WebMapRequest`
 * inspect, modify and remove Layer objects from the `MapContent`
