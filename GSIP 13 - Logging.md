@@ -127,10 +127,11 @@ other loggers who we **don’t** want to apply our commons-logging
 redirection mechanism to.
 
 This functionality is enabled by fixes for the following JIRA issues:
+
 | JIRA issue | 2.4.x (trunk) status | 2.3.x status | 
 |------------|----------------------|--------------|
-| [[http://jira.codehaus.org/browse/GEOT-1202](http://jira.codehaus.org/browse/GEOT-1202)] | (/) | (x) (waiting for 2.3.1 to be released) |
-| [[http://jira.codehaus.org/browse/GEOT-1220](http://jira.codehaus.org/browse/GEOT-1220)] | (/) | (x) (waiting for 2.3.1 to be released) |
+| [http://jira.codehaus.org/browse/GEOT-1202](http://jira.codehaus.org/browse/GEOT-1202)] | (/) | (x) (waiting for 2.3.1 to be released) |
+| [http://jira.codehaus.org/browse/GEOT-1220](http://jira.codehaus.org/browse/GEOT-1220)] | (/) | (x) (waiting for 2.3.1 to be released) |
 
 #### The Geoserver Fix
 
@@ -148,7 +149,7 @@ commons logging as soon as the geoserver context is loaded.
 This ContextLoaderListener is specified in the `web.xml` file of a web
 application. ( This is the same way the spring context is loaded and
 initialized ):
-{code:title=web.xml}
+````
 <web-app>
 …
 
@@ -165,8 +166,8 @@ initialized ):
  </listener>
 …
 </web-app>
+````
 
-<pre>
 A complete implementation of the `LoggingStartupContextListener` would
 also involve an implementation of `contextDestroyed` which would
 persist out the logging configuration.
@@ -179,9 +180,10 @@ always reliable this routine should probably also be invoked when the
 configuration is saved from the ui.
 
 This functionality is enabled by fixes for the following JIRA issue:
+
 | JIRA issue | 1.6.x (trunk) status | 1.5.x status |
 |------------|----------------------|--------------|
-| [http://jira.codehaus.org/browse/GEOS-1021](http://jira.codehaus.org/browse/GEOS-1021)] | (x) waiting for GSIP~~13 to pass | waiting for 1.5.0 to be released and for GSIP 13 to pass |
+| [http://jira.codehaus.org/browse/GEOS-1021](http://jira.codehaus.org/browse/GEOS-1021)] | (x) waiting for GSIP 13 to pass | waiting for 1.5.0 to be released and for GSIP 13 to pass |
 
 ##### 2. Setting up commons-logging
 
