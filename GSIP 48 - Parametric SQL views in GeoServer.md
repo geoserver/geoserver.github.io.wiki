@@ -79,62 +79,61 @@ based ona view and clone it instead)
 - the storage subsystem needs a new custom serializer for VirtualTable.
 The stored view xml will end up looking something like:
 
-{code:xml}
-<featureType>
- <id>FeatureTypeInfoImpl~~7678d26d:129411513b8:~~7ffe</id>
- <name>mstates</name>
- <nativeName>mstates</nativeName>
- <namespace>
- <id>NamespaceInfoImpl~~~~570ae188:124761b8d78:~~7ff4</id>
- </namespace>
- <title\>mstates</title\>
- <srs>EPSG:4326</srs>
- <nativeBoundingBox>
- <minx>~~116.062</minx>
- <maxx>~~66.97</maxx>
- <miny>30.195</miny>
- <maxy>49.372</maxy>
- </nativeBoundingBox>
- <latLonBoundingBox>
- <minx>~~116.062</minx>
- <maxx>~~66.97</maxx>
- <miny>30.195</miny>
- <maxy>49.372</maxy>
- <crs>EPSG:4326</crs>
- </latLonBoundingBox>
- <projectionPolicy>FORCE*DECLARED</projectionPolicy>
- <enabled>true</enabled>
- <metadata>
- <entry key="cachingEnabled">false</entry>
- <entry key="JDBC_VIRTUAL_TABLE">
- <virtualTable>
- <name>mstates</name>
- <sql>select gid, state*name, persons, the*geom from pgstates where
-STATE*NAME LIKE ‘M%’</sql>
- <keyColumn>gid</keyColumn>
- <geometry>
- <name>the\_geom</name>
- <type>MultiPolygon</type>
- <srid>4326</srid>
- </geometry>
- </virtualTable>
- </entry>
- </metadata>
- <store class="dataStore">
- <id>DataStoreInfoImpl~~62ffd145:12807a326ca:–7ffa</id>
- </store>
- <maxFeatures>0</maxFeatures>
- <numDecimals>0</numDecimals>
-</featureType>
+````
+    <featureType>
+     <id>FeatureTypeInfoImpl~~7678d26d:129411513b8:~~7ffe</id>
+     <name>mstates</name>
+     <nativeName>mstates</nativeName>
+     <namespace>
+     <id>NamespaceInfoImpl~~~~570ae188:124761b8d78:~~7ff4</id>
+     </namespace>
+     <title\>mstates</title\>
+     <srs>EPSG:4326</srs>
+     <nativeBoundingBox>
+     <minx>~~116.062</minx>
+     <maxx>~~66.97</maxx>
+     <miny>30.195</miny>
+     <maxy>49.372</maxy>
+     </nativeBoundingBox>
+     <latLonBoundingBox>
+     <minx>~~116.062</minx>
+     <maxx>~~66.97</maxx>
+     <miny>30.195</miny>
+     <maxy>49.372</maxy>
+     <crs>EPSG:4326</crs>
+     </latLonBoundingBox>
+     <projectionPolicy>FORCE*DECLARED</projectionPolicy>
+     <enabled>true</enabled>
+     <metadata>
+     <entry key="cachingEnabled">false</entry>
+     <entry key="JDBC_VIRTUAL_TABLE">
+     <virtualTable>
+     <name>mstates</name>
+     <sql>select gid, state*name, persons, the*geom from pgstates where
+    STATE*NAME LIKE ‘M%’</sql>
+     <keyColumn>gid</keyColumn>
+     <geometry>
+     <name>the\_geom</name>
+     <type>MultiPolygon</type>
+     <srid>4326</srid>
+     </geometry>
+     </virtualTable>
+     </entry>
+     </metadata>
+     <store class="dataStore">
+     <id>DataStoreInfoImpl~~62ffd145:12807a326ca:–7ffa</id>
+     </store>
+     <maxFeatures>0</maxFeatures>
+     <numDecimals>0</numDecimals>
+    </featureType>
+````
 
+- the rest configuration should be able to handle sql views out of the box using the above xml syntax
 
-    - the rest configuration should be able to handle sql views out of the box using the above xml syntax
+h4. Parametric workflow
 
-    h4. Parametric workflow
+A parametric sql query will have %param% markers inside of it that need to be replaced with actual values. It will look something like:
 
-    A parametric sql query will have %param% markers inside of it that need to be replaced with actual values. It will look something like:
-
-    {code:sql}
     select a, b, c
     from t1 inner join t2 on t1.id = t2.fk
     where t1.class = '%class%'
