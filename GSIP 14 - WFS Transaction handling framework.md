@@ -97,8 +97,7 @@ seem to use the notification mechanism, whilst DefaultFeatureCollection
 apparently use them properly but it’s only used for in memory
 collections).
 
-{code:java}
-
+````
 /**\*
 ** The enumeration of transaction event types
 */
@@ -181,11 +180,11 @@ public interface TransactionListener {
 */
  void dataStoreChange (TransactionEvent event) throws WFSException;
 }
+```
 
+The TransactionPlugin interface must be implemented by anyone needing to get involved in the trasaction processing and have a way to tell if the transaction need to be aborted, as well as get notified of transaction start and end, allowing for batch handling of changes:
 
-    The TransactionPlugin interface must be implemented by anyone needing to get involved in the trasaction processing and have a way to tell if the transaction need to be aborted, as well as get notified of transaction start and end, allowing for batch handling of changes:
-
-    {code:java}
+````
     /**
      * A transaction plugin is able to listen to a transaction evolution,
      * perform checks and throw exceptions, alter transaction requests, as 
@@ -214,10 +213,11 @@ public interface TransactionListener {
         */
        int getPriority();
     }
+````
 
 Finally, transaction element handlers need to implement this interface:
 
-{code:java}
+````
 /**\*
 ** Transaction elements are an open ended set, both thanks to the Native
 element
@@ -279,8 +279,8 @@ featureStores,
  TransactionListener listener, TransactionResponseType response) throws
 WFSTransactionException;
 }
+````
 
-<pre>
 Same as above, depicted as a class diagram:
 
 ![image](TransactionFramework.png)
