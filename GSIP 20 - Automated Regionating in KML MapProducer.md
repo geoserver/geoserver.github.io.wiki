@@ -60,24 +60,19 @@ the same layer filtered by some data-based regionating algorithm.
 
 #### Format Options to be Added:
 
+|Option|Description|
 |---------------|----------------------------------------------------------------------------------------------------------|
-|regionateBy|     specifies the name of a regionating algorithm to be used, such as “sld” (the default), “data”, or “geo”|
-|egionateAttr|   specifies the name of the attribute to use for regionating algorithms that depend on the data|
-|relLinks|        specifies whether to include paging links as used for the GeoSearch index pages (can be “true” to enable the links or anything else to disable them (default))|
-|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|regionateBy|specifies the name of a regionating algorithm to be used, such as “sld” (the default), “data”, or “geo”|
+|regionateAttr|specifies the name of the attribute to use for regionating algorithms that depend on the data|
+|relLinks|specifies whether to include paging links as used for the GeoSearch index pages (can be “true” to enable the links or anything else to disable them (default))|
 
 #### Regionating Algorithms
 
+|Algorithm|Description|
+|---------|-----------|
 | sld | Use the SLD scale denominators (current behavior)|
-| data | The zoom level at which features show up is determined based on
-some attribute of the data, for example, city data might show features
-with the highest “population” value first|
-| geo | The zoom level at which features show up is determined based on
-a geometric attribute of the data.&nbsp; This is very similar to the
-“data” algorithm, but has the potential to “look” better since geometry
-has a strong influence on the appearance of the map as clients zoom
-in.&nbsp; For example, we could ensure that no feature is put into a
-tile whose bounding box does not entirely contain the feature.|
+| data | The zoom level at which features show up is determined based on some attribute of the data, for example, city data might show features with the highest “population” value first|
+| geo | The zoom level at which features show up is determined based on a geometric attribute of the data.&nbsp; This is very similar to the “data” algorithm, but has the potential to “look” better since geometry has a strong influence on the appearance of the map as clients zoom in.&nbsp; For example, we could ensure that no feature is put into a tile whose bounding box does not entirely contain the feature.|
 
 More information on the regionating algorithms can be found at
 [http://geoserver.org/display/GEOS/Vector+Super+Overlays].&nbsp; Note
