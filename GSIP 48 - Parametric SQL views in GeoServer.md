@@ -46,20 +46,20 @@ The workflow without the query parameters looks like the following:
 - the user goes into the “new layer”, upon choosing a JDBC data store a
 new link appears at the bottom of the publishing table allowing to
 create a new SQL view
-![image](1-newlayer.png|thumbnail)
+![image](1-newlayer.png)
 - the SQL view page allows to define the query and see what attributes
 it defines, and allows to specify which attributes are to be used for
 the identifier generation, as well as to provide detailed information
 about the geometry and its native database srid
-![image](2-createView.png|thumbnail)
+![image](2-createView.png)
 - the layer creation then proceeds as usual, but instead of having the
 feature type refresh link there is a “edit query” one that leads to a
 sql view editor
-![image](3-editlayer.png|thumbnail)
+![image](3-editlayer.png)
 - the editor has the same functionality as the creation page, but does
 not allow to change the srid (due to limitations in the current catalog
 editing it’s quite hard to change the native srid after the fact)
-![image](4-editsqlview.png|thumbnail)
+![image](4-editsqlview.png)
 
 ### Internal changes
 
