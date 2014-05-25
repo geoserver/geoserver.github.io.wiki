@@ -44,59 +44,56 @@ Proposal
 The DataAccessManager interface is going to be deprecated in favor or
 the ResourceAccessManager one, which would look as follows:
 
-{code:java}
+    public interface ResourceAccessManager {
+     public enum CatalogMode {
+     HIDE,
+     CHALLENGE,
+     MIXED
+     }
 
-public interface ResourceAccessManager {
- public enum CatalogMode {
- HIDE,
- CHALLENGE,
- MIXED
- }
+    /**\*
+    ** Returns the security mode in which the secure catalog must operate
+    * @return
+    */
+     public CatalogMode getMode ();
 
-/**\*
-** Returns the security mode in which the secure catalog must operate
-* @return
-*/
- public CatalogMode getMode ();
+    /**\*
+    ** Returns true if user can access the layer in the specified mode
+    */
+     public AccessLimits canAccess (Authentication user, LayerInfo
+    layer, AccessMode mode);
 
-/**\*
-** Returns true if user can access the layer in the specified mode
-*/
- public AccessLimits canAccess (Authentication user, LayerInfo
-layer, AccessMode mode);
+    /**\*
+    ** Returns true if user can access the resource in the specified mode
+    */
+     public AccessLimits canAccess (Authentication user, ResourceInfo
+    resource, AccessMode mode);
 
-/**\*
-** Returns true if user can access the resource in the specified mode
-*/
- public AccessLimits canAccess (Authentication user, ResourceInfo
-resource, AccessMode mode);
+    public static class AccessLimits {
+     // used for vector reading, for raster if there is a read param
+     Filter readFilter;
+     }
 
-public static class AccessLimits {
- // used for vector reading, for raster if there is a read param
- Filter readFilter;
- }
+    public static class VectorAccessLimits extends AccessLimits {
+     // used for both vector and raster
+     List<PropertyName> readAttributes;
 
-public static class VectorAccessLimits extends AccessLimits {
- // used for both vector and raster
- List<PropertyName> readAttributes;
+    // only used for vector data
+     List<PropertyName> writeAttributes;
+     Filter writeFilter;
+     }
 
-// only used for vector data
- List<PropertyName> writeAttributes;
- Filter writeFilter;
- }
+    public static class RasterLimits extends AccessLimits {
+     MultiPolygon rasterFilter; // roi filter for raster and WMS data?
+     GeneralParameterValue[] params;
+     }
 
-public static class RasterLimits extends AccessLimits {
- MultiPolygon rasterFilter; // roi filter for raster and WMS data?
- GeneralParameterValue[] params;
- }
+    public static class WMSLimits extends AccessLimits {
+     MultiPolygon rasterFilter; // roi filter for raster and WMS data?
+     }
 
-public static class WMSLimits extends AccessLimits {
- MultiPolygon rasterFilter; // roi filter for raster and WMS data?
- }
+    }
 
-}
-
-<pre>
 Comparisons with the old DataAccessManager:
 * there is no workspace specific call, that is unecessary as the
 workspace is always available as part of the layer/resource definition
