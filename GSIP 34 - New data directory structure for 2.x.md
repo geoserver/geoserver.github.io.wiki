@@ -163,52 +163,51 @@ The proposed data directory structure:
 
 #### global.xml
 
-{code:xml}
-<global>
- <contact>
- <addressCity>Alexandria</addressCity>
- <addressCountry>Egypt</addressCountry>
- <addressType>Work</addressType>
+    <global>
+     <contact>
+     <addressCity>Alexandria</addressCity>
+     <addressCountry>Egypt</addressCountry>
+     <addressType>Work</addressType>
 
-<contactEmail>[claudius.ptolomaeus@gmail.com](mailto:claudius.ptolomaeus@gmail.com)</contactEmail>
- <contactOrganization>The ancient geographes INC</contactOrganization>
- <contactPerson>Claudius Ptolomaeus</contactPerson>
- <contactPosition>Chief geographer</contactPosition>
- </contact>
- <jai>
- <allowInterpolation>false</allowInterpolation>
- <recycling>false</recycling>
- <tilePriority>5</tilePriority>
- <tileThreads>7</tileThreads>
- <memoryCapacity>0.5</memoryCapacity>
- <memoryThreshold>0.75</memoryThreshold>
- <imageIOCache>false</imageIOCache>
- <pngAcceleration>true</pngAcceleration>
- <jpegAcceleration>true</jpegAcceleration>
- <allowNativeMosaic>false</allowNativeMosaic>
- </jai>
- <charset>UTF–8</charset>
- <numDecimals>8</numDecimals>
+    <contactEmail>[claudius.ptolomaeus@gmail.com](mailto:claudius.ptolomaeus@gmail.com)</contactEmail>
+     <contactOrganization>The ancient geographes INC</contactOrganization>
+     <contactPerson>Claudius Ptolomaeus</contactPerson>
+     <contactPosition>Chief geographer</contactPosition>
+     </contact>
+     <jai>
+     <allowInterpolation>false</allowInterpolation>
+     <recycling>false</recycling>
+     <tilePriority>5</tilePriority>
+     <tileThreads>7</tileThreads>
+     <memoryCapacity>0.5</memoryCapacity>
+     <memoryThreshold>0.75</memoryThreshold>
+     <imageIOCache>false</imageIOCache>
+     <pngAcceleration>true</pngAcceleration>
+     <jpegAcceleration>true</jpegAcceleration>
+     <allowNativeMosaic>false</allowNativeMosaic>
+     </jai>
+     <charset>UTF–8</charset>
+     <numDecimals>8</numDecimals>
 
-<onlineResource>[http://geoserver.org](http://geoserver.org)</onlineResource>
- <verbose>false</verbose>
- <verboseExceptions>false</verboseExceptions>
- <updateSequence>57</updateSequence>
-</global>
+    <onlineResource>[http://geoserver.org](http://geoserver.org)</onlineResource>
+     <verbose>false</verbose>
+     <verboseExceptions>false</verboseExceptions>
+     <updateSequence>57</updateSequence>
+    </global>
 
+h4. logging.xml
 
-    h4. logging.xml
-
-    {code:xml}
+````
     <logging>
       <level>DEFAULT_LOGGING.properties</level>
       <location>logs/geoserver.log</location>
       <stdOutLogging>true</stdOutLogging>
     </logging>
+````
 
 #### wfs.xml
 
-{code:xml}
+````
 <wfs>
  <id>wfs</id>
  <enabled>true</enabled>
@@ -255,11 +254,11 @@ GeoServer Web Feature Service
  <maxFeatures>1000000</maxFeatures>
  <featureBounding>false</featureBounding>
 </wfs>
+````
 
 
-    h4. datastore.xml
+h4. datastore.xml
 
-    {code:xml}
     <dataStore>
       <name>states_shapefile</name>
       <enabled>true</enabled>
@@ -278,7 +277,7 @@ GeoServer Web Feature Service
 
 #### featuretype.xml
 
-{code:xml}
+````
 <featureType>
  <name>states</name>
  <nativeName>states</nativeName>
@@ -359,11 +358,10 @@ USA Population
  <maxFeatures>0</maxFeatures>
  <numDecimals>0</numDecimals>
 </featureType>
+````
 
+h4. coveragestore.xml
 
-    h4. coveragestore.xml
-
-    {code:xml}
     <coverageStore>
       <name>arcGridSample</name>
       <enabled>true</enabled>
@@ -470,33 +468,31 @@ USA Population
 
 #### layer.xml
 
-{code:xml}
-<layer>
- <name>states</name>
- <path>/</path>
- <type>VECTOR</type>
- <defaultStyle>
- <name>population</name>
- </defaultStyle>
- <styles>
+    <layer>
+     <name>states</name>
+     <path>/</path>
+     <type>VECTOR</type>
+     <defaultStyle>
+     <name>population</name>
+     </defaultStyle>
+     <styles>
 
-<style>
-<name>polygon</name>
+    <style>
+    <name>polygon</name>
 
-</style>
+    </style>
 
-<style>
-<name>pophatch</name>
+    <style>
+    <name>pophatch</name>
 
-</style>
-</styles>
- <resource class="featureType">
- <name>states</name>
- </resource>
- <enabled>true</enabled>
-</layer>
+    </style>
+    </styles>
+     <resource class="featureType">
+     <name>states</name>
+     </resource>
+     <enabled>true</enabled>
+    </layer>
 
-<pre>
 ### Persisting with events
 
 As mentioned above, in GeoServer 1.x persisting a single change means
