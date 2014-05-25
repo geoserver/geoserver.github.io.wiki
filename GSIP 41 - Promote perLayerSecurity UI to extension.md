@@ -38,21 +38,21 @@ Proposal
 
 This actual implementation adds “security” entry in the GeoServer menu.
 
-![image](securityMenu.jpg|align=center)
+![image](securityMenu.jpg)
 
 Below you will find screenshots for all possible actions.
 
-**User List**: ![image](userListAndNewUser.jpg|align=center)
+**User List**: ![image](userListAndNewUser.jpg)
 
-**Add new User**: ![image](addNewUser.jpg|align=center)
+**Add new User**: ![image](addNewUser.jpg)
 
-**Layer Rule List**: ![image](layerList.jpg|align=center)
+**Layer Rule List**: ![image](layerList.jpg)
 
-**Add new layer rule**: ![image](newLayerRule.jpg|align=center)
+**Add new layer rule**: ![image](newLayerRule.jpg)
 
 **New Service Access Rule**:
-![image](newServiceAccessRule.jpg|align=center)
-**Catalog Mode Management**: ![image](catalogMode.jpg|align=center)
+![image](newServiceAccessRule.jpg)
+**Catalog Mode Management**: ![image](catalogMode.jpg)
 
 ##### Development State:
 
