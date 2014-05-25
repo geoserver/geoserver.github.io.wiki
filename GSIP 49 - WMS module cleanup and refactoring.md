@@ -53,6 +53,7 @@ WFS GetFeature one) and more response handlers can be easily plugged in
 to deal with alternate output formats.
 
 |Current package structure|Proposed package structure|
+|-------------------------|--------------------------|
 | ![image](wms_packages.gif) ]|( ![image)(wms_packages_cleanup.gif) |
 
 The set of changes is difficult to explain in detail, but it’s

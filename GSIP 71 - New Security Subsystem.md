@@ -393,6 +393,15 @@ characters, which is required in order to password protect the keystore.
 
 Password policies explained in more detail above.
 
+Feedback
+--------
+
+|Issue/Concern|Resolution|
+|-------------|----------|
+|Developer docs| |
+|User doc tweaks| |
+|JCE policy jars not available everywhere, state that| |
+
 Backwards Compatibility
 -----------------------
 
