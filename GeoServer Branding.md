@@ -22,10 +22,9 @@ And buttons (various sizes also attached):
 
 ![image](GS-Bttn300.png)
 
-There is also a full pdf of identity guidelines: [GeoServer
-Branding\^GeoServer\_BrandingGuide.pdf]&nbsp;
+There is also a full pdf of identity guidelines: [GeoServer Branding Guid](GeoServer_BrandingGuide.pdf)
 
-And [GeoServer Branding\^GeoServer\_LogoGuide.zip]is a zip of the images
+And [Logo Guide](GeoServer_LogoGuide.zip]is a zip of the images
 plus the branding guide.
 
 Additional sizes: 
