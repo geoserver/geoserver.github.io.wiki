@@ -104,6 +104,7 @@ no!
 * Resources.EMPTY is confusing. Replaced with ResourceStore.EMPTY
 * Variable names: hard to at a glance if a **res** variable is Resource
 or ResourceInfo.
+
 | local variable | Type | Note |
 |----------------|------|------|
 | resource | Resource | |
