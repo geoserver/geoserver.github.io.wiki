@@ -40,9 +40,9 @@ Quite a burden on the client. The idea is to add a flag called
 `recurse`, that when set to true will recursively delete resources.
 For example:
 
-{noformat}
+````
 DELETE /rest/workspaces/topp?recurse=true
-{noformat}
+````
 
 ### Store File Upload
 
@@ -65,9 +65,9 @@ the ability to control this with a new parameter called `update` which
 can have the values “append”, or “overwrite”. The default is “overwrite”
 to maintain api backwards compatibility. Examples:
 
-{noformat}
+````
 PUT /rest/workspaces/foo/datastores/bar/file.shp?update=append
-{noformat}
+````
 
 Feedback
 --------

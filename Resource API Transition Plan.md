@@ -195,10 +195,10 @@ a relative path when unpacking class path resources:
 
 This resulted in temperature.sld being unpacked outside the styles
 directory:
-{noformat}
+````
 styles/
 temperature.sld
-{noformat}
+````
 
 And a relative path coming out of StyleInfo:
 

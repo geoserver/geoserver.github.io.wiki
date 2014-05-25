@@ -70,7 +70,7 @@ Last updated on Jan 07, 2013. Created using Sphinx.
 page](http://docs.geoserver.org/latest/en/user/introduction/license.html)
 with the following:
 
-{noformat}
+````
 Document License
 ^\^^^^^^^^\^^^^^^^\^
 
@@ -81,7 +81,7 @@ For details see
 [http://creativecommons.org/licenses/by/3.0](http://creativecommons.org/licenses/by/3.0)/
 
 .. image:: /images/ccAttribution.\*
-{noformat}
+````
 
 Feedback
 --------
