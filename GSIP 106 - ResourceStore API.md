@@ -53,7 +53,9 @@ as a file.
 
 Design docs and migration planning:
 
-{children:sort=creation}
+* [Resource-API-Transition-Plan](Resource-API-Transition-Plan)
+* [ResourceStore-API-Examples](ResourceStore-API-Examples)
+* [ResourceStore-Design](ResourceStore-Design)
 
 This proposal touches on a the entire codebase, please discuss any
 suggestions on the email list so everyone can take part.
@@ -170,5 +172,3 @@ Links
 * [JIRA Task GEOS–6311](http://jira.codehaus.org/browse/GEOS-6311) 
 * [Email
 Discussion](http://osgeo-org.1560.x6.nabble.com/GSIP-106-Managed-File-API-tt5105673.html)
-
-{children}
