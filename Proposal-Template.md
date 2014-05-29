@@ -36,6 +36,23 @@ Backwards Compatibility
 Voting
 ------
 
+Project Steering Committee:
+
+* Alessio Fabiani
+* Andrea Aime 
+* Ben Caradoc-Davies
+* Christian Mueller
+* Gabriel Roldán
+* Jody Garnett
+* Jukka Rahkonen
+* Justin Deoliveira
+* Phil Scadden
+* Simone Giannecchini
+
+Committers:
+
+* 
+
 Links
 -----
 
