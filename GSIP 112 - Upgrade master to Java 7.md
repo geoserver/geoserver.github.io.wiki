@@ -17,8 +17,11 @@ or 2.4.x development.
 
 #### State
 
-Choose one of: **Under Discussion**, In Progress, Completed, Rejected,
-Deferred
+* [x] Under Discussion
+* [x] In Progress
+* [x] Completed
+* [ ] Rejected
+* [ ] Deferred
 
 Motivation
 ----------
@@ -99,4 +102,3 @@ Mailing list:
 Issues:
 
 -   [GEOS–6443](https://jira.codehaus.org/browse/GEOS-6443)
-
