@@ -8,10 +8,6 @@ The following proposals are currently being set up and/or voted on.
 * [GSIP 115 - VirtualCoverage](GSIP 115 - VirtualCoverage)
 * [GSIP 116 - Use Apache Style Contributor Agreement](GSIP 116)
 
-Template:
-
-* [Proposal Template](Proposal Template)
-
 Active Proposals
 ================
 
