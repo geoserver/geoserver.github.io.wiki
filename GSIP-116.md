@@ -65,7 +65,7 @@ Project Steering Committee:
 * Alessio Fabiani
 * Andrea Aime 
 * Ben Caradoc-Davies
-* Christian Mueller
+* Christian Mueller +1
 * Gabriel Roldán
 * Jody Garnett +1
 * Jukka Rahkonen
