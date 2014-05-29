@@ -32,13 +32,11 @@ Anything that makes it easier to contribute to GeoServer is a good idea.
 Proposal
 --------
 
-# Using the Apache Foundation documents as an example:
-
-  * Create an Individual Contributor License Agreement for OpenPlans
-  * Create an Corporate CLA for OpenPlans
-
-# Add the above documents to the developers guide
-# Contact existing committers with github access
+1. Using the Apache Foundation documents as an example:
+   * Create an Individual Contributor License Agreement for OpenPlans
+   * Create an Corporate CLA for OpenPlans
+2. Add the above documents to the developers guide
+3. Contact existing committers with github access
 
 References:
 
