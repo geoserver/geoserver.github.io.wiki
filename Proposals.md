@@ -3,7 +3,6 @@ Proposals Under Discussion
 
 The following proposals are currently being set up and/or voted on.
 
-* [GSIP 112 - Upgrade master to Java 7](GSIP 112 - Upgrade master to Java 7)
 * [GSIP 114 - PathMapper extension point to control REST file upload locations](GSIP 114 - PathMapper extension point to control REST file upload locations)
 * [GSIP 115 - VirtualCoverage](GSIP 115 - VirtualCoverage)
 * [GSIP 116 - Use Apache Style Contributor Agreement](GSIP 116)
@@ -13,11 +12,12 @@ Active Proposals
 
 These proposals have been accepted, and now include a JIRA number to track their progress
 
-If you get a chance please update the proposal overview excerpt to include a link to the associated JIRA number.
-
 * [GSIP 106 - ResourceStore API](GSIP 106 - ResourceStore API)
 * [GSIP 111 GetLegendGraphicsRequest Cleanup](GSIP 111 GetLegendGraphicsRequest Cleanup)
+* [GSIP 112 - Upgrade master to Java 7](GSIP 112 - Upgrade master to Java 7)
 * [GSIP 113 - ResourceAccessManager to Build Security Filter](GSIP 113 - ResourceAccessManager to Build Security Filter)
+
+If you get a chance please update your proposal overview excerpt to include a link to the associated JIRA number. Any email discussion or pull requests can be placed in the links section.
 
 Completed Proposals
 ===================
