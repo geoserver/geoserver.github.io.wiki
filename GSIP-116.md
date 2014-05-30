@@ -62,16 +62,16 @@ Voting
 
 Project Steering Committee:
 
-* Alessio Fabiani
-* Andrea Aime 
-* Ben Caradoc-Davies
+* Alessio Fabiani: 
+* Andrea Aime: 
+* Ben Caradoc-Davies: +1
 * Christian Mueller +1
-* Gabriel Roldán
-* Jody Garnett +1
-* Jukka Rahkonen
-* Justin Deoliveira
-* Phil Scadden
-* Simone Giannecchini
+* Gabriel Roldán: 
+* Jody Garnett: +1
+* Jukka Rahkonen: 
+* Justin Deoliveira: 
+* Phil Scadden: 
+* Simone Giannecchini: 
 
 Committers:
 
