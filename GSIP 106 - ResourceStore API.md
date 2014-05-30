@@ -22,8 +22,11 @@ This proposal is for GeoServer 2.6-beta.
 
 #### State
 
-Choose one of: Under Discussion, **In Progress**, Completed, Rejected,
-Deferred
+Choose one of:
+
+* [x] Under Discussion
+* [x] In Progress
+* [ ] Completed
 
 Motivation
 ----------
