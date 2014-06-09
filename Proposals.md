@@ -4,7 +4,7 @@ Proposals Under Discussion
 The following proposals are currently being set up and/or voted on.
 
 * [GSIP 114 - PathMapper extension point to control REST file upload locations](GSIP 114 - PathMapper extension point to control REST file upload locations)
-* [GSIP 115 - VirtualCoverage](GSIP 115 - VirtualCoverage)
+* [GSIP 115 - CoverageView](GSIP 115 - CoverageView)
 * [GSIP 116 - Use Apache Style Contributor Agreement](GSIP 116)
 
 Active Proposals
