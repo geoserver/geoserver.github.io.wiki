@@ -106,6 +106,7 @@ Feedback
 
 This section should contain feedback provided by PSC members who may
 have a problem with the proposal.
+* The initial proposal was referring to VirtualCoverage. After some discussions, the name has been changed to CoverageView (similarly to SQLView for vector data) in order to avoid confusion with the GDAL VirtualRaster support integration.
 
 Backwards Compatibility
 -----------------------
